@@ -32947,3 +32947,2105 @@ button.ba-process-node:hover {
   }
 
 }
+
+
+/* =========================================================
+   FORM INFRA V1.0
+   TAHAP 5 - PROFESSIONAL UI & PRINT A4
+   SCOPED CSS - FORM INFRA ONLY
+========================================================= */
+
+
+/* =========================================================
+   01. FORM INPUT CONTAINER
+========================================================= */
+
+#formInfraBox {
+
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 18px;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  color: #334155;
+
+  font-family: inherit;
+
+  margin-top: 16px;
+
+}
+
+
+#formInfraBox * {
+
+  box-sizing: border-box;
+
+}
+
+
+/* =========================================================
+   02. SECTION TITLE
+========================================================= */
+
+#formInfraBox .section-title {
+
+  margin-top: 24px !important;
+
+  margin-bottom: 14px !important;
+
+  padding: 10px 12px !important;
+
+  background: #f1f5f9 !important;
+
+  border-left: 4px solid #2563eb !important;
+
+  border-radius: 0 6px 6px 0 !important;
+
+  color: #1e293b !important;
+
+  font-size: 13px !important;
+
+  font-weight: 700 !important;
+
+  line-height: 1.4 !important;
+
+}
+
+
+#formInfraBox > .section-title:first-child {
+
+  margin-top: 0 !important;
+
+  font-size: 17px !important;
+
+}
+
+
+/* =========================================================
+   03. INFORMATION BOX
+========================================================= */
+
+#formInfraBox .form-opname-info {
+
+  margin: 8px 0 16px !important;
+
+  padding: 12px 14px !important;
+
+  border: 1px solid #bfdbfe !important;
+
+  border-radius: 8px !important;
+
+  background: #eff6ff !important;
+
+  color: #1e40af !important;
+
+  font-size: 12px !important;
+
+  line-height: 1.6 !important;
+
+}
+
+
+/* =========================================================
+   04. FORM LABEL
+========================================================= */
+
+#formInfraBox .form-opname-label {
+
+  display: block !important;
+
+  margin-top: 14px !important;
+
+  margin-bottom: 7px !important;
+
+  font-size: 12px !important;
+
+  font-weight: 600 !important;
+
+  color: #334155 !important;
+
+}
+
+
+/* =========================================================
+   05. INPUT & DROPDOWN
+========================================================= */
+
+#formInfraBox input.form-control,
+
+#formInfraBox select.form-control,
+
+#formInfraBox textarea.form-control {
+
+  width: 100% !important;
+
+  min-height: 40px !important;
+
+  padding: 10px 12px !important;
+
+  border: 1px solid #cbd5e1 !important;
+
+  border-radius: 8px !important;
+
+  background: #ffffff !important;
+
+  color: #1e293b !important;
+
+  font-size: 12px !important;
+
+  font-family: inherit !important;
+
+  outline: none !important;
+
+  transition:
+    border-color .15s ease,
+    box-shadow .15s ease;
+
+}
+
+
+#formInfraBox input.form-control:focus,
+
+#formInfraBox select.form-control:focus,
+
+#formInfraBox textarea.form-control:focus {
+
+  border-color: #2563eb !important;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, .12)
+    !important;
+
+}
+
+
+#formInfraBox textarea[readonly] {
+
+  background: #f8fafc !important;
+
+  color: #475569 !important;
+
+  resize: vertical;
+
+  line-height: 1.6 !important;
+
+}
+
+
+/* =========================================================
+   06. INPUT NOMINAL MANUAL
+========================================================= */
+
+#formInfraBox #infraHarga,
+
+#formInfraBox #infraTotalPengajuan {
+
+  text-align: right !important;
+
+  font-weight: 700 !important;
+
+  font-variant-numeric: tabular-nums;
+
+}
+
+
+#formInfraBox #infraTotalPengajuan {
+
+  min-height: 46px !important;
+
+  font-size: 16px !important;
+
+  border: 1.5px solid #16a34a !important;
+
+  background: #f0fdf4 !important;
+
+  color: #166534 !important;
+
+}
+
+
+/* =========================================================
+   07. CALCULATION SUMMARY
+========================================================= */
+
+#formInfraBox .form-opname-calculation {
+
+  display: flex !important;
+
+  flex-direction: column !important;
+
+  gap: 0 !important;
+
+  margin: 16px 0 !important;
+
+  padding: 0 !important;
+
+  border: 1px solid #e2e8f0 !important;
+
+  border-radius: 10px !important;
+
+  background: #f8fafc !important;
+
+  overflow: hidden;
+
+}
+
+
+#formInfraBox .form-opname-calculation > div {
+
+  display: flex !important;
+
+  justify-content: space-between !important;
+
+  align-items: center !important;
+
+  gap: 10px !important;
+
+  min-height: 43px !important;
+
+  padding: 12px !important;
+
+  border-bottom: 1px solid #e2e8f0 !important;
+
+  font-size: 12px !important;
+
+  line-height: 1.4 !important;
+
+}
+
+
+#formInfraBox .form-opname-calculation > div:last-child {
+
+  border-bottom: none !important;
+
+}
+
+
+#formInfraBox .form-opname-calculation strong {
+
+  text-align: right !important;
+
+  white-space: nowrap !important;
+
+  font-weight: 700 !important;
+
+  font-variant-numeric: tabular-nums;
+
+}
+
+
+#formInfraBox .form-opname-calc-total {
+
+  background: #ecfdf5 !important;
+
+  color: #166534 !important;
+
+}
+
+
+#formInfraBox .form-opname-calc-total strong {
+
+  color: #15803d !important;
+
+  font-size: 15px !important;
+
+}
+
+
+/* =========================================================
+   08. WARNA INDIKATOR INPUT
+
+   Warna ini hanya pada form input.
+   Tidak ikut tercetak pada dokumen.
+========================================================= */
+
+#formInfraBox #infraNilaiPekerjaan {
+
+  color: #b91c1c !important;
+
+}
+
+
+#formInfraBox #infraTotalKontrak {
+
+  color: #15803d !important;
+
+}
+
+
+#formInfraBox #infraTotalNominalBayar,
+
+#formInfraBox #infraNominalReferensi {
+
+  color: #0369a1 !important;
+
+}
+
+
+#formInfraBox #infraNominalRetensi {
+
+  color: #b45309 !important;
+
+}
+
+
+#formInfraBox #infraTotalPengajuanPreview {
+
+  font-size: 17px !important;
+
+}
+
+
+/* =========================================================
+   09. DYNAMIC TERMIN TABLE
+========================================================= */
+
+#formInfraBox .infra-table-wrapper {
+
+  width: 100%;
+
+  overflow-x: auto;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+
+  background: #ffffff;
+
+}
+
+
+#formInfraBox .infra-input-table {
+
+  width: 100% !important;
+
+  min-width: 430px;
+
+  border-collapse: collapse !important;
+
+  table-layout: auto !important;
+
+  margin: 0 !important;
+
+}
+
+
+#formInfraBox .infra-input-table th {
+
+  background: #1e293b !important;
+
+  color: #ffffff !important;
+
+  border: none !important;
+
+  padding: 10px 6px !important;
+
+  text-align: center !important;
+
+  font-size: 11px !important;
+
+  font-weight: 600 !important;
+
+  white-space: nowrap;
+
+}
+
+
+#formInfraBox .infra-input-table td {
+
+  padding: 8px 5px !important;
+
+  border-bottom: 1px solid #e2e8f0 !important;
+
+  border-left: none !important;
+
+  border-right: none !important;
+
+  vertical-align: middle !important;
+
+  font-size: 11px !important;
+
+}
+
+
+#formInfraBox .infra-input-table tbody tr:nth-child(even) {
+
+  background: #f8fafc;
+
+}
+
+
+#formInfraBox .infra-termin-no {
+
+  width: 30px;
+
+  text-align: center !important;
+
+  font-weight: 600 !important;
+
+}
+
+
+#formInfraBox .infra-input-table select.form-control {
+
+  min-width: 65px;
+
+  min-height: 33px !important;
+
+  padding: 5px !important;
+
+  text-align: center;
+
+  font-size: 11px !important;
+
+}
+
+
+#formInfraBox .infra-termin-nominal {
+
+  color: #0369a1 !important;
+
+  text-align: right !important;
+
+  white-space: nowrap !important;
+
+  font-weight: 700 !important;
+
+  font-variant-numeric: tabular-nums;
+
+}
+
+
+#formInfraBox .infra-hapus-termin {
+
+  width: 28px !important;
+
+  height: 28px !important;
+
+  padding: 0 !important;
+
+  border: 1px solid #fecaca !important;
+
+  border-radius: 6px !important;
+
+  background: #fef2f2 !important;
+
+  color: #dc2626 !important;
+
+  cursor: pointer;
+
+}
+
+
+#formInfraBox .infra-hapus-termin:hover {
+
+  background: #fee2e2 !important;
+
+}
+
+
+/* =========================================================
+   10. TAMBAH TERMIN
+========================================================= */
+
+#formInfraBox #infraTambahTermin {
+
+  display: block !important;
+
+  width: 100% !important;
+
+  min-height: 38px !important;
+
+  margin: 12px 0 !important;
+
+  border: 1px dashed #2563eb !important;
+
+  border-radius: 8px !important;
+
+  background: #eff6ff !important;
+
+  color: #2563eb !important;
+
+  font-size: 12px !important;
+
+  font-weight: 600 !important;
+
+  cursor: pointer;
+
+}
+
+
+#formInfraBox #infraTambahTermin:hover {
+
+  background: #dbeafe !important;
+
+}
+
+
+/* =========================================================
+   11. VALIDATION MESSAGE
+========================================================= */
+
+#formInfraBox #infraValidasiTermin,
+
+#formInfraBox #infraValidasiPengajuan {
+
+  font-size: 12px !important;
+
+  line-height: 1.6 !important;
+
+}
+
+
+/* =========================================================
+   12. DOCUMENT PAGE A4
+
+   PENTING:
+   SCOPE KHUSUS FORM INFRA
+========================================================= */
+
+#output .page.form-infra-page {
+
+  width: 210mm !important;
+
+  min-width: 210mm !important;
+
+  max-width: 210mm !important;
+
+  height: 297mm !important;
+
+  min-height: 297mm !important;
+
+  max-height: 297mm !important;
+
+  padding: 8mm 7mm 5mm !important;
+
+  margin: 0 auto !important;
+
+  box-sizing: border-box !important;
+
+  background: #ffffff !important;
+
+  color: #000000 !important;
+
+  font-family:
+    Arial, Helvetica, sans-serif
+    !important;
+
+  font-size: 10px !important;
+
+  line-height: 1.15 !important;
+
+  position: relative !important;
+
+  overflow: visible !important;
+
+  text-align: left !important;
+
+}
+
+
+#output .form-infra-page .infra-document {
+
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  padding: 0 !important;
+
+  margin: 0 !important;
+
+  box-sizing: border-box !important;
+
+  transform-origin: top left !important;
+
+  background: #ffffff !important;
+
+  color: #000000 !important;
+
+}
+
+
+#output .form-infra-page table {
+
+  width: 100% !important;
+
+  margin-left: 0 !important;
+
+  margin-right: 0 !important;
+
+  border-collapse: collapse !important;
+
+  table-layout: fixed !important;
+
+  color: #000000 !important;
+
+}
+
+
+#output .form-infra-page td,
+
+#output .form-infra-page th {
+
+  font-family:
+    Arial, Helvetica, sans-serif
+    !important;
+
+  color: #000000 !important;
+
+}
+
+
+/* =========================================================
+   13. HEADER OPNAME & EAF
+========================================================= */
+
+#output .form-infra-page .infra-header-table {
+
+  margin: 0 !important;
+
+  border: 1px solid #000000 !important;
+
+  outline: none !important;
+
+  box-shadow: none !important;
+
+}
+
+
+#output .form-infra-page .infra-header-table td {
+
+  height: 19px !important;
+
+  padding: 2px 4px !important;
+
+  border: 1px solid #000000 !important;
+
+  background: #ffffff !important;
+
+  vertical-align: middle !important;
+
+  font-size: 9px !important;
+
+  line-height: 1.1 !important;
+
+}
+
+
+#output .form-infra-page .infra-header-table col:nth-child(1) {
+
+  width: 19% !important;
+
+}
+
+
+#output .form-infra-page .infra-header-table col:nth-child(2) {
+
+  width: 30% !important;
+
+}
+
+
+#output .form-infra-page .infra-header-table col:nth-child(3) {
+
+  width: 13% !important;
+
+}
+
+
+#output .form-infra-page .infra-header-table col:nth-child(4) {
+
+  width: 38% !important;
+
+}
+
+
+#output .form-infra-page .infra-header-table .fo-company-title {
+
+  font-size: 10px !important;
+
+  font-weight: 700 !important;
+
+  line-height: 1.1 !important;
+
+  text-align: center !important;
+
+}
+
+
+#output .form-infra-page .infra-header-table .fo-main-title {
+
+  font-size: 9px !important;
+
+  font-weight: 700 !important;
+
+  text-align: center !important;
+
+}
+
+
+#output .form-infra-page .infra-header-table .fo-doc-info,
+
+#output .form-infra-page .infra-header-table .fo-doc-value {
+
+  font-size: 8px !important;
+
+  font-weight: 400 !important;
+
+  white-space: normal !important;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+/* =========================================================
+   14. LOGO RAJA & TRUSMI
+========================================================= */
+
+#output .form-infra-page .fo-logo-cell {
+
+  padding: 4px !important;
+
+  text-align: center !important;
+
+  vertical-align: middle !important;
+
+  height: auto !important;
+
+}
+
+
+#output .form-infra-page img.fo-kop-raja {
+
+  display: block !important;
+
+  width: 95% !important;
+
+  height: auto !important;
+
+  max-width: 100% !important;
+
+  max-height: 65px !important;
+
+  object-fit: contain !important;
+
+  margin: 0 auto !important;
+
+}
+
+
+#output .form-infra-page img.fo-kop-trusmi {
+
+  display: block !important;
+
+  width: 85% !important;
+
+  height: auto !important;
+
+  max-width: 100% !important;
+
+  max-height: 52px !important;
+
+  object-fit: contain !important;
+
+  margin: 0 auto !important;
+
+}
+
+
+/* =========================================================
+   15. IDENTITAS PEKERJAAN
+========================================================= */
+
+#output .form-infra-page .infra-info-section {
+
+  display: flex !important;
+
+  align-items: flex-start !important;
+
+  justify-content: space-between !important;
+
+  gap: 12px !important;
+
+  min-height: 0 !important;
+
+  padding: 12px 3px 13px !important;
+
+}
+
+
+#output .form-infra-page .infra-info-left {
+
+  width: 78% !important;
+
+  min-width: 0 !important;
+
+}
+
+
+#output .form-infra-page .fo-info-row {
+
+  display: grid !important;
+
+  grid-template-columns:
+    145px 10px minmax(0, 1fr)
+    !important;
+
+  align-items: start !important;
+
+  min-height: 18px !important;
+
+  margin: 0 !important;
+
+  font-size: 10px !important;
+
+  line-height: 1.2 !important;
+
+}
+
+
+#output .form-infra-page .fo-info-row strong {
+
+  font-size: 10px !important;
+
+  font-weight: 700 !important;
+
+  line-height: 1.2 !important;
+
+}
+
+
+#output .form-infra-page .fo-info-row span {
+
+  font-size: 10px !important;
+
+  font-weight: 400 !important;
+
+  line-height: 1.2 !important;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+#output .form-infra-page .infra-spk-row {
+
+  min-height: 15px !important;
+
+  margin-top: -2px !important;
+
+}
+
+
+#output .form-infra-page .infra-spk-row span:last-child {
+
+  padding-right: 4px !important;
+
+  text-align: right !important;
+
+  font-weight: 400 !important;
+
+}
+
+
+/* =========================================================
+   16. CASH / MINGGUAN & TEMPO
+========================================================= */
+
+#output .form-infra-page .infra-payment-type {
+
+  width: 19% !important;
+
+  padding: 0 !important;
+
+  margin: 0 !important;
+
+}
+
+
+#output .form-infra-page .infra-payment-type label {
+
+  display: flex !important;
+
+  align-items: center !important;
+
+  gap: 5px !important;
+
+  margin: 0 0 5px !important;
+
+  white-space: nowrap !important;
+
+  font-size: 9px !important;
+
+  font-weight: 400 !important;
+
+}
+
+
+#output .form-infra-page .infra-checkbox {
+
+  display: inline-flex !important;
+
+  width: 10px !important;
+
+  height: 10px !important;
+
+  min-width: 10px !important;
+
+  flex-shrink: 0;
+
+  align-items: center !important;
+
+  justify-content: center !important;
+
+  border: 1px solid #000000 !important;
+
+  background: #ffffff !important;
+
+  color: #000000 !important;
+
+  font-size: 9px !important;
+
+  line-height: 1 !important;
+
+}
+
+
+/* =========================================================
+   17. TABEL PEMBAYARAN UTAMA
+
+   NO        : 10%
+   URAIAN    : 51%
+   JUMLAH    : 19%
+   TOTAL     : 20%
+========================================================= */
+
+#output .form-infra-page .infra-payment-table {
+
+  width: 100% !important;
+
+  margin: 0 !important;
+
+  border: 1px solid #000000 !important;
+
+  table-layout: fixed !important;
+
+  border-collapse: collapse !important;
+
+  background: #ffffff !important;
+
+}
+
+
+#output .form-infra-page .infra-payment-table col:nth-child(1) {
+
+  width: 10% !important;
+
+}
+
+
+#output .form-infra-page .infra-payment-table col:nth-child(2) {
+
+  width: 51% !important;
+
+}
+
+
+#output .form-infra-page .infra-payment-table col:nth-child(3) {
+
+  width: 19% !important;
+
+}
+
+
+#output .form-infra-page .infra-payment-table col:nth-child(4) {
+
+  width: 20% !important;
+
+}
+
+
+#output .form-infra-page .infra-payment-table th,
+
+#output .form-infra-page .infra-payment-table td {
+
+  border: 1px solid #000000 !important;
+
+  padding: 3px 4px !important;
+
+  font-size: 10px !important;
+
+  font-weight: 400 !important;
+
+  line-height: 1.1 !important;
+
+  background: #ffffff !important;
+
+  vertical-align: middle !important;
+
+}
+
+
+#output .form-infra-page .infra-payment-table thead th {
+
+  height: 20px !important;
+
+  font-size: 10px !important;
+
+  font-weight: 700 !important;
+
+  text-align: center !important;
+
+}
+
+
+#output .form-infra-page .infra-volume-row {
+
+  height: 56px !important;
+
+}
+
+
+#output .form-infra-page .infra-volume-description {
+
+  font-size: 10px !important;
+
+  line-height: 1.3 !important;
+
+  text-align: left !important;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+#output .form-infra-page .infra-contract-row td {
+
+  height: 19px !important;
+
+  font-weight: 700 !important;
+
+}
+
+
+#output .form-infra-page .infra-termin-preview-row {
+
+  height: 18px !important;
+
+}
+
+
+#output .form-infra-page .infra-termin-description {
+
+  text-align: left !important;
+
+}
+
+
+#output .form-infra-page .infra-retention-row {
+
+  height: 19px !important;
+
+}
+
+
+#output .form-infra-page .infra-grand-total td {
+
+  height: 21px !important;
+
+  font-weight: 700 !important;
+
+}
+
+
+/* =========================================================
+   18. FORMAT NOMINAL
+========================================================= */
+
+#output .form-infra-page .infra-money-content {
+
+  display: flex !important;
+
+  align-items: center !important;
+
+  justify-content: space-between !important;
+
+  width: 100% !important;
+
+  gap: 3px !important;
+
+  font-variant-numeric: tabular-nums;
+
+  font-size: inherit !important;
+
+  white-space: nowrap !important;
+
+}
+
+
+#output .form-infra-page .infra-rp-symbol {
+
+  flex-shrink: 0;
+
+  text-align: left !important;
+
+}
+
+
+#output .form-infra-page .infra-money-value {
+
+  flex: 1;
+
+  text-align: right !important;
+
+}
+
+
+#output .form-infra-page .fo-center {
+
+  text-align: center !important;
+
+}
+
+
+#output .form-infra-page .fo-bold {
+
+  font-weight: 700 !important;
+
+}
+
+
+/* =========================================================
+   19. TANDA TANGAN OPNAME
+========================================================= */
+
+#output .form-infra-page table.infra-sign-table {
+
+  width: 100% !important;
+
+  margin-top: 27px !important;
+
+  margin-bottom: 0 !important;
+
+  border: none !important;
+
+  outline: none !important;
+
+  box-shadow: none !important;
+
+  table-layout: fixed !important;
+
+}
+
+
+#output .form-infra-page .infra-sign-table tr,
+
+#output .form-infra-page .infra-sign-table td {
+
+  border: none !important;
+
+  background: #ffffff !important;
+
+  outline: none !important;
+
+  box-shadow: none !important;
+
+}
+
+
+#output .form-infra-page .infra-sign-table td {
+
+  width: 33.333% !important;
+
+  font-size: 10px !important;
+
+  line-height: 1.3 !important;
+
+  text-align: center !important;
+
+  vertical-align: middle !important;
+
+}
+
+
+#output .form-infra-page .infra-sign-table tr:first-child td {
+
+  height: 24px !important;
+
+  padding: 0 3px !important;
+
+}
+
+
+#output .form-infra-page .infra-sign-table .infra-sign-space {
+
+  height: 54px !important;
+
+  min-height: 54px !important;
+
+  padding: 0 !important;
+
+}
+
+
+#output .form-infra-page .infra-sign-table tr:last-child td {
+
+  height: 28px !important;
+
+  padding: 2px 3px !important;
+
+}
+
+
+#output .form-infra-page .infra-sign-table strong,
+
+#output .form-infra-page .infra-sign-table u {
+
+  font-size: 10px !important;
+
+  font-weight: 700 !important;
+
+}
+
+
+
+/* =========================================================
+   20. EAF OUTER FRAME - REVISI FULL WIDTH
+========================================================= */
+
+#output .form-infra-page .infra-eaf-section {
+
+  display: block !important;
+
+  width: 100% !important;
+
+  min-width: 100% !important;
+
+  max-width: 100% !important;
+
+  margin: 35px 0 0 !important;
+
+  padding: 0 !important;
+
+  border: none !important;
+
+  box-sizing: border-box !important;
+
+  background: #ffffff !important;
+
+  break-inside: avoid !important;
+
+  page-break-inside: avoid !important;
+
+}
+
+
+
+/* =========================================================
+   21. HEADER EAF COLUMN WIDTH
+========================================================= */
+
+#output .form-infra-page .infra-eaf-header col:nth-child(1) {
+
+  width: 15% !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-header col:nth-child(2) {
+
+  width: 55% !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-header col:nth-child(3) {
+
+  width: 13% !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-header col:nth-child(4) {
+
+  width: 17% !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-header .fo-company-title {
+
+  font-size: 10px !important;
+
+  line-height: 1.1 !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-header .fo-main-title {
+
+  font-size: 9px !important;
+
+}
+
+
+/* =========================================================
+   22. EAF INFORMATION
+========================================================= */
+
+#output .form-infra-page .infra-eaf-info {
+
+  display: grid !important;
+
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(0, 1fr)
+    !important;
+
+  gap: 4px 12px !important;
+
+  padding: 8px 2px 4px !important;
+
+  font-size: 10px !important;
+
+  line-height: 1.2 !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-info .fo-eaf-line {
+
+  display: flex !important;
+
+  align-items: center !important;
+
+  gap: 8px !important;
+
+  min-width: 0;
+
+}
+
+
+#output .form-infra-page .infra-eaf-info .fo-eaf-line span:last-child {
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+}
+
+
+#output .form-infra-page .infra-eaf-info .fo-eaf-check {
+
+  display: flex !important;
+
+  align-items: center !important;
+
+  gap: 5px !important;
+
+  white-space: nowrap !important;
+
+  font-size: 10px !important;
+
+  font-weight: 700 !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-info .infra-checkbox {
+
+  width: 23px !important;
+
+  height: 17px !important;
+
+}
+
+
+/* =========================================================
+   23. PAYMENT METHOD EAF
+========================================================= */
+
+#output .form-infra-page .infra-eaf-payment-method {
+
+  display: flex !important;
+
+  align-items: center !important;
+
+  gap: 17px !important;
+
+  margin: 6px 0 8px !important;
+
+  padding: 0 3px !important;
+
+  font-size: 10px !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-payment-method > span {
+
+  display: inline-flex !important;
+
+  align-items: center !important;
+
+  gap: 5px !important;
+
+  white-space: nowrap !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-payment-method .infra-checkbox {
+
+  width: 25px !important;
+
+  height: 11px !important;
+
+}
+
+
+/* =========================================================
+   24. EAF DESCRIPTION TABLE
+========================================================= */
+
+#output .form-infra-page .infra-eaf-table {
+
+  width: 100% !important;
+
+  margin: 0 !important;
+
+  border: 1px solid #000000 !important;
+
+  table-layout: fixed !important;
+
+  border-collapse: collapse !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-table col:nth-child(1) {
+
+  width: 7% !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-table col:nth-child(2) {
+
+  width: 48% !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-table col:nth-child(3) {
+
+  width: 24% !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-table col:nth-child(4) {
+
+  width: 21% !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-table th,
+
+#output .form-infra-page .infra-eaf-table td {
+
+  border: 1px solid #000000 !important;
+
+  padding: 3px 5px !important;
+
+  background: #ffffff !important;
+
+  font-size: 10px !important;
+
+  line-height: 1.2 !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-table th {
+
+  height: 17px !important;
+
+  font-weight: 700 !important;
+
+  text-align: center !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-table tbody tr.infra-eaf-description-row {
+
+  height: 112px !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-description-row td {
+
+  padding-top: 7px !important;
+
+  vertical-align: top !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-description {
+
+  font-size: 10px !important;
+
+  font-weight: 700 !important;
+
+  line-height: 1.4 !important;
+
+  white-space: normal !important;
+
+  overflow-wrap: anywhere !important;
+
+}
+
+
+/* =========================================================
+   25. BUDGET SECTION EAF
+========================================================= */
+
+#output .form-infra-page .infra-budget-section {
+
+  display: grid !important;
+
+  grid-template-columns: 1fr 1fr !important;
+
+  gap: 4px 10px !important;
+
+  margin: 0 !important;
+
+  padding: 8px 12px 5px !important;
+
+  font-size: 9px !important;
+
+  line-height: 1.2 !important;
+
+}
+
+
+#output .form-infra-page .infra-budget-section > div {
+
+  white-space: nowrap !important;
+
+  overflow: hidden !important;
+
+}
+
+
+/* =========================================================
+   26. SIGNATURE EAF
+========================================================= */
+
+#output .form-infra-page .infra-eaf-sign-table {
+
+  width: 100% !important;
+
+  margin: 0 !important;
+
+  border-collapse: collapse !important;
+
+  table-layout: fixed !important;
+
+  border: 1px solid #000000 !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-sign-table td {
+
+  width: 33.333% !important;
+
+  padding: 2px !important;
+
+  border: 1px solid #000000 !important;
+
+  background: #ffffff !important;
+
+  text-align: center !important;
+
+  font-size: 9px !important;
+
+  line-height: 1.1 !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-sign-table tr:first-child td {
+
+  height: 15px !important;
+
+  font-weight: 700 !important;
+
+}
+
+
+#output .form-infra-page .infra-eaf-sign-table tr:last-child td {
+
+  height: 47px !important;
+
+}
+
+
+/* =========================================================
+   27. COMPACT MODE
+
+   Otomatis aktif jika termin lebih dari 7 baris.
+========================================================= */
+
+#output .form-infra-page.infra-compact .infra-payment-table td,
+
+#output .form-infra-page.infra-compact .infra-payment-table th {
+
+  padding: 2px 3px !important;
+
+  font-size: 9px !important;
+
+}
+
+
+#output .form-infra-page.infra-compact .infra-termin-preview-row {
+
+  height: 14px !important;
+
+}
+
+
+#output .form-infra-page.infra-compact .infra-sign-table {
+
+  margin-top: 15px !important;
+
+}
+
+
+#output .form-infra-page.infra-compact .infra-sign-table .infra-sign-space {
+
+  height: 38px !important;
+
+  min-height: 38px !important;
+
+}
+
+
+#output .form-infra-page.infra-compact .infra-eaf-section {
+
+  margin-top: 20px !important;
+
+}
+
+
+#output .form-infra-page.infra-compact .infra-eaf-table tbody tr.infra-eaf-description-row {
+
+  height: 85px !important;
+
+}
+
+
+/* =========================================================
+   28. RESPONSIVE INPUT FORM
+========================================================= */
+
+@media screen and (max-width: 768px) {
+
+  #formInfraBox {
+
+    padding: 12px !important;
+
+    border-radius: 10px !important;
+
+  }
+
+
+  #formInfraBox .form-opname-calculation > div {
+
+    padding: 10px !important;
+
+    font-size: 11px !important;
+
+  }
+
+
+  #formInfraBox .form-opname-calc-total strong {
+
+    font-size: 13px !important;
+
+  }
+
+
+  #formInfraBox .infra-table-wrapper {
+
+    overflow-x: auto !important;
+
+  }
+
+}
+
+
+/* =========================================================
+   29. PRINT A4 - FORM INFRA ONLY
+
+   Override aturan print existing.
+========================================================= */
+
+@media print {
+
+  #formInfraBox {
+
+    display: none !important;
+
+  }
+
+
+  #output .page.form-infra-page {
+
+    width: 210mm !important;
+
+    min-width: 210mm !important;
+
+    max-width: 210mm !important;
+
+    height: 297mm !important;
+
+    min-height: 297mm !important;
+
+    max-height: 297mm !important;
+
+    padding: 8mm 7mm 5mm !important;
+
+    margin: 0 !important;
+
+    border: none !important;
+
+    border-radius: 0 !important;
+
+    outline: none !important;
+
+    box-shadow: none !important;
+
+    background: #ffffff !important;
+
+    color: #000000 !important;
+
+    box-sizing: border-box !important;
+
+    position: relative !important;
+
+    overflow: hidden !important;
+
+    transform: none !important;
+
+    page-break-after: auto !important;
+
+    break-after: auto !important;
+
+    page-break-inside: avoid !important;
+
+    break-inside: avoid !important;
+
+    -webkit-print-color-adjust: exact !important;
+
+    print-color-adjust: exact !important;
+
+  }
+
+
+  #output .form-infra-page .infra-document {
+
+    visibility: visible !important;
+
+    transform-origin: top left !important;
+
+  }
+
+
+  #output .form-infra-page .infra-eaf-section,
+
+  #output .form-infra-page .infra-eaf-sign-table,
+
+  #output .form-infra-page .infra-sign-table {
+
+    page-break-inside: avoid !important;
+
+    break-inside: avoid !important;
+
+  }
+
+
+  #output .form-infra-page .infra-eaf-section,
+
+  #output .form-infra-page .infra-eaf-sign-table {
+
+    visibility: visible !important;
+
+  }
+
+
+  #output .form-infra-page .infra-selected-termin td,
+
+  #output .form-infra-page .infra-selected-retention td {
+
+    background: #ffffff !important;
+
+  }
+
+}
+
+
+/* =========================================================
+   END FORM INFRA
+   TAHAP 5 - PROFESSIONAL UI & PRINT A4
+========================================================= */
+
+
+/* =========================================================
+   FORM INFRA - SELECT2 MASTER DATA
+========================================================= */
+
+#formInfraBox .select2-container {
+
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+}
+
+
+#formInfraBox .select2-container
+.select2-selection--single {
+
+  min-height: 40px !important;
+
+  height: 40px !important;
+
+  border: 1px solid #cbd5e1 !important;
+
+  border-radius: 8px !important;
+
+  background: #ffffff !important;
+
+}
+
+
+#formInfraBox .select2-container
+.select2-selection__rendered {
+
+  padding-left: 12px !important;
+
+  padding-right: 45px !important;
+
+  line-height: 38px !important;
+
+  font-size: 12px !important;
+
+  color: #1e293b !important;
+
+}
+
+
+#formInfraBox .select2-container
+.select2-selection__placeholder {
+
+  color: #94a3b8 !important;
+
+  font-size: 12px !important;
+
+}
+
+
+#formInfraBox .select2-container
+.select2-selection__arrow {
+
+  height: 38px !important;
+
+  right: 7px !important;
+
+}
+
+
+#formInfraBox .select2-container
+.select2-selection__clear {
+
+  margin-right: 5px !important;
+
+}
+
+
+#formInfraBox .select2-container--focus
+.select2-selection--single,
+
+#formInfraBox .select2-container--open
+.select2-selection--single {
+
+  border-color: #2563eb !important;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, .12)
+    !important;
+
+}
+
+
+/* =========================================================
+   END FORM INFRA - SELECT2 MASTER DATA
+========================================================= */
+
+
+/* =========================================================
+   FORM INFRA V1.3
+   INPUT FONT STANDARD - MATCH FORM OPNAME
+========================================================= */
+
+/* FONT DASAR FORM */
+
+#formInfraBox {
+
+  font-size: 12px !important;
+
+  font-family: inherit !important;
+
+}
+
+/* JUDUL BAGIAN */
+
+#formInfraBox .section-title {
+
+  font-size: 12px !important;
+
+  font-weight: 700 !important;
+
+}
+
+/* LABEL INPUT */
+
+#formInfraBox .form-opname-label {
+
+  font-size: 12px !important;
+
+  font-weight: 600 !important;
+
+}
+
+/* INFORMASI DAN PETUNJUK */
+
+#formInfraBox .form-opname-info {
+
+  font-size: 11px !important;
+
+  line-height: 1.5 !important;
+
+}
+
+/* INPUT, DROPDOWN DAN TEXTAREA */
+
+#formInfraBox input.form-control,
+
+#formInfraBox select.form-control,
+
+#formInfraBox textarea.form-control,
+
+#formInfraBox input::placeholder,
+
+#formInfraBox textarea::placeholder {
+
+  font-size: 11.5px !important;
+
+  font-family: inherit !important;
+
+}
+
+/* SELECT2 PROJECT DAN PEMBORONG */
+
+#formInfraBox .select2-selection__rendered,
+
+#formInfraBox .select2-selection__placeholder {
+
+  font-size: 11.5px !important;
+
+}
+
+/* TABEL TERMIN PEMBAYARAN */
+
+#formInfraBox .infra-input-table th,
+
+#formInfraBox .infra-input-table td,
+
+#formInfraBox .infra-input-table select.form-control {
+
+  font-size: 11px !important;
+
+}
+
+/* HASIL KALKULASI */
+
+#formInfraBox .form-opname-calculation > div,
+
+#formInfraBox .form-opname-calculation span,
+
+#formInfraBox .form-opname-calculation strong {
+
+  font-size: 11px !important;
+
+}
+
+/* TOTAL KALKULASI */
+
+#formInfraBox .form-opname-calc-total,
+
+#formInfraBox .form-opname-calc-total strong {
+
+  font-size: 11px !important;
+
+  font-weight: 700 !important;
+
+}
+
+/* TOTAL PENGAJUAN EAF */
+
+#formInfraBox #infraTotalPengajuan,
+
+#formInfraBox #infraTotalPengajuanPreview {
+
+  font-size: 11.5px !important;
+
+  font-weight: 700 !important;
+
+}
+
+/* VALIDASI TERMIN DAN PENGAJUAN */
+
+#formInfraBox #infraValidasiTermin,
+
+#formInfraBox #infraValidasiPengajuan {
+
+  font-size: 11px !important;
+
+}
+
+/* TOMBOL TAMBAH TERMIN */
+
+#formInfraBox #infraTambahTermin {
+
+  font-size: 11.5px !important;
+
+}
+
+/* =========================================================
+   END FORM INFRA V1.3
+========================================================= */

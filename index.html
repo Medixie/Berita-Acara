@@ -1746,6 +1746,8 @@
                       <option value="form_opname">Form Opname</option>
 
                       <option value="form_retensi">Form Retensi Opname</option>
+
+                      <option value="form_infra">Form Infra</option>
                     </select>
 
 
@@ -2791,6 +2793,477 @@
                 </div>
 
               </div>
+
+
+<!-- =====================================================
+     FORM INFRA V1.0
+     OPNAME PROGRES & RETENSI INFRASTRUKTUR
+====================================================== -->
+
+<div id="formInfraBox" style="display:none;">
+
+  <div class="section-title">
+    Form Infra
+  </div>
+
+  <div class="form-opname-info">
+    Form pengajuan pembayaran progres dan retensi
+    pekerjaan infrastruktur berdasarkan volume MC100,
+    harga satuan dan termin pembayaran.
+  </div>
+
+
+  <!-- ==========================================
+       A. JENIS PENGAJUAN
+  =========================================== -->
+
+  <div class="section-title">
+    A. Jenis Pengajuan
+  </div>
+
+  <label class="form-opname-label">
+    Jenis Pengajuan
+  </label>
+
+  <select
+    id="infraJenisPengajuan"
+    class="form-control"
+  >
+    <option value="opname">
+      Opname Progres
+    </option>
+
+    <option value="retensi">
+      Retensi Infra
+    </option>
+  </select>
+
+
+  <!-- ==========================================
+       B. INFORMASI PEKERJAAN
+  =========================================== -->
+
+  <div class="section-title">
+    B. Informasi Pekerjaan
+  </div>
+
+  <label class="form-opname-label">
+    Nama Proyek
+  </label>
+
+<select
+  id="infraProyek"
+  class="form-control"
+>
+  <option value="">
+    Pilih Project
+  </option>
+</select>
+
+
+  <label class="form-opname-label">
+    Nama Pekerjaan
+  </label>
+
+  <input
+    type="text"
+    id="infraPekerjaan"
+    class="form-control"
+    placeholder="Contoh: Pekerjaan Saluran Konvensional Blok MN"
+  >
+
+
+  <label class="form-opname-label">
+    Nomor SPK / MC
+  </label>
+
+  <input
+    type="text"
+    id="infraNomorSPK"
+    class="form-control"
+    placeholder="Contoh: 2997"
+  >
+
+
+  <label class="form-opname-label">
+    Nama Pemborong
+  </label>
+
+<select
+  id="infraPemborong"
+  class="form-control"
+>
+  <option value="">
+    Pilih Nama Pemborong
+  </option>
+</select>
+
+
+  <label class="form-opname-label">
+    Tanggal Pengajuan
+  </label>
+
+  <input
+    type="date"
+    id="infraTanggal"
+    class="form-control"
+  >
+
+
+
+
+
+  <!-- ==========================================
+       C. NILAI PEKERJAAN MC100
+  =========================================== -->
+
+  <div class="section-title">
+    C. Nilai Pekerjaan MC100
+  </div>
+
+
+  <label class="form-opname-label">
+    Volume MC100
+  </label>
+
+  <input
+    type="number"
+    id="infraVolume"
+    class="form-control"
+    min="0"
+    step="any"
+    placeholder="Contoh: 1153.21"
+  >
+
+
+  <label class="form-opname-label">
+    Satuan Pekerjaan
+  </label>
+
+  <select
+    id="infraSatuan"
+    class="form-control"
+  >
+    <option value="M1">M1</option>
+    <option value="M2">M2</option>
+    <option value="M3">M3</option>
+    <option value="Unit">Unit</option>
+    <option value="Titik">Titik</option>
+    <option value="Ls">Ls</option>
+    <option value="Kg">Kg</option>
+    <option value="Batang">Batang</option>
+    <option value="Buah">Buah</option>
+  </select>
+
+
+  <label class="form-opname-label">
+    Harga Satuan (Material + Upah)
+  </label>
+
+  <input
+    type="text"
+    id="infraHarga"
+    class="form-control"
+    inputmode="decimal"
+    placeholder="Contoh: 92.500"
+  >
+
+
+  <div class="form-opname-calculation">
+
+    <div class="form-opname-calc-item">
+
+      <span>
+        Nilai Pekerjaan
+      </span>
+
+      <strong id="infraNilaiPekerjaan">
+        Rp 0
+      </strong>
+
+    </div>
+
+
+    <div class="form-opname-calc-total">
+
+      <span>
+        Total Nilai Kontrak MC100
+      </span>
+
+      <strong id="infraTotalKontrak">
+        Rp 0
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==========================================
+       D. TERMIN PEMBAYARAN PROGRES
+  =========================================== -->
+
+  <div class="section-title">
+    D. Termin Pembayaran
+  </div>
+
+  <div class="form-opname-info">
+    Tentukan progres pekerjaan dan persentase
+    pembayaran sesuai kontrak. Nominal pembayaran
+    akan dihitung secara otomatis.
+  </div>
+
+
+  <div class="infra-table-wrapper">
+
+    <table
+      class="infra-input-table"
+      id="infraTerminTable"
+      style="width:100%;"
+    >
+
+      <thead>
+
+        <tr>
+          <th>No.</th>
+
+          <th>
+            Progres
+          </th>
+
+          <th>
+            Pembayaran
+          </th>
+
+          <th>
+            Nominal
+          </th>
+
+          <th>
+            Aksi
+          </th>
+        </tr>
+
+      </thead>
+
+      <tbody id="infraTerminBody">
+
+        <!-- Baris termin dibuat melalui JavaScript -->
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+
+  <button
+    type="button"
+    id="infraTambahTermin"
+    class="btn btn-primary"
+    style="margin-top:12px;"
+  >
+    + Tambah Termin
+  </button>
+
+
+  <div class="form-opname-calculation">
+
+    <div class="form-opname-calc-progress">
+
+      <span>
+        Total Persentase Pembayaran
+      </span>
+
+      <strong id="infraTotalPersenBayar">
+        0%
+      </strong>
+
+    </div>
+
+
+    <div class="form-opname-calc-total">
+
+      <span>
+        Total Nominal Pembayaran
+      </span>
+
+      <strong id="infraTotalNominalBayar">
+        Rp 0
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==========================================
+       E. RETENSI INFRA
+  =========================================== -->
+
+  <div class="section-title">
+    E. Retensi Infra
+  </div>
+
+
+  <label class="form-opname-label">
+    Persentase Retensi
+  </label>
+
+  <select
+    id="infraPersenRetensi"
+    class="form-control"
+  >
+    <option value="0">0%</option>
+    <option value="5">5%</option>
+    <option value="10">10%</option>
+    <option value="15" selected>15%</option>
+    <option value="20">20%</option>
+    <option value="25">25%</option>
+  </select>
+
+
+  <div class="form-opname-calculation">
+
+    <div class="form-opname-calc-progress">
+
+      <span>
+        Nominal Retensi
+      </span>
+
+      <strong id="infraNominalRetensi">
+        Rp 0
+      </strong>
+
+    </div>
+
+
+    <div class="form-opname-calc-total">
+
+      <span>
+        Total Pembayaran + Retensi
+      </span>
+
+      <strong id="infraPersenKeseluruhan">
+        0%
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <div
+    id="infraValidasiTermin"
+    role="status"
+    style="display:none;"
+  ></div>
+
+
+  <!-- ==========================================
+       F. PENGAJUAN EAF
+  =========================================== -->
+
+  <div class="section-title">
+    F. Expenses Approval Form (EAF)
+  </div>
+
+
+  <div id="infraPilihanProgresBox">
+
+    <label class="form-opname-label">
+      Progres yang Diajukan
+    </label>
+
+    <select
+      id="infraProgresDiajukan"
+      class="form-control"
+    >
+      <option value="">
+        Pilih Progres
+      </option>
+    </select>
+
+  </div>
+
+
+  <label class="form-opname-label">
+    Description EAF
+  </label>
+
+  <textarea
+    id="infraDescriptionEAF"
+    class="form-control"
+    rows="4"
+    readonly
+    placeholder="Description akan terisi otomatis"
+  ></textarea>
+
+
+  <label class="form-opname-label">
+    Nominal Referensi Pengajuan
+  </label>
+
+  <div class="form-opname-calculation">
+
+    <div class="form-opname-calc-progress">
+
+      <span>
+        Nominal Sesuai Perhitungan
+      </span>
+
+      <strong id="infraNominalReferensi">
+        Rp 0
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <label class="form-opname-label">
+    Total Pengajuan EAF (Manual)
+  </label>
+
+  <input
+    type="text"
+    id="infraTotalPengajuan"
+    class="form-control"
+    inputmode="numeric"
+    placeholder="Masukkan nominal yang diajukan"
+  >
+
+
+  <div class="form-opname-calculation">
+
+    <div class="form-opname-calc-total">
+
+      <span>
+        TOTAL PENGAJUAN EAF
+      </span>
+
+      <strong id="infraTotalPengajuanPreview">
+        Rp 0
+      </strong>
+
+    </div>
+
+  </div>
+
+
+  <div
+    id="infraValidasiPengajuan"
+    role="status"
+    style="display:none;"
+  ></div>
+
+
+</div>
+
+<!-- =====================================================
+     END FORM INFRA V1.0
+====================================================== -->
+
 
 
 

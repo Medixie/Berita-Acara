@@ -1126,7 +1126,12 @@ function getNamaJenisBA(jenis) {
       "Form Opname",
 
     form_retensi:
-      "Form Retensi Opname"
+      "Form Retensi Opname",
+    
+     form_infra:
+      "Form Infra"
+
+    
 
   };
 
@@ -2838,7 +2843,10 @@ function setJenisDropdown(value){
     "Form pencairan opname dengan perhitungan nominal, retensi 5%, progress 95%, dan EAF.",
 
     form_retensi:
-      "Form pencairan retensi 5% dari nilai opname pekerjaan, dilengkapi EAF."
+      "Form pencairan retensi 5% dari nilai opname pekerjaan, dilengkapi EAF.",
+
+    form_infra:
+      "Form pencairan opname progres dan retensi infrastruktur berdasarkan volume MC100, harga satuan, termin pembayaran dan EAF."
 
   };
 
@@ -3212,6 +3220,9 @@ function toggleJenis() {
   const isFormOpname =
     j === "form_opname";
 
+  const isFormInfra =
+    isJenisFormInfra(j);
+
   const isUrugan =
     j === "urugan";
 
@@ -3257,7 +3268,8 @@ function toggleJenis() {
         isBiaya ||
         isUrugan ||
         isOpname ||
-        isFormOpname
+        isFormOpname ||
+        isFormInfra
       )
         ? "none"
         : "block";
@@ -3352,6 +3364,22 @@ function toggleJenis() {
 
     opnameBox.style.display =
       isOpname
+        ? "block"
+        : "none";
+
+  }
+
+  /* =====================================================
+     FORM INFRA
+  ===================================================== */
+
+  const formInfraBox =
+    document.getElementById("formInfraBox");
+
+  if (formInfraBox) {
+
+    formInfraBox.style.display =
+      isFormInfra
         ? "block"
         : "none";
 
@@ -5327,6 +5355,14 @@ function loadDropdown() {
 
   syncDataOrangFromMaster();
 
+    if (
+    typeof refreshPemborongInfra === "function"
+  ) {
+
+    refreshPemborongInfra();
+
+  }
+
 
   const dropdownIds = [
 
@@ -6868,7 +6904,10 @@ function getBAStepsAktif() {
     FORM OPNAME
     Standalone
   */
-  if (jenis === "form_opname") {
+  if (
+    jenis === "form_opname" ||
+    isJenisFormInfra(jenis)
+  ) {
     return [1];
   }
 
@@ -6889,6 +6928,20 @@ function showBAStep(stepNumber) {
 
   const activeSteps =
     getBAStepsAktif();
+
+    /* =====================================================
+     FORM INFRA - SINGLE PROCESS
+  ===================================================== */
+
+  if (isJenisFormInfra(jenis)) {
+
+    currentBAStep = 1;
+
+    setupFormInfraUI();
+
+    return;
+
+  }
 
 
   /*
@@ -14204,7 +14257,8 @@ function refreshProjectDropdowns() {
   const dropdownIds = [
 
     "projectBiaya",
-    "projectUrugan"
+    "projectUrugan",
+    "infraProyek"
 
   ];
 
@@ -17715,6 +17769,26 @@ function isJenisFormOpname(jenis) {
 }
 
 /* =========================================================
+   HELPER JENIS FORM OPNAME
+========================================================= */
+
+function isJenisFormOpname(jenis) {
+  return [
+    "form_opname",
+    "form_retensi"
+  ].includes(jenis);
+}
+
+
+/* =========================================================
+   HELPER JENIS FORM INFRA
+========================================================= */
+
+function isJenisFormInfra(jenis) {
+  return jenis === "form_infra";
+}
+
+/* =========================================================
    FORMAT ANGKA
 ========================================================= */
 
@@ -18833,10 +18907,40 @@ const generateBAExisting =
 
 generate = function () {
 
-  if (
-    getJenisBAAktif() ===
-    "form_opname"
-  ) {
+  const jenis = getJenisBAAktif();
+
+
+  /* ==========================================
+     GENERATE FORM INFRA
+  =========================================== */
+
+  if (isJenisFormInfra(jenis)) {
+
+    if (
+      typeof renderFormInfra === "function"
+    ) {
+
+      renderFormInfra();
+
+    } else {
+
+      showToast(
+        "Form Infra aktif. Preview belum diintegrasikan.",
+        "warning"
+      );
+
+    }
+
+    return;
+
+  }
+
+
+  /* ==========================================
+     GENERATE FORM OPNAME EXISTING
+  =========================================== */
+
+  if (jenis === "form_opname") {
 
     syncFormOpnameFinal();
 
@@ -18844,6 +18948,10 @@ generate = function () {
 
   }
 
+
+  /* ==========================================
+     GENERATE BA EXISTING
+  =========================================== */
 
   if (generateBAExisting) {
 
@@ -20289,3 +20397,4556 @@ if (
   initBAWorkflowConnectors();
 
 }
+
+
+/* =========================================================
+   FORM INFRA V1.0
+   TAHAP 2 - UI INTEGRATION CONTROLLER
+========================================================= */
+
+
+/* =========================================================
+   01. STATUS UI
+========================================================= */
+
+const infraUIState = {
+  active: false,
+  previousStyles: new Map()
+};
+
+
+/* =========================================================
+   02. HELPER ELEMENT
+========================================================= */
+
+function getInfraElement(id) {
+
+  return document.getElementById(id);
+
+}
+
+
+/* =========================================================
+   03. HELPER VISIBILITY
+========================================================= */
+
+function setInfraElementVisibility(element, display) {
+
+  if (!element) return;
+
+  if (!infraUIState.previousStyles.has(element)) {
+
+    infraUIState.previousStyles.set(
+      element,
+      element.style.display
+    );
+
+  }
+
+  element.style.display = display;
+
+}
+
+
+/* =========================================================
+   04. SETUP FORM INFRA UI
+========================================================= */
+
+function setupFormInfraUI() {
+
+  const jenis = getJenisBAAktif();
+
+  if (!isJenisFormInfra(jenis)) {
+
+    restoreFormInfraUI();
+
+    return;
+
+  }
+
+
+  const formInfraBox =
+    getInfraElement("formInfraBox");
+
+  if (!formInfraBox) {
+
+    console.error(
+      "Form Infra: HTML formInfraBox tidak ditemukan."
+    );
+
+    return;
+
+  }
+
+
+  infraUIState.active = true;
+
+
+  /* ==========================================
+     TAMPILKAN FORM INFRA
+  =========================================== */
+
+  formInfraBox.style.display = "block";
+
+
+  /* ==========================================
+     SEMBUNYIKAN FORM EXISTING
+  =========================================== */
+
+  const existingBoxes = [
+
+    "standardContentBox",
+
+    "materialBox",
+
+    "keteranganBox",
+
+    "adendumBox",
+
+    "biayaBox",
+
+    "uruganBox",
+
+    "opnameBox",
+
+    "formOpnameBox",
+
+    "pihakCard",
+
+    "standardTtdLampiranBox",
+
+    "opnameLampiranStep"
+
+  ];
+
+
+  existingBoxes.forEach(id => {
+
+    setInfraElementVisibility(
+      getInfraElement(id),
+      "none"
+    );
+
+  });
+
+
+  /* ==========================================
+     SEMBUNYIKAN STEPPER
+  =========================================== */
+
+  document
+    .querySelectorAll(".ba-step")
+    .forEach(element => {
+
+      setInfraElementVisibility(
+        element,
+        "none"
+      );
+
+    });
+
+
+  /* ==========================================
+     TAMPILKAN PILIHAN JENIS BA
+  =========================================== */
+
+  const step1 =
+    document.querySelector(
+      '[data-step-content="1"]'
+    );
+
+  if (step1) {
+
+    setInfraElementVisibility(
+      step1,
+      "block"
+    );
+
+  }
+
+
+  /* ==========================================
+     STEP 2 HANYA DITAMPILKAN
+     JIKA MENJADI PARENT FORM INFRA
+  =========================================== */
+
+  const step2 =
+    document.querySelector(
+      '[data-step-content="2"]'
+    );
+
+  if (step2) {
+
+    setInfraElementVisibility(
+      step2,
+      step2.contains(formInfraBox)
+        ? "block"
+        : "none"
+    );
+
+  }
+
+
+  /* ==========================================
+     SEMBUNYIKAN PIHAK DAN LAMPIRAN
+  =========================================== */
+
+  document
+    .querySelectorAll(
+      '[data-step-content="3"], ' +
+      '[data-step-content="4"]'
+    )
+    .forEach(element => {
+
+      setInfraElementVisibility(
+        element,
+        "none"
+      );
+
+    });
+
+
+  /* ==========================================
+     SEMBUNYIKAN NAVIGASI STEP
+  =========================================== */
+
+  [
+    "btnPreviousStep",
+    "btnNextStep"
+  ].forEach(id => {
+
+    setInfraElementVisibility(
+      getInfraElement(id),
+      "none"
+    );
+
+  });
+
+
+  /* ==========================================
+     DEFAULT TANGGAL HARI INI
+  =========================================== */
+
+  const tanggal =
+    getInfraElement("infraTanggal");
+
+  if (tanggal && !tanggal.value) {
+
+    const now = new Date();
+
+    const year =
+      now.getFullYear();
+
+    const month =
+      String(now.getMonth() + 1)
+        .padStart(2, "0");
+
+    const day =
+      String(now.getDate())
+        .padStart(2, "0");
+
+    tanggal.value =
+      `${year}-${month}-${day}`;
+
+  }
+
+
+  /* ==========================================
+     SYNC JENIS PENGAJUAN
+  =========================================== */
+
+  updateInfraJenisPengajuan();
+
+
+  /* ==========================================
+     UPDATE KALKULASI
+     AKTIF PADA TAHAP 3
+  =========================================== */
+
+  if (
+    typeof hitungFormInfra === "function"
+  ) {
+
+    hitungFormInfra();
+
+  }
+
+}
+
+
+/* =========================================================
+   05. RESTORE UI EXISTING
+========================================================= */
+
+function restoreFormInfraUI() {
+
+  const formInfraBox =
+    getInfraElement("formInfraBox");
+
+  if (formInfraBox) {
+
+    formInfraBox.style.display = "none";
+
+  }
+
+
+  if (!infraUIState.active) {
+
+    return;
+
+  }
+
+
+  infraUIState.previousStyles.forEach(
+    (display, element) => {
+
+      element.style.display = display;
+
+    }
+  );
+
+
+  infraUIState.previousStyles.clear();
+
+  infraUIState.active = false;
+
+}
+
+
+/* =========================================================
+   06. JENIS PENGAJUAN INFRA
+========================================================= */
+
+function updateInfraJenisPengajuan() {
+
+  const jenisPengajuan =
+    getInfraElement(
+      "infraJenisPengajuan"
+    )?.value || "opname";
+
+
+  const pilihanProgres =
+    getInfraElement(
+      "infraPilihanProgresBox"
+    );
+
+
+  if (pilihanProgres) {
+
+    pilihanProgres.style.display =
+      jenisPengajuan === "retensi"
+        ? "none"
+        : "block";
+
+  }
+
+}
+
+
+/* =========================================================
+   07. WATCHER FORM INFRA
+========================================================= */
+
+function initFormInfraUI() {
+
+  const jenisSelect =
+    getInfraElement("jenisSelect");
+
+  const formInfraBox =
+    getInfraElement("formInfraBox");
+
+  const jenisPengajuan =
+    getInfraElement(
+      "infraJenisPengajuan"
+    );
+
+
+  if (!jenisSelect || !formInfraBox) {
+
+    console.warn(
+      "Form Infra: elemen HTML belum lengkap."
+    );
+
+    return;
+
+  }
+
+
+  if (
+    formInfraBox.dataset.infraInitialized === "true"
+  ) {
+
+    return;
+
+  }
+
+  formInfraBox.dataset.infraInitialized =
+    "true";
+
+
+  /* ==========================================
+     RESTORE UI SEBELUM HANDLER EXISTING
+     BERJALAN SAAT PINDAH JENIS BA
+  =========================================== */
+
+  document.addEventListener(
+    "change",
+    function(event) {
+
+      if (
+        event.target === jenisSelect &&
+        !isJenisFormInfra(jenisSelect.value)
+      ) {
+
+        restoreFormInfraUI();
+
+      }
+
+    },
+    true
+  );
+
+
+  /* ==========================================
+     CHANGE JENIS BA
+  =========================================== */
+
+  jenisSelect.addEventListener(
+    "change",
+    function() {
+
+      setTimeout(() => {
+
+        if (
+          isJenisFormInfra(
+            getJenisBAAktif()
+          )
+        ) {
+
+          setupFormInfraUI();
+
+        } else {
+
+          restoreFormInfraUI();
+
+        }
+
+      }, 100);
+
+    }
+  );
+
+
+  /* ==========================================
+     CHANGE OPNAME / RETENSI
+  =========================================== */
+
+  jenisPengajuan?.addEventListener(
+    "change",
+    function() {
+
+      updateInfraJenisPengajuan();
+
+      if (
+        typeof hitungFormInfra === "function"
+      ) {
+
+        hitungFormInfra();
+
+      }
+
+    }
+  );
+
+
+  /* ==========================================
+     INITIAL CHECK
+  =========================================== */
+
+  if (
+    isJenisFormInfra(
+      getJenisBAAktif()
+    )
+  ) {
+
+    setupFormInfraUI();
+
+  } else {
+
+    restoreFormInfraUI();
+
+  }
+
+}
+
+
+/* =========================================================
+   08. INITIALIZE
+========================================================= */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initFormInfraUI
+  );
+
+} else {
+
+  initFormInfraUI();
+
+}
+
+
+/* =========================================================
+   END FORM INFRA
+   TAHAP 2 - UI INTEGRATION
+========================================================= */
+
+
+/* =========================================================
+   FORM INFRA V1.0
+   TAHAP 3 - CALCULATION ENGINE & DYNAMIC TERMIN
+========================================================= */
+
+
+/* =========================================================
+   01. DEFAULT CONFIGURATION
+========================================================= */
+
+const INFRA_CONFIG = {
+
+  defaultRetensi: 15,
+
+  minProgres: 5,
+
+  maxProgres: 100,
+
+  intervalProgres: 5,
+
+  maxTermin: 20,
+
+  defaultTermin: [
+
+    { progres: 10, pembayaran: 10 },
+
+    { progres: 30, pembayaran: 15 },
+
+    { progres: 50, pembayaran: 20 },
+
+    { progres: 80, pembayaran: 20 },
+
+    { progres: 100, pembayaran: 20 }
+
+  ]
+
+};
+
+
+/* =========================================================
+   02. HELPER AMBIL VALUE
+========================================================= */
+
+function getInfraValue(id) {
+
+  return getInfraElement(id)
+    ?.value?.trim() || "";
+
+}
+
+
+/* =========================================================
+   03. HELPER KONVERSI ANGKA INDONESIA
+
+   Contoh:
+   92.500        = 92500
+   16.000.789    = 16000789
+   92.500,50     = 92500.50
+========================================================= */
+
+function parseAngkaInfra(value) {
+
+  const text = String(value ?? "")
+    .replace(/Rp/gi, "")
+    .replace(/\s/g, "")
+    .replace(/\./g, "")
+    .replace(",", ".");
+
+  const angka = Number(text);
+
+  return Number.isFinite(angka)
+    ? Math.max(0, angka)
+    : 0;
+
+}
+
+
+/* =========================================================
+   04. HELPER FORMAT RUPIAH
+========================================================= */
+
+function formatRupiahInfra(value) {
+
+  const angka = Number(value) || 0;
+
+  return "Rp " +
+    Math.round(angka)
+      .toLocaleString("id-ID");
+
+}
+
+
+/* =========================================================
+   05. HELPER FORMAT ANGKA
+========================================================= */
+
+function formatAngkaInfra(value) {
+
+  return Number(value || 0)
+    .toLocaleString("id-ID", {
+
+      minimumFractionDigits: 0,
+
+      maximumFractionDigits: 6
+
+    });
+
+}
+
+
+/* =========================================================
+   06. HELPER SET TEXT
+========================================================= */
+
+function setTextInfra(id, value) {
+
+  const element = getInfraElement(id);
+
+  if (element) {
+
+    element.textContent = value;
+
+  }
+
+}
+
+
+/* =========================================================
+   07. DROPDOWN PERSENTASE PROGRES
+
+   5%, 10%, 15%, 20% ... 100%
+========================================================= */
+
+function getOptionsPersenInfra(selected = 5) {
+
+  let html = "";
+
+  for (
+
+    let i = INFRA_CONFIG.minProgres;
+
+    i <= INFRA_CONFIG.maxProgres;
+
+    i += INFRA_CONFIG.intervalProgres
+
+  ) {
+
+    html += `
+
+      <option
+        value="${i}"
+        ${Number(selected) === i ? "selected" : ""}
+      >
+        ${i}%
+      </option>
+
+    `;
+
+  }
+
+  return html;
+
+}
+
+
+/* =========================================================
+   08. DROPDOWN RETENSI
+
+   0%, 1%, 2%, 3% ... 100%
+   Default 15%
+========================================================= */
+
+function initDropdownRetensiInfra() {
+
+  const select =
+    getInfraElement("infraPersenRetensi");
+
+  if (!select) return;
+
+
+  if (
+    select.dataset.infraOptionsReady === "true"
+  ) {
+
+    return;
+
+  }
+
+
+  const selected = select.value !== ""
+    ? Number(select.value)
+    : INFRA_CONFIG.defaultRetensi;
+
+
+  let html = "";
+
+  for (let i = 0; i <= 100; i++) {
+
+    html += `
+
+      <option
+        value="${i}"
+        ${i === selected ? "selected" : ""}
+      >
+        ${i}%
+      </option>
+
+    `;
+
+  }
+
+
+  select.innerHTML = html;
+
+  select.dataset.infraOptionsReady =
+    "true";
+
+}
+
+
+/* =========================================================
+   09. AMBIL SELURUH BARIS TERMIN
+========================================================= */
+
+function getInfraTerminRows() {
+
+  const tbody =
+    getInfraElement("infraTerminBody");
+
+  if (!tbody) return [];
+
+  return Array.from(
+
+    tbody.querySelectorAll(
+      ".infra-termin-row"
+    )
+
+  );
+
+}
+
+
+/* =========================================================
+   10. TAMBAH BARIS TERMIN
+========================================================= */
+
+function tambahTerminInfra(
+
+  progres = 5,
+
+  pembayaran = 5,
+
+  recalculate = true
+
+) {
+
+  const tbody =
+    getInfraElement("infraTerminBody");
+
+  if (!tbody) return;
+
+
+  const rows = getInfraTerminRows();
+
+
+  if (rows.length >= INFRA_CONFIG.maxTermin) {
+
+    showToast(
+
+      "Maksimal 20 termin pembayaran.",
+
+      "warning"
+
+    );
+
+    return;
+
+  }
+
+
+  const row =
+    document.createElement("tr");
+
+
+  row.className =
+    "infra-termin-row";
+
+
+  row.innerHTML = `
+
+    <td class="infra-termin-no">
+
+      ${rows.length + 1}
+
+    </td>
+
+
+    <td>
+
+      <select
+        class="form-control infra-termin-progres"
+      >
+
+        ${getOptionsPersenInfra(progres)}
+
+      </select>
+
+    </td>
+
+
+    <td>
+
+      <select
+        class="form-control infra-termin-pembayaran"
+      >
+
+        ${getOptionsPersenInfra(pembayaran)}
+
+      </select>
+
+    </td>
+
+
+    <td
+      class="infra-termin-nominal"
+      style="
+        text-align:right;
+        white-space:nowrap;
+        font-weight:600;
+      "
+    >
+
+      Rp 0
+
+    </td>
+
+
+    <td style="text-align:center;">
+
+      <button
+        type="button"
+        class="btn btn-sm btn-danger infra-hapus-termin"
+        title="Hapus Termin"
+      >
+
+        ✕
+
+      </button>
+
+    </td>
+
+  `;
+
+
+  tbody.appendChild(row);
+
+
+  if (recalculate) {
+
+    hitungFormInfra();
+
+  }
+
+}
+
+
+/* =========================================================
+   11. TAMBAH TERMIN OTOMATIS
+
+   Progres berikutnya +5%
+   Pembayaran awal 5%
+========================================================= */
+
+function tambahTerminInfraBaru() {
+
+  const rows = getInfraTerminRows();
+
+
+  const progresTerpakai = rows.map(row =>
+
+    Number(
+
+      row.querySelector(
+        ".infra-termin-progres"
+      )?.value || 0
+
+    )
+
+  );
+
+
+  const progresTersedia = [];
+
+
+  for (let i = 5; i <= 100; i += 5) {
+
+    if (!progresTerpakai.includes(i)) {
+
+      progresTersedia.push(i);
+
+    }
+
+  }
+
+
+  if (!progresTersedia.length) {
+
+    showToast(
+
+      "Seluruh pilihan progres sudah digunakan.",
+
+      "warning"
+
+    );
+
+    return;
+
+  }
+
+
+  const progresTerakhir =
+    progresTerpakai.length
+
+      ? Math.max(...progresTerpakai)
+
+      : 0;
+
+
+  const progresBaru =
+
+    progresTersedia.find(
+
+      value => value > progresTerakhir
+
+    ) ?? progresTersedia[0];
+
+
+  tambahTerminInfra(
+
+    progresBaru,
+
+    5,
+
+    true
+
+  );
+
+}
+
+
+/* =========================================================
+   12. HAPUS TERMIN
+========================================================= */
+
+function hapusTerminInfra(button) {
+
+  const row = button.closest(
+    ".infra-termin-row"
+  );
+
+  if (!row) return;
+
+
+  row.remove();
+
+
+  updateNomorTerminInfra();
+
+  hitungFormInfra();
+
+}
+
+
+/* =========================================================
+   13. UPDATE NOMOR URUT TERMIN
+========================================================= */
+
+function updateNomorTerminInfra() {
+
+  getInfraTerminRows()
+    .forEach((row, index) => {
+
+      const no = row.querySelector(
+        ".infra-termin-no"
+      );
+
+      if (no) {
+
+        no.textContent = index + 1;
+
+      }
+
+    });
+
+}
+
+
+/* =========================================================
+   14. INITIALIZE DEFAULT TERMIN
+
+   Progres 10%  = pembayaran 10%
+   Progres 30%  = pembayaran 15%
+   Progres 50%  = pembayaran 20%
+   Progres 80%  = pembayaran 20%
+   Progres 100% = pembayaran 20%
+
+   Total Pembayaran = 85%
+   Retensi = 15%
+========================================================= */
+
+function initDefaultTerminInfra() {
+
+  const tbody =
+    getInfraElement("infraTerminBody");
+
+  if (!tbody) return;
+
+
+  if (
+    tbody.dataset.infraTerminReady === "true"
+  ) {
+
+    return;
+
+  }
+
+
+  tbody.dataset.infraTerminReady =
+    "true";
+
+
+  if (getInfraTerminRows().length) {
+
+    return;
+
+  }
+
+
+  INFRA_CONFIG.defaultTermin
+    .forEach(item => {
+
+      tambahTerminInfra(
+
+        item.progres,
+
+        item.pembayaran,
+
+        false
+
+      );
+
+    });
+
+}
+
+
+/* =========================================================
+   15. AMBIL DATA TERMIN
+========================================================= */
+
+function getDataTerminInfra(totalKontrak) {
+
+  return getInfraTerminRows().map(
+
+    (row, index) => {
+
+      const progres = Number(
+
+        row.querySelector(
+          ".infra-termin-progres"
+        )?.value || 0
+
+      );
+
+
+      const pembayaran = Number(
+
+        row.querySelector(
+          ".infra-termin-pembayaran"
+        )?.value || 0
+
+      );
+
+
+      const nominal = Math.round(
+
+        totalKontrak *
+        pembayaran / 100
+
+      );
+
+
+      const nominalElement =
+        row.querySelector(
+          ".infra-termin-nominal"
+        );
+
+
+      if (nominalElement) {
+
+        nominalElement.textContent =
+          formatRupiahInfra(nominal);
+
+      }
+
+
+      return {
+
+        no: index + 1,
+
+        progres,
+
+        pembayaran,
+
+        nominal
+
+      };
+
+    }
+
+  );
+
+}
+
+
+/* =========================================================
+   16. UPDATE DROPDOWN PROGRES YANG DIAJUKAN
+
+   Pilihan berdasarkan termin yang tersedia.
+   Pilihan sebelumnya tetap dipertahankan.
+========================================================= */
+
+function updateDropdownPengajuanInfra(termin) {
+
+  const select =
+    getInfraElement(
+      "infraProgresDiajukan"
+    );
+
+  if (!select) return;
+
+
+  const previousValue =
+    select.value;
+
+
+  const uniqueProgres = [
+
+    ...new Set(
+
+      termin.map(item => item.progres)
+
+    )
+
+  ].sort((a, b) => a - b);
+
+
+  let html = `
+
+    <option value="">
+      Pilih Progres
+    </option>
+
+  `;
+
+
+  uniqueProgres.forEach(progres => {
+
+    html += `
+
+      <option value="${progres}">
+
+        Progres ${progres}%
+
+      </option>
+
+    `;
+
+  });
+
+
+  if (select.innerHTML !== html) {
+
+    select.innerHTML = html;
+
+  }
+
+
+  if (
+
+    uniqueProgres.includes(
+      Number(previousValue)
+    )
+
+  ) {
+
+    select.value = previousValue;
+
+  } else {
+
+    select.value = "";
+
+  }
+
+}
+
+
+/* =========================================================
+   17. HELPER VALIDASI
+========================================================= */
+
+function tampilkanValidasiInfra(
+
+  id,
+
+  messages = [],
+
+  type = "warning"
+
+) {
+
+  const element = getInfraElement(id);
+
+  if (!element) return;
+
+
+  element.replaceChildren();
+
+
+  if (!messages.length) {
+
+    element.style.display = "none";
+
+    return;
+
+  }
+
+
+  element.style.display = "block";
+
+  element.style.padding = "12px";
+
+  element.style.marginTop = "10px";
+
+  element.style.borderRadius = "8px";
+
+  element.style.fontSize = "12px";
+
+  element.style.fontWeight = "500";
+
+
+  const colors = {
+
+    warning: {
+
+      background: "#fff7ed",
+
+      color: "#9a3412",
+
+      border: "#fdba74"
+
+    },
+
+    danger: {
+
+      background: "#fef2f2",
+
+      color: "#b91c1c",
+
+      border: "#fca5a5"
+
+    },
+
+    success: {
+
+      background: "#f0fdf4",
+
+      color: "#166534",
+
+      border: "#86efac"
+
+    }
+
+  };
+
+
+  const theme =
+    colors[type] || colors.warning;
+
+
+  element.style.background =
+    theme.background;
+
+  element.style.color =
+    theme.color;
+
+  element.style.border =
+    `1px solid ${theme.border}`;
+
+
+  messages.forEach(message => {
+
+    const div = document.createElement("div");
+
+    div.textContent = message;
+
+    element.appendChild(div);
+
+  });
+
+}
+
+
+/* =========================================================
+   18. VALIDASI TERMIN
+
+   - Total pembayaran + retensi = 100%
+   - Tidak boleh ada progres duplikat
+   - Minimal satu termin
+   - Harus tersedia progres 100%
+========================================================= */
+
+function validasiTerminInfra(data) {
+
+  const messages = [];
+
+
+  if (!data.termin.length) {
+
+    messages.push(
+
+      "Tambahkan minimal satu termin pembayaran."
+
+    );
+
+  }
+
+
+  if (data.totalPersenKeseluruhan !== 100) {
+
+    messages.push(
+
+      "Total pembayaran + retensi saat ini " +
+
+      data.totalPersenKeseluruhan +
+
+      "%. Seharusnya 100%."
+
+    );
+
+  }
+
+
+  const progresList =
+
+    data.termin.map(
+
+      item => item.progres
+
+    );
+
+
+  if (
+
+    new Set(progresList).size !==
+    progresList.length
+
+  ) {
+
+    messages.push(
+
+      "Terdapat progres yang sama. " +
+
+      "Setiap progres harus unik."
+
+    );
+
+  }
+
+
+  if (
+
+    data.termin.length &&
+
+    !progresList.includes(100)
+
+  ) {
+
+    messages.push(
+
+      "Tambahkan termin progres 100%."
+
+    );
+
+  }
+
+
+  const valid = messages.length === 0;
+
+
+  if (valid) {
+
+    tampilkanValidasiInfra(
+
+      "infraValidasiTermin",
+
+      [
+
+        "Termin valid. Total pembayaran " +
+
+        data.totalPersenBayar +
+
+        "% + retensi " +
+
+        data.persenRetensi +
+
+        "% = 100%."
+
+      ],
+
+      "success"
+
+    );
+
+  } else {
+
+    tampilkanValidasiInfra(
+
+      "infraValidasiTermin",
+
+      messages,
+
+      "danger"
+
+    );
+
+  }
+
+
+  return valid;
+
+}
+
+
+/* =========================================================
+   19. GENERATE DESCRIPTION EAF
+
+   OPNAME:
+   Pembayaran [Nama Pekerjaan] Progres 30%
+
+   RETENSI:
+   Pembayaran [Nama Pekerjaan] Retensi 15%
+========================================================= */
+
+function getDescriptionInfra(data) {
+
+  const pekerjaan =
+
+    data.pekerjaan ||
+
+    "Pekerjaan Infrastruktur";
+
+
+  const namaPekerjaan =
+
+    pekerjaan.replace(
+
+      /^pembayaran\s+/i,
+
+      ""
+
+    );
+
+
+  if (data.jenisPengajuan === "retensi") {
+
+    return (
+
+      "Pembayaran " +
+
+      namaPekerjaan +
+
+      " Retensi " +
+
+      data.persenRetensi +
+
+      "%"
+
+    );
+
+  }
+
+
+  if (data.progresDiajukan > 0) {
+
+    return (
+
+      "Pembayaran " +
+
+      namaPekerjaan +
+
+      " Progres " +
+
+      data.progresDiajukan +
+
+      "%"
+
+    );
+
+  }
+
+
+  return (
+
+    "Pembayaran " +
+
+    namaPekerjaan +
+
+    " Progres"
+
+  );
+
+}
+
+
+/* =========================================================
+   20. AMBIL DATA FORM INFRA
+
+   DATA MASTER UNTUK:
+   - Kalkulasi
+   - Preview Tahap 4
+   - Save Draft Tahap 6
+   - Print PDF
+========================================================= */
+
+function getDataFormInfra() {
+
+  const jenisPengajuan =
+
+    getInfraValue("infraJenisPengajuan") ||
+
+    "opname";
+
+
+  const proyek =
+    getInfraValue("infraProyek");
+
+
+  const pekerjaan =
+    getInfraValue("infraPekerjaan");
+
+
+  const nomorSPK =
+    getInfraValue("infraNomorSPK");
+
+
+  const pemborong =
+    getInfraValue("infraPemborong");
+
+
+  const tanggal =
+    getInfraValue("infraTanggal");
+
+
+  const metodePembayaran =
+    getInfraValue(
+      "infraMetodePembayaran"
+    );
+
+
+  /* ==========================================
+     VOLUME MC100
+     Input type number, mendukung desimal.
+  =========================================== */
+
+  const volume = Math.max(
+
+    0,
+
+    Number(
+      getInfraValue("infraVolume")
+    ) || 0
+
+  );
+
+
+  const satuan =
+    getInfraValue("infraSatuan");
+
+
+  /* ==========================================
+     HARGA SATUAN
+  =========================================== */
+
+  const harga = parseAngkaInfra(
+
+    getInfraValue("infraHarga")
+
+  );
+
+
+  /* ==========================================
+     NILAI PEKERJAAN
+  =========================================== */
+
+  const nilaiPekerjaan = Math.round(
+
+    volume * harga
+
+  );
+
+
+  const totalKontrak =
+    nilaiPekerjaan;
+
+
+  /* ==========================================
+     TERMIN PEMBAYARAN
+  =========================================== */
+
+  const termin =
+    getDataTerminInfra(totalKontrak);
+
+
+  const totalPersenBayar =
+
+    termin.reduce(
+
+      (total, item) =>
+
+        total + item.pembayaran,
+
+      0
+
+    );
+
+
+  const totalNominalBayar =
+
+    termin.reduce(
+
+      (total, item) =>
+
+        total + item.nominal,
+
+      0
+
+    );
+
+
+  /* ==========================================
+     RETENSI
+  =========================================== */
+
+  const persenRetensi = Number(
+
+    getInfraValue(
+      "infraPersenRetensi"
+    ) || 0
+
+  );
+
+
+  const nominalRetensi = Math.round(
+
+    totalKontrak *
+    persenRetensi / 100
+
+  );
+
+
+  const totalPersenKeseluruhan =
+
+    totalPersenBayar +
+    persenRetensi;
+
+
+  const totalNominalKeseluruhan =
+
+    totalNominalBayar +
+    nominalRetensi;
+
+
+  /* ==========================================
+     PILIHAN PROGRES EAF
+  =========================================== */
+
+  updateDropdownPengajuanInfra(termin);
+
+
+  const progresDiajukan = Number(
+
+    getInfraValue(
+      "infraProgresDiajukan"
+    ) || 0
+
+  );
+
+
+  /* ==========================================
+     NOMINAL REFERENSI PENGAJUAN
+  =========================================== */
+
+  const terminTerpilih = termin.find(
+
+    item =>
+
+      item.progres === progresDiajukan
+
+  );
+
+
+  const nominalReferensi =
+
+    jenisPengajuan === "retensi"
+
+      ? nominalRetensi
+
+      : terminTerpilih?.nominal || 0;
+
+
+  /* ==========================================
+     TOTAL PENGAJUAN EAF
+
+     WAJIB INPUT MANUAL.
+     TIDAK DITIMPA HASIL KALKULASI.
+  =========================================== */
+
+  const totalPengajuan = parseAngkaInfra(
+
+    getInfraValue(
+      "infraTotalPengajuan"
+    )
+
+  );
+
+
+  const data = {
+
+    jenis: "form_infra",
+
+    jenisPengajuan,
+
+    proyek,
+
+    pekerjaan,
+
+    nomorSPK,
+
+    pemborong,
+
+    tanggal,
+
+    metodePembayaran,
+
+    volume,
+
+    satuan,
+
+    harga,
+
+    nilaiPekerjaan,
+
+    totalKontrak,
+
+    termin,
+
+    totalPersenBayar,
+
+    totalNominalBayar,
+
+    persenRetensi,
+
+    nominalRetensi,
+
+    totalPersenKeseluruhan,
+
+    totalNominalKeseluruhan,
+
+    progresDiajukan,
+
+    nominalReferensi,
+
+    totalPengajuan
+
+  };
+
+
+  data.descriptionEAF =
+    getDescriptionInfra(data);
+
+
+  return data;
+
+}
+
+
+/* =========================================================
+   21. VALIDASI PENGAJUAN EAF
+
+   Nominal tetap manual.
+   Sistem memberikan peringatan,
+   tidak mengubah nilai input.
+========================================================= */
+
+function validasiPengajuanInfra(data) {
+
+  const messages = [];
+
+
+  if (
+
+    data.jenisPengajuan === "opname" &&
+
+    !data.progresDiajukan
+
+  ) {
+
+    messages.push(
+
+      "Pilih progres yang akan diajukan."
+
+    );
+
+  }
+
+
+  if (
+
+    data.jenisPengajuan === "retensi" &&
+
+    data.persenRetensi === 0
+
+  ) {
+
+    messages.push(
+
+      "Persentase retensi masih 0%."
+
+    );
+
+  }
+
+
+  if (
+
+    getInfraValue(
+      "infraTotalPengajuan"
+    ) === ""
+
+  ) {
+
+    messages.push(
+
+      "Total pengajuan EAF belum diisi."
+
+    );
+
+  } else if (
+
+    data.totalPengajuan <= 0
+
+  ) {
+
+    messages.push(
+
+      "Total pengajuan harus lebih dari Rp 0."
+
+    );
+
+  }
+
+
+  if (
+
+    data.totalPengajuan > 0 &&
+
+    data.totalPengajuan >
+    data.nominalReferensi
+
+  ) {
+
+    messages.push(
+
+      "Nominal pengajuan melebihi nominal referensi."
+
+    );
+
+
+    messages.push(
+
+      "Selisih: " +
+
+      formatRupiahInfra(
+
+        data.totalPengajuan -
+        data.nominalReferensi
+
+      )
+
+    );
+
+  }
+
+
+  tampilkanValidasiInfra(
+
+    "infraValidasiPengajuan",
+
+    messages,
+
+    "warning"
+
+  );
+
+
+  return messages.length === 0;
+
+}
+
+
+/* =========================================================
+   22. CALCULATION ENGINE UTAMA
+========================================================= */
+
+function hitungFormInfra() {
+
+  const formBox =
+    getInfraElement("formInfraBox");
+
+  if (!formBox) return;
+
+
+  if (
+
+    !isJenisFormInfra(
+
+      getJenisBAAktif()
+
+    )
+
+  ) {
+
+    return;
+
+  }
+
+
+  const data = getDataFormInfra();
+
+
+  /* ==========================================
+     NILAI PEKERJAAN
+  =========================================== */
+
+  setTextInfra(
+
+    "infraNilaiPekerjaan",
+
+    formatRupiahInfra(
+      data.nilaiPekerjaan
+    )
+
+  );
+
+
+  setTextInfra(
+
+    "infraTotalKontrak",
+
+    formatRupiahInfra(
+      data.totalKontrak
+    )
+
+  );
+
+
+  /* ==========================================
+     TERMIN PEMBAYARAN
+  =========================================== */
+
+  setTextInfra(
+
+    "infraTotalPersenBayar",
+
+    data.totalPersenBayar + "%"
+
+  );
+
+
+  setTextInfra(
+
+    "infraTotalNominalBayar",
+
+    formatRupiahInfra(
+      data.totalNominalBayar
+    )
+
+  );
+
+
+  /* ==========================================
+     RETENSI
+  =========================================== */
+
+  setTextInfra(
+
+    "infraNominalRetensi",
+
+    formatRupiahInfra(
+      data.nominalRetensi
+    )
+
+  );
+
+
+  setTextInfra(
+
+    "infraPersenKeseluruhan",
+
+    data.totalPersenKeseluruhan + "%"
+
+  );
+
+
+  /* ==========================================
+     EAF DESCRIPTION
+  =========================================== */
+
+  const description =
+    getInfraElement(
+      "infraDescriptionEAF"
+    );
+
+
+  if (description) {
+
+    description.value =
+      data.descriptionEAF;
+
+  }
+
+
+  /* ==========================================
+     NOMINAL REFERENSI
+  =========================================== */
+
+  setTextInfra(
+
+    "infraNominalReferensi",
+
+    formatRupiahInfra(
+      data.nominalReferensi
+    )
+
+  );
+
+
+  /* ==========================================
+     TOTAL PENGAJUAN MANUAL
+  =========================================== */
+
+  setTextInfra(
+
+    "infraTotalPengajuanPreview",
+
+    formatRupiahInfra(
+      data.totalPengajuan
+    )
+
+  );
+
+
+  /* ==========================================
+     VALIDASI
+  =========================================== */
+
+  validasiTerminInfra(data);
+
+  validasiPengajuanInfra(data);
+
+
+  /* ==========================================
+     UPDATE PREVIEW
+
+     Aktif setelah Tahap 4 diintegrasikan.
+  =========================================== */
+
+  if (
+
+    typeof renderFormInfra === "function"
+
+  ) {
+
+    renderFormInfra();
+
+  }
+
+
+  return data;
+
+}
+
+
+/* =========================================================
+   23. FORMAT INPUT NOMINAL
+========================================================= */
+
+function formatInputNominalInfra(input) {
+
+  if (!input) return;
+
+
+  if (input.value.trim() === "") {
+
+    return;
+
+  }
+
+
+  const value =
+    parseAngkaInfra(input.value);
+
+
+  input.value =
+    formatAngkaInfra(value);
+
+
+  hitungFormInfra();
+
+}
+
+
+/* =========================================================
+   24. INITIALIZE CALCULATION EVENT
+========================================================= */
+
+function initFormInfraCalculation() {
+
+  const formBox =
+    getInfraElement("formInfraBox");
+
+
+  if (!formBox) {
+
+    console.warn(
+
+      "Form Infra: formInfraBox tidak ditemukan."
+
+    );
+
+    return;
+
+  }
+
+
+  if (
+
+    formBox.dataset.infraCalcReady === "true"
+
+  ) {
+
+    return;
+
+  }
+
+
+  formBox.dataset.infraCalcReady =
+    "true";
+
+
+  /* ==========================================
+     INITIALIZE DROPDOWN DAN TERMIN
+  =========================================== */
+
+  initDropdownRetensiInfra();
+
+  initDefaultTerminInfra();
+
+
+  /* ==========================================
+     REALTIME INPUT EVENT
+  =========================================== */
+
+  formBox.addEventListener(
+
+    "input",
+
+    function(event) {
+
+      if (
+
+        event.target.matches(
+
+          "input:not([readonly]), " +
+
+          "textarea:not([readonly])"
+
+        )
+
+      ) {
+
+        hitungFormInfra();
+
+      }
+
+    }
+
+  );
+
+
+  /* ==========================================
+     CHANGE DROPDOWN
+  =========================================== */
+
+  formBox.addEventListener(
+
+    "change",
+
+    function(event) {
+
+      if (
+
+        event.target.matches("select")
+
+      ) {
+
+        hitungFormInfra();
+
+      }
+
+    }
+
+  );
+
+
+  /* ==========================================
+     TAMBAH TERMIN
+  =========================================== */
+
+  getInfraElement("infraTambahTermin")
+    ?.addEventListener(
+
+      "click",
+
+      tambahTerminInfraBaru
+
+    );
+
+
+  /* ==========================================
+     HAPUS TERMIN - EVENT DELEGATION
+  =========================================== */
+
+  getInfraElement("infraTerminBody")
+    ?.addEventListener(
+
+      "click",
+
+      function(event) {
+
+        const button =
+          event.target.closest(
+
+            ".infra-hapus-termin"
+
+          );
+
+
+        if (button) {
+
+          hapusTerminInfra(button);
+
+        }
+
+      }
+
+    );
+
+
+  /* ==========================================
+     FORMAT HARGA DAN NOMINAL EAF
+  =========================================== */
+
+  [
+
+    "infraHarga",
+
+    "infraTotalPengajuan"
+
+  ].forEach(id => {
+
+    const input =
+      getInfraElement(id);
+
+
+    input?.addEventListener(
+
+      "blur",
+
+      function() {
+
+        formatInputNominalInfra(this);
+
+      }
+
+    );
+
+  });
+
+
+  /* ==========================================
+     INITIAL CALCULATION
+  =========================================== */
+
+  hitungFormInfra();
+
+
+  console.log(
+
+    "Form Infra: Calculation Engine siap."
+
+  );
+
+}
+
+
+/* =========================================================
+   25. INITIALIZE
+========================================================= */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+
+    "DOMContentLoaded",
+
+    initFormInfraCalculation
+
+  );
+
+} else {
+
+  initFormInfraCalculation();
+
+}
+
+
+/* =========================================================
+   END FORM INFRA
+   TAHAP 3 - CALCULATION ENGINE & DYNAMIC TERMIN
+========================================================= */
+
+
+/* =========================================================
+   FORM INFRA V1.0
+   TAHAP 4 - PREVIEW DOCUMENT ENGINE
+   FORM PENCAIRAN OPNAME + EAF
+========================================================= */
+
+
+/* =========================================================
+   01. CONFIGURATION DOCUMENT
+========================================================= */
+
+const INFRA_DOCUMENT_CONFIG = {
+
+  logoRaja: "Asset/kop.png",
+
+  logoTrusmi: "Asset/tg.png",
+
+  nomorDokumenOpname: "FM/RK-PRC/TG/001",
+
+  nomorDokumenEAF: "FM/HO-FAC/TG/001",
+
+  tanggalTerbit: "01 September 2016",
+
+  revisi: "00",
+
+  signatures: [
+
+    {
+      label: "Diperiksa Oleh",
+      nama: "Kiki",
+      jabatan: "Accounting"
+    },
+
+    {
+      label: "Mengetahui",
+      nama: "Teuku Raja Sri Mustika",
+      jabatan: "GM Produksi"
+    },
+
+    {
+      label: "Disetujui Oleh",
+      nama: "H. Ibnu Riyanto",
+      jabatan: "Direktur"
+    }
+
+  ]
+
+};
+
+
+/* =========================================================
+   02. HELPER ESCAPE HTML
+========================================================= */
+
+function escapeInfraHTML(value) {
+
+  return String(value ?? "")
+
+    .replace(/&/g, "&amp;")
+
+    .replace(/</g, "&lt;")
+
+    .replace(/>/g, "&gt;")
+
+    .replace(/"/g, "&quot;")
+
+    .replace(/'/g, "&#039;");
+
+}
+
+
+/* =========================================================
+   03. FORMAT TANGGAL INDONESIA
+
+   2026-12-11 menjadi 11 Desember 2026
+========================================================= */
+
+function formatTanggalInfra(value) {
+
+  if (!value) return "-";
+
+
+  const bulan = [
+
+    "Januari",
+
+    "Februari",
+
+    "Maret",
+
+    "April",
+
+    "Mei",
+
+    "Juni",
+
+    "Juli",
+
+    "Agustus",
+
+    "September",
+
+    "Oktober",
+
+    "November",
+
+    "Desember"
+
+  ];
+
+
+  const parts =
+    String(value).split("-");
+
+
+  if (parts.length !== 3) {
+
+    return escapeInfraHTML(value);
+
+  }
+
+
+  const tahun = parts[0];
+
+  const indexBulan =
+    Number(parts[1]) - 1;
+
+  const tanggal =
+    Number(parts[2]);
+
+
+  if (
+
+    indexBulan < 0 ||
+
+    indexBulan > 11 ||
+
+    tanggal < 1 ||
+
+    tanggal > 31
+
+  ) {
+
+    return "-";
+
+  }
+
+
+  return (
+
+    tanggal + " " +
+
+    bulan[indexBulan] + " " +
+
+    tahun
+
+  );
+
+}
+
+
+/* =========================================================
+   04. FORMAT NOMINAL TANPA RP
+========================================================= */
+
+function formatNominalDokumenInfra(value) {
+
+  return Math.round(
+
+    Number(value) || 0
+
+  ).toLocaleString("id-ID");
+
+}
+
+
+/* =========================================================
+   05. MONEY CELL
+
+   RP DI KIRI
+   NOMINAL DI KANAN
+========================================================= */
+
+function renderMoneyInfra(value) {
+
+  return `
+
+    <div
+      class="infra-money-content"
+      style="
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:4px;
+        white-space:nowrap;
+      "
+    >
+
+      <span class="infra-rp-symbol">
+
+        Rp
+
+      </span>
+
+
+      <span class="infra-money-value">
+
+        ${formatNominalDokumenInfra(value)}
+
+      </span>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   06. CHECKBOX DOKUMEN
+========================================================= */
+
+function renderCheckboxInfra(checked = false) {
+
+  return `
+
+    <span
+
+      class="fo-checkbox infra-checkbox"
+
+      style="
+        display:inline-flex;
+        justify-content:center;
+        align-items:center;
+        vertical-align:middle;
+        font-size:10px;
+        line-height:1;
+      "
+
+    >
+
+      ${checked ? "✓" : ""}
+
+    </span>
+
+  `;
+
+}
+
+
+/* =========================================================
+   07. HEADER DOKUMEN
+
+   TYPE:
+   - opname
+   - eaf
+========================================================= */
+
+function renderHeaderDokumenInfra(type = "opname") {
+
+  const config =
+    INFRA_DOCUMENT_CONFIG;
+
+
+  const isEAF =
+    type === "eaf";
+
+
+  const logo = isEAF
+
+    ? config.logoTrusmi
+
+    : config.logoRaja;
+
+
+  const company = isEAF
+
+    ? "FINANCE &amp; ACCOUNTING"
+
+    : "RAJA SUKSES PROPERTINDO";
+
+
+  const title = isEAF
+
+    ? "EXPENSES APPROVAL FORM (EAF)"
+
+    : "FORM PENCAIRAN OPNAME";
+
+
+  const nomorDokumen = isEAF
+
+    ? config.nomorDokumenEAF
+
+    : config.nomorDokumenOpname;
+
+
+  return `
+
+    <table
+
+      class="
+        fo-header-table
+        infra-header-table
+        ${isEAF ? "fo-eaf-header infra-eaf-header" : ""}
+      "
+
+    >
+
+      <colgroup>
+
+        <col style="width:19%">
+
+        <col style="width:30%">
+
+        <col style="width:13%">
+
+        <col style="width:38%">
+
+      </colgroup>
+
+
+      <tbody>
+
+
+        <tr>
+
+          <td
+
+            class="
+              fo-logo-cell
+              ${isEAF
+                ? "fo-logo-trusmi-cell"
+                : "fo-logo-raja-cell"}
+            "
+
+            rowspan="3"
+
+          >
+
+            <img
+
+              src="${escapeInfraHTML(logo)}"
+
+              class="
+                fo-kop-img
+                ${isEAF
+                  ? "fo-kop-trusmi"
+                  : "fo-kop-raja"}
+              "
+
+              alt="${isEAF
+                ? "Trusmi Group"
+                : "Raja Sukses Propertindo"}"
+
+            >
+
+          </td>
+
+
+          <td class="fo-company-title">
+
+            TRUSMI GROUP
+
+          </td>
+
+
+          <td class="fo-doc-info">
+
+            No. Doc
+
+          </td>
+
+
+          <td class="fo-doc-value">
+
+            ${escapeInfraHTML(nomorDokumen)}
+
+          </td>
+
+        </tr>
+
+
+        <tr>
+
+          <td class="fo-company-title">
+
+            ${company}
+
+          </td>
+
+
+          <td class="fo-doc-info">
+
+            Tanggal Terbit
+
+          </td>
+
+
+          <td class="fo-doc-value">
+
+            ${escapeInfraHTML(config.tanggalTerbit)}
+
+          </td>
+
+        </tr>
+
+
+        <tr>
+
+          <td class="fo-main-title">
+
+            ${title}
+
+          </td>
+
+
+          <td class="fo-doc-info">
+
+            Rev
+
+          </td>
+
+
+          <td class="fo-doc-value">
+
+            ${escapeInfraHTML(config.revisi)}
+
+          </td>
+
+        </tr>
+
+
+      </tbody>
+
+    </table>
+
+  `;
+
+}
+
+
+/* =========================================================
+   08. IDENTITAS PEKERJAAN
+========================================================= */
+
+function renderIdentitasInfra(data) {
+
+  const proyek =
+    escapeInfraHTML(data.proyek || "-");
+
+  const pekerjaan =
+    escapeInfraHTML(data.pekerjaan || "-");
+
+  const nomorSPK =
+    escapeInfraHTML(data.nomorSPK || "-");
+
+  const pemborong =
+    escapeInfraHTML(data.pemborong || "-");
+
+  const tanggal =
+    formatTanggalInfra(data.tanggal);
+
+
+  return `
+
+    <div class="fo-info-section infra-info-section">
+
+
+      <div class="fo-info-left infra-info-left">
+
+
+        <div class="fo-info-row">
+
+          <strong>Nama Proyek</strong>
+
+          <span>:</span>
+
+          <span>${proyek}</span>
+
+        </div>
+
+
+        <div class="fo-info-row">
+
+          <strong>Nama Pekerjaan</strong>
+
+          <span>:</span>
+
+          <span>${pekerjaan}</span>
+
+        </div>
+
+
+        <div
+
+          class="
+            fo-info-row
+            fo-info-detail
+            infra-spk-row
+          "
+
+        >
+
+          <strong></strong>
+
+          <span></span>
+
+          <span
+
+            style="text-align:right;"
+
+          >
+
+            ${nomorSPK}
+
+          </span>
+
+        </div>
+
+
+        <div class="fo-info-row">
+
+          <strong>Nama Pemborong</strong>
+
+          <span>:</span>
+
+          <span>${pemborong}</span>
+
+        </div>
+
+
+        <div class="fo-info-row">
+
+          <strong>Tanggal</strong>
+
+          <span>:</span>
+
+          <span>${tanggal}</span>
+
+        </div>
+
+
+      </div>
+
+
+      <div class="fo-payment-type infra-payment-type">
+
+
+        <label>
+
+          ${renderCheckboxInfra(
+
+            data.metodePembayaran === "cash"
+
+          )}
+
+          Cash/Mingguan
+
+        </label>
+
+
+        <label>
+
+          ${renderCheckboxInfra(
+
+            data.metodePembayaran === "tempo"
+
+          )}
+
+          Tempo
+
+        </label>
+
+
+      </div>
+
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   09. URAIAN VOLUME PEKERJAAN
+========================================================= */
+
+function renderUraianVolumeInfra(data) {
+
+  const pekerjaan =
+    escapeInfraHTML(
+
+      data.pekerjaan || "Pekerjaan Infrastruktur"
+
+    );
+
+
+  const volume =
+    formatAngkaInfra(data.volume);
+
+
+  const satuan =
+    escapeInfraHTML(data.satuan || "-");
+
+
+  const harga =
+    formatAngkaInfra(data.harga);
+
+
+  return `
+
+    <div class="infra-volume-description">
+
+
+      <div>
+
+        Total volume pekerjaan :
+
+      </div>
+
+
+      <div>
+
+        - ${pekerjaan} (Material + Upah)
+
+      </div>
+
+
+      <div>
+
+        ${volume}
+
+        ${satuan}
+
+        × Rp ${harga}
+
+      </div>
+
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   10. RENDER BARIS TERMIN PEMBAYARAN
+========================================================= */
+
+function renderTerminRowsInfra(data) {
+
+  const termin =
+
+    Array.isArray(data.termin)
+
+      ? data.termin
+
+      : [];
+
+
+  return termin.map((item, index) => {
+
+
+    const isSelected =
+
+      data.jenisPengajuan === "opname" &&
+
+      Number(data.progresDiajukan) ===
+
+      Number(item.progres);
+
+
+    return `
+
+      <tr
+
+        class="
+          infra-termin-preview-row
+          ${isSelected ? "infra-selected-termin" : ""}
+        "
+
+      >
+
+
+        <td class="fo-center">
+
+          ${index + 2}
+
+        </td>
+
+
+        <td class="infra-termin-description">
+
+          Pembayaran progres
+
+          ${Number(item.progres) || 0}%
+
+        </td>
+
+
+        <td class="fo-money">
+
+          ${renderMoneyInfra(item.nominal)}
+
+        </td>
+
+
+        <td></td>
+
+
+      </tr>
+
+    `;
+
+  }).join("");
+
+}
+
+
+/* =========================================================
+   11. RENDER TABEL PEMBAYARAN INFRA
+
+   NILAI PEKERJAAN
+   TERMIN DINAMIS
+   RETENSI
+   TOTAL NOMINAL REFERENSI PENGAJUAN
+========================================================= */
+
+function renderTabelPembayaranInfra(data) {
+
+  const terminRows =
+    renderTerminRowsInfra(data);
+
+
+  const nomorRetensi =
+
+    (data.termin?.length || 0) + 2;
+
+
+  const isRetensi =
+    data.jenisPengajuan === "retensi";
+
+
+  return `
+
+    <table
+
+      class="
+        fo-payment-table
+        infra-payment-table
+      "
+
+    >
+
+
+      <colgroup>
+
+        <col style="width:10%">
+
+        <col style="width:51%">
+
+        <col style="width:19%">
+
+        <col style="width:20%">
+
+      </colgroup>
+
+
+      <thead>
+
+        <tr>
+
+          <th>No.</th>
+
+          <th>Uraian Pembayaran</th>
+
+          <th>Jumlah</th>
+
+          <th>Total</th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody>
+
+
+        <!-- =====================================
+             NILAI PEKERJAAN MC100
+        ====================================== -->
+
+        <tr
+
+          class="
+            fo-main-payment-row
+            infra-volume-row
+          "
+
+        >
+
+          <td
+
+            class="fo-center"
+
+            rowspan="2"
+
+          >
+
+            1
+
+          </td>
+
+
+          <td class="fo-description-cell">
+
+            ${renderUraianVolumeInfra(data)}
+
+          </td>
+
+
+          <td class="fo-money">
+
+            ${renderMoneyInfra(
+
+              data.nilaiPekerjaan
+
+            )}
+
+          </td>
+
+
+          <td></td>
+
+
+        </tr>
+
+
+        <!-- TOTAL KONTRAK -->
+
+        <tr class="fo-total-row infra-contract-row">
+
+
+          <td
+
+            colspan="2"
+
+            class="fo-center fo-bold"
+
+          >
+
+            Total
+
+          </td>
+
+
+          <td class="fo-money fo-bold">
+
+            ${renderMoneyInfra(
+
+              data.totalKontrak
+
+            )}
+
+          </td>
+
+
+        </tr>
+
+
+        <!-- TERMIN PEMBAYARAN DINAMIS -->
+
+        ${terminRows}
+
+
+        <!-- RETENSI -->
+
+        <tr
+
+          class="
+            infra-retention-row
+            ${isRetensi
+              ? "infra-selected-retention"
+              : ""}
+          "
+
+        >
+
+
+          <td class="fo-center">
+
+            ${nomorRetensi}
+
+          </td>
+
+
+          <td>
+
+            Retensi
+
+            ${Number(data.persenRetensi) || 0}%
+
+          </td>
+
+
+          <td></td>
+
+
+          <td class="fo-money">
+
+            ${renderMoneyInfra(
+
+              data.nominalRetensi
+
+            )}
+
+          </td>
+
+
+        </tr>
+
+
+        <!-- TOTAL REFERENSI PENGAJUAN -->
+
+        <tr
+
+          class="
+            fo-grand-total
+            infra-grand-total
+          "
+
+        >
+
+
+          <td
+
+            colspan="3"
+
+            class="fo-center fo-bold"
+
+          >
+
+            Total
+
+          </td>
+
+
+          <td class="fo-money fo-bold">
+
+            ${renderMoneyInfra(
+
+              data.nominalReferensi
+
+            )}
+
+          </td>
+
+
+        </tr>
+
+
+      </tbody>
+
+
+    </table>
+
+  `;
+
+}
+
+
+/* =========================================================
+   12. RENDER TANDA TANGAN
+
+   ACCOUNTING
+   GM PRODUKSI
+   DIREKTUR
+========================================================= */
+
+function renderTandaTanganInfra() {
+
+  const signatures =
+
+    INFRA_DOCUMENT_CONFIG.signatures;
+
+
+  const labels = signatures.map(item => `
+
+    <td>
+
+      ${escapeInfraHTML(item.label)}
+
+    </td>
+
+  `).join("");
+
+
+  const spaces = signatures.map(() => `
+
+    <td
+
+      class="
+        fo-sign-space
+        infra-sign-space
+      "
+
+    ></td>
+
+  `).join("");
+
+
+  const names = signatures.map(item => `
+
+    <td>
+
+      <strong>
+
+        <u>
+
+          ${escapeInfraHTML(item.nama)}
+
+        </u>
+
+      </strong>
+
+      <br>
+
+      ${escapeInfraHTML(item.jabatan)}
+
+    </td>
+
+  `).join("");
+
+
+  return `
+
+    <table
+
+      class="
+        fo-sign-table
+        infra-sign-table
+      "
+
+    >
+
+
+      <tbody>
+
+
+        <tr>
+
+          ${labels}
+
+        </tr>
+
+
+        <tr>
+
+          ${spaces}
+
+        </tr>
+
+
+        <tr>
+
+          ${names}
+
+        </tr>
+
+
+      </tbody>
+
+
+    </table>
+
+  `;
+
+}
+
+
+/* =========================================================
+   13. INFORMASI EAF
+========================================================= */
+
+function renderInformasiEAFInfra() {
+
+  return `
+
+    <div
+
+      class="
+        fo-eaf-info
+        infra-eaf-info
+      "
+
+    >
+
+
+      <div class="fo-eaf-line">
+
+        <span>No.</span>
+
+        <span>
+
+          ........................................
+
+        </span>
+
+      </div>
+
+
+      <div class="fo-eaf-check">
+
+        ${renderCheckboxInfra(false)}
+
+        Receipt Verification
+
+      </div>
+
+
+      <div class="fo-eaf-line">
+
+        <span>Date</span>
+
+        <span>
+
+          ........................................
+
+        </span>
+
+      </div>
+
+
+      <div class="fo-eaf-check">
+
+        ${renderCheckboxInfra(false)}
+
+        Cash Advance
+
+      </div>
+
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   14. METODE PEMBAYARAN EAF
+
+   DIBIARKAN KOSONG SESUAI REFERENSI
+========================================================= */
+
+function renderMetodeEAFInfra() {
+
+  return `
+
+    <div
+
+      class="
+        fo-payment-method
+        infra-eaf-payment-method
+      "
+
+    >
+
+
+      <span>
+
+        ${renderCheckboxInfra(false)}
+
+        Cash
+
+      </span>
+
+
+      <span>
+
+        ${renderCheckboxInfra(false)}
+
+        Bank Transfer
+
+      </span>
+
+
+      <span>
+
+        ${renderCheckboxInfra(false)}
+
+        Giro
+
+      </span>
+
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   15. RENDER TABEL EAF
+
+   DESCRIPTION:
+   OTOMATIS DARI HASIL TAHAP 3
+
+   TOTAL:
+   INPUT MANUAL USER
+========================================================= */
+
+function renderTabelEAFInfra(data) {
+
+  const description =
+
+    escapeInfraHTML(
+
+      data.descriptionEAF || "-"
+
+    );
+
+
+  return `
+
+    <table
+
+      class="
+        fo-eaf-table
+        infra-eaf-table
+      "
+
+    >
+
+
+      <colgroup>
+
+        <col style="width:7%">
+
+        <col style="width:50%">
+
+        <col style="width:23%">
+
+        <col style="width:20%">
+
+      </colgroup>
+
+
+      <thead>
+
+
+        <tr>
+
+          <th>No</th>
+
+          <th>Description</th>
+
+          <th>Total</th>
+
+          <th>Remark</th>
+
+        </tr>
+
+
+      </thead>
+
+
+      <tbody>
+
+
+        <tr class="infra-eaf-description-row">
+
+
+          <td
+
+            class="fo-center"
+
+            style="vertical-align:top;"
+
+          >
+
+            1
+
+          </td>
+
+
+          <td
+
+            class="
+              fo-eaf-description
+              infra-eaf-description
+            "
+
+            style="
+              vertical-align:top;
+              font-weight:700;
+              overflow-wrap:anywhere;
+            "
+
+          >
+
+            ${description}
+
+
+          </td>
+
+
+          <td
+
+            class="fo-money fo-bold"
+
+            style="vertical-align:top;"
+
+          >
+
+            ${renderMoneyInfra(
+
+              data.totalPengajuan
+
+            )}
+
+          </td>
+
+
+          <td></td>
+
+
+        </tr>
+
+
+      </tbody>
+
+
+    </table>
+
+  `;
+
+}
+
+
+/* =========================================================
+   16. BUDGET SECTION EAF
+========================================================= */
+
+function renderBudgetEAFInfra() {
+
+  return `
+
+    <div
+
+      class="
+        fo-budget-section
+        infra-budget-section
+      "
+
+    >
+
+
+      <div>
+
+        Budget Total :
+
+        ....................................
+
+      </div>
+
+
+      <div>
+
+        Cash Back :
+
+        ....................................
+
+      </div>
+
+
+      <div>
+
+        Budget Remain :
+
+        ....................................
+
+      </div>
+
+
+      <div>
+
+        Received By :
+
+        ....................................
+
+      </div>
+
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   17. SIGNATURE SECTION EAF
+========================================================= */
+
+function renderSignatureEAFInfra() {
+
+  return `
+
+    <table
+
+      class="
+        fo-eaf-sign-table
+        infra-eaf-sign-table
+      "
+
+    >
+
+
+      <tbody>
+
+
+        <tr>
+
+          <td>Prepared By</td>
+
+          <td>Verified By</td>
+
+          <td>Approved By</td>
+
+        </tr>
+
+
+        <tr>
+
+          <td></td>
+
+          <td></td>
+
+          <td></td>
+
+        </tr>
+
+
+      </tbody>
+
+
+    </table>
+
+  `;
+
+}
+
+
+/* =========================================================
+   18. RENDER FULL EAF
+========================================================= */
+
+function renderEAFInfra(data) {
+
+  return `
+
+    <section
+
+      class="infra-eaf-section"
+
+      style="
+        width:94%;
+        margin:35px auto 0;
+        break-inside:avoid;
+        page-break-inside:avoid;
+      "
+
+    >
+
+
+      ${renderHeaderDokumenInfra("eaf")}
+
+
+      ${renderInformasiEAFInfra()}
+
+
+      ${renderMetodeEAFInfra()}
+
+
+      ${renderTabelEAFInfra(data)}
+
+
+      ${renderBudgetEAFInfra()}
+
+
+      ${renderSignatureEAFInfra()}
+
+
+    </section>
+
+  `;
+
+}
+
+
+/* =========================================================
+   19. MAIN PREVIEW ENGINE
+
+   PENTING:
+   TIDAK MEMANGGIL hitungFormInfra()
+   UNTUK MENCEGAH INFINITE RECURSION
+========================================================= */
+
+function renderFormInfra() {
+
+
+  /* ==========================================
+     VALIDASI JENIS BA AKTIF
+  =========================================== */
+
+  if (
+
+    !isJenisFormInfra(
+
+      getJenisBAAktif()
+
+    )
+
+  ) {
+
+    return;
+
+  }
+
+
+  /* ==========================================
+     PREVIEW OUTPUT
+  =========================================== */
+
+  const output =
+
+    document.getElementById("output");
+
+
+  if (!output) {
+
+    console.error(
+
+      "Form Infra: elemen output tidak ditemukan."
+
+    );
+
+    return;
+
+  }
+
+
+  /* ==========================================
+     AMBIL DATA TAHAP 3
+  =========================================== */
+
+  const data =
+    getDataFormInfra();
+
+
+  /* ==========================================
+     RENDER HALAMAN A4
+  =========================================== */
+
+  output.innerHTML = `
+
+
+    <div
+
+      class="
+        page
+        form-opname-page
+        form-infra-page
+      "
+
+    >
+
+
+      <div
+
+        class="
+          fo-document
+          infra-document
+        "
+
+      >
+
+
+        <!-- =================================
+             A. HEADER OPNAME
+        ================================== -->
+
+        ${renderHeaderDokumenInfra("opname")}
+
+
+        <!-- =================================
+             B. IDENTITAS
+        ================================== -->
+
+        ${renderIdentitasInfra(data)}
+
+
+        <!-- =================================
+             C. TABEL PEMBAYARAN
+        ================================== -->
+
+        ${renderTabelPembayaranInfra(data)}
+
+
+        <!-- =================================
+             D. TANDA TANGAN
+        ================================== -->
+
+        ${renderTandaTanganInfra()}
+
+
+        <!-- =================================
+             E. EXPENSES APPROVAL FORM
+        ================================== -->
+
+        ${renderEAFInfra(data)}
+
+
+      </div>
+
+
+    </div>
+
+
+  `;
+
+
+  /* ==========================================
+     APPLY ZOOM EXISTING
+  =========================================== */
+
+  /* ==========================================
+     AUTO FIT DOCUMENT A4
+  =========================================== */
+
+  if (
+
+    typeof fitInfraAfterImagesLoaded === "function"
+
+  ) {
+
+    fitInfraAfterImagesLoaded();
+
+  }
+
+
+  /* ==========================================
+     APPLY ZOOM EXISTING
+  =========================================== */
+
+  if (
+
+    typeof applyPreviewZoom === "function"
+
+  ) {
+
+    requestAnimationFrame(() => {
+
+      applyPreviewZoom();
+
+    });
+
+  }
+
+
+}
+
+
+/* =========================================================
+   20. INITIALIZE PREVIEW
+========================================================= */
+
+function initFormInfraPreview() {
+
+  if (
+
+    isJenisFormInfra(
+
+      getJenisBAAktif()
+
+    )
+
+  ) {
+
+    renderFormInfra();
+
+  }
+
+
+  console.log(
+
+    "Form Infra: Preview Document Engine siap."
+
+  );
+
+}
+
+
+/* =========================================================
+   21. INITIALIZE
+========================================================= */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+
+    "DOMContentLoaded",
+
+    initFormInfraPreview
+
+  );
+
+} else {
+
+  initFormInfraPreview();
+
+}
+
+
+/* =========================================================
+   END FORM INFRA
+   TAHAP 4 - PREVIEW DOCUMENT ENGINE
+========================================================= */
+
+
+/* =========================================================
+   FORM INFRA V1.1
+   INTEGRASI MASTER PROJECT & MASTER PIHAK
+========================================================= */
+
+
+/* =========================================================
+   01. REFRESH DROPDOWN PEMBORONG INFRA
+========================================================= */
+
+function refreshPemborongInfra() {
+
+  const select =
+    document.getElementById("infraPemborong");
+
+  if (!select) return;
+
+
+  /* ==========================================
+     SIMPAN PILIHAN SEBELUMNYA
+  =========================================== */
+
+  const currentValue = select.value;
+
+
+  /* ==========================================
+     AMBIL MASTER PIHAK AKTIF
+  =========================================== */
+
+  const pihak = getMasterPihak()
+
+    .filter(item =>
+
+      item.status === "aktif" &&
+
+      String(item.nama || "").trim() !== ""
+
+    )
+
+    .sort((a, b) =>
+
+      String(a.nama || "")
+
+        .localeCompare(
+
+          String(b.nama || ""),
+
+          "id"
+
+        )
+
+    );
+
+
+  /* ==========================================
+     RESET DROPDOWN
+  =========================================== */
+
+  select.innerHTML = `
+
+    <option value="">
+      Pilih Nama Pemborong
+    </option>
+
+  `;
+
+
+  /* ==========================================
+     TAMBAHKAN DATA MASTER PIHAK
+  =========================================== */
+
+  pihak.forEach(item => {
+
+    const option =
+      document.createElement("option");
+
+
+    // VALUE menggunakan nama, bukan index.
+
+    option.value =
+      item.nama;
+
+
+    option.textContent =
+      item.nama;
+
+
+    option.dataset.pihakId =
+      item.id || "";
+
+
+    option.dataset.jabatan =
+      item.jabatan || "";
+
+
+    select.appendChild(option);
+
+  });
+
+
+  /* ==========================================
+     RESTORE PILIHAN SEBELUMNYA
+  =========================================== */
+
+  if (currentValue) {
+
+    const exists =
+
+      Array.from(select.options)
+
+        .some(option =>
+
+          option.value === currentValue
+
+        );
+
+
+    if (!exists) {
+
+      const historicalOption =
+        document.createElement("option");
+
+
+      historicalOption.value =
+        currentValue;
+
+
+      historicalOption.textContent =
+
+        currentValue + " (Data Lama)";
+
+
+      historicalOption.dataset.historical =
+        "true";
+
+
+      select.appendChild(historicalOption);
+
+    }
+
+
+    select.value =
+      currentValue;
+
+  }
+
+
+  /* ==========================================
+     REFRESH TAMPILAN SELECT2
+  =========================================== */
+
+  if (
+
+    typeof $ !== "undefined" &&
+
+    $(select).hasClass(
+      "select2-hidden-accessible"
+    )
+
+  ) {
+
+    $(select).trigger("change.select2");
+
+  }
+
+}
+
+
+/* =========================================================
+   02. INITIALIZE SELECT2 FORM INFRA
+========================================================= */
+
+function initSelect2FormInfra() {
+
+  if (
+
+    typeof $ === "undefined" ||
+
+    typeof $.fn.select2 !== "function"
+
+  ) {
+
+    return;
+
+  }
+
+
+  const dropdowns = [
+
+    {
+
+      id: "infraProyek",
+
+      placeholder: "Cari Project..."
+
+    },
+
+    {
+
+      id: "infraPemborong",
+
+      placeholder: "Cari Nama Pemborong..."
+
+    }
+
+  ];
+
+
+  dropdowns.forEach(item => {
+
+    const select = $("#" + item.id);
+
+    if (!select.length) return;
+
+
+    if (
+
+      !select.hasClass(
+        "select2-hidden-accessible"
+      )
+
+    ) {
+
+      select.select2({
+
+        placeholder: item.placeholder,
+
+        width: "100%",
+
+        allowClear: true,
+
+        language: {
+
+          noResults: function() {
+
+            return "Data tidak ditemukan.";
+
+          },
+
+          searching: function() {
+
+            return "Mencari data...";
+
+          }
+
+        }
+
+      });
+
+    }
+
+
+    /* ========================================
+       REALTIME PREVIEW SELECT2
+    ========================================= */
+
+    select
+
+      .off("change.infraMaster")
+
+      .on("change.infraMaster", function() {
+
+        if (
+
+          isJenisFormInfra(
+            getJenisBAAktif()
+          )
+
+        ) {
+
+          hitungFormInfra();
+
+        }
+
+      });
+
+  });
+
+}
+
+
+/* =========================================================
+   03. REFRESH MASTER DATA FORM INFRA
+========================================================= */
+
+function refreshMasterDataInfra() {
+
+  const proyek =
+    document.getElementById("infraProyek");
+
+
+  if (proyek) {
+
+    refreshProjectDropdowns();
+
+
+    if (
+
+      typeof $ !== "undefined" &&
+
+      $(proyek).hasClass(
+        "select2-hidden-accessible"
+      )
+
+    ) {
+
+      $(proyek).trigger("change.select2");
+
+    }
+
+  }
+
+
+  refreshPemborongInfra();
+
+  initSelect2FormInfra();
+
+}
+
+
+/* =========================================================
+   04. LOAD DATABASE FORM INFRA
+========================================================= */
+
+let infraMasterLoading = false;
+
+
+async function loadMasterDataInfra() {
+
+  if (infraMasterLoading) return;
+
+  infraMasterLoading = true;
+
+
+  try {
+
+    /* Tampilkan cache terlebih dahulu. */
+
+    refreshMasterDataInfra();
+
+
+    /* Ambil data terbaru dari database. */
+
+    await Promise.all([
+
+      loadMasterProjectDatabase(false),
+
+      loadMasterPihakDatabase(false)
+
+    ]);
+
+
+    /* Refresh setelah database selesai. */
+
+    refreshMasterDataInfra();
+
+
+    if (
+
+      isJenisFormInfra(
+        getJenisBAAktif()
+      )
+
+    ) {
+
+      hitungFormInfra();
+
+    }
+
+  } catch (error) {
+
+    console.error(
+
+      "Form Infra Master Data:",
+
+      error
+
+    );
+
+  } finally {
+
+    infraMasterLoading = false;
+
+  }
+
+}
+
+
+/* =========================================================
+   05. INITIALIZE MASTER DATA
+========================================================= */
+
+function initMasterDataInfra() {
+
+  refreshMasterDataInfra();
+
+
+  const jenisSelect =
+    document.getElementById("jenisSelect");
+
+
+  jenisSelect?.addEventListener(
+
+    "change",
+
+    function() {
+
+      if (this.value === "form_infra") {
+
+        loadMasterDataInfra();
+
+      }
+
+    }
+
+  );
+
+
+  if (
+
+    isJenisFormInfra(
+      getJenisBAAktif()
+    )
+
+  ) {
+
+    loadMasterDataInfra();
+
+  }
+
+}
+
+
+/* =========================================================
+   06. INITIALIZE
+========================================================= */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+
+    "DOMContentLoaded",
+
+    initMasterDataInfra
+
+  );
+
+} else {
+
+  initMasterDataInfra();
+
+}
+
+
+/* =========================================================
+   END FORM INFRA V1.1
+   MASTER PROJECT & MASTER PIHAK
+========================================================= */
