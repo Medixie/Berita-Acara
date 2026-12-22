@@ -3117,6 +3117,11 @@ if (jenisSelect) {
 });
 
 function logout(){
+
+  sessionStorage.removeItem(CURRENT_USER_KEY);
+  sessionStorage.removeItem("BA_REFRESH_MODE");
+  sessionStorage.removeItem("BA_ACTIVE_PAGE");
+
   let loading = document.getElementById("loadingOverlay");
   loading.style.display = "flex";
 
@@ -6543,6 +6548,8 @@ function fitPreviewToContainer() {
 ========================================================= */
 
 function openPage(pageName) {
+
+  sessionStorage.setItem("BA_ACTIVE_PAGE", pageName);
 
   const pages =
     document.querySelectorAll(".app-page");
@@ -16900,7 +16907,6 @@ function buildFormOpnamePages(
 
 
           <td>
-
             <strong>
               Mengetahui
             </strong>
@@ -16909,13 +16915,14 @@ function buildFormOpnamePages(
             </div>
 
             <strong>
-              Teuku Raja Sri Mustika
+              <u>
+                ${document.getElementById("formOpnameKepalaCabang")?.value || "Teuku Raja Sri Mustika"}
+              </u>
             </strong>
 
             <br>
 
-            Purchasing
-
+            Kepala Cabang Project
           </td>
 
 
@@ -17451,22 +17458,13 @@ function buildFormOpnamePages(
 
 
           <td>
-
             <strong>
-              Mengetahui
+              <u>
+                ${document.getElementById("formOpnameKepalaCabang")?.value || "Teuku Raja Sri Mustika"}
+              </u>
             </strong>
-
-            <div class="fob-sign-space">
-            </div>
-
-            <strong>
-              Teuku Raja Sri Mustika
-            </strong>
-
             <br>
-
-            Purchasing
-
+            Kepala Cabang Project
           </td>
 
 
@@ -18408,10 +18406,12 @@ const logoTrusmi =
 
             <td>
               <strong>
-                <u>Teuku Raja Sri Mustika</u>
+                <u>
+                  ${document.getElementById("formOpnameKepalaCabang")?.value || "Teuku Raja Sri Mustika"}
+                </u>
               </strong>
               <br>
-              Purchasing
+              Kepala Cabang Project
             </td>
 
             <td>
@@ -22793,8 +22793,13 @@ const INFRA_DOCUMENT_CONFIG = {
 
     {
       label: "Mengetahui",
-      nama: "Teuku Raja Sri Mustika",
-      jabatan: "GM Produksi"
+
+      get nama() {
+        return getInfraValue("infraKepalaCabang")
+          || "Teuku Raja Sri Mustika";
+      },
+
+      jabatan: "Kepala Cabang Project"
     },
 
     {
@@ -24950,3 +24955,150 @@ if (document.readyState === "loading") {
    END FORM INFRA V1.1
    MASTER PROJECT & MASTER PIHAK
 ========================================================= */
+
+/* =========================================================
+   REFRESH FORM BA TANPA LOGIN ULANG
+========================================================= */
+
+async function refreshFormBA() {
+
+  const sessionUser =
+    sessionStorage.getItem(CURRENT_USER_KEY);
+
+  if (!sessionUser) {
+    showToast("Sesi login tidak ditemukan.", "warning");
+    return;
+  }
+
+  const yakin = await showConfirm({
+    title: "Refresh Form BA?",
+    message:
+      "Seluruh isian yang belum disimpan akan dikosongkan. Draft tersimpan dan riwayat BA tetap aman.",
+    confirmText: "Refresh Sekarang",
+    type: "danger"
+  });
+
+  if (!yakin) return;
+
+  // Tampilkan spinner sebelum halaman direfresh
+document.documentElement.classList.add(
+  "ba-session-restoring"
+);
+
+  // Tandai refresh dari tombol BA
+  sessionStorage.setItem("BA_REFRESH_MODE", "true");
+
+  // Buka halaman dalam kondisi baru
+  const url = new URL(window.location.href);
+
+  url.searchParams.set("_resetBA", Date.now());
+
+  window.location.replace(url.toString());
+}
+
+
+/* =========================================================
+   AUTO RESTORE LOGIN SESSION
+   REFRESH BROWSER TANPA LOGIN ULANG
+========================================================= */
+
+window.addEventListener("load", function () {
+
+  let user;
+
+  // Periksa sesi login yang tersimpan
+  try {
+
+    user = JSON.parse(
+      sessionStorage.getItem(CURRENT_USER_KEY)
+    );
+
+  } catch (error) {
+    return;
+  }
+
+  // Jika belum login, tetap di halaman login
+  if (!user || !user.id || !user.username) return;
+
+  // Periksa apakah refresh berasal dari tombol BA
+  const isRefreshBA =
+    sessionStorage.getItem("BA_REFRESH_MODE") === "true";
+
+  sessionStorage.removeItem("BA_REFRESH_MODE");
+
+  // Sembunyikan halaman login
+  document.getElementById("loginPage")
+    .style.display = "none";
+
+  // Tampilkan halaman utama
+  document.getElementById("mainPage")
+    .style.display = "block";
+
+  // Tampilkan sidebar
+  document.getElementById("sidebar")
+    .style.display = "block";
+
+  // Pulihkan identitas pengguna
+  updateLoggedInUserUI();
+
+  showDraft();
+
+  // Ambil halaman terakhir
+  const savedPage = isRefreshBA
+    ? "buatBA"
+    : sessionStorage.getItem("BA_ACTIVE_PAGE");
+
+  const targetPage =
+    document.getElementById("page-" + savedPage);
+
+  const activePage =
+    targetPage?.classList.contains("app-page")
+      ? savedPage
+      : "dashboard";
+
+  // Buka kembali halaman terakhir
+  openPage(activePage);
+
+  if (activePage === "buatBA") {
+    showBAStep(1);
+  }
+
+  updateDraftStatus();
+
+  // Bersihkan parameter refresh
+  if (isRefreshBA) {
+
+    try {
+
+      const url = new URL(window.location.href);
+
+      url.searchParams.delete("_resetBA");
+
+      window.history.replaceState(
+        null, "", url.toString()
+      );
+
+    } catch (error) {
+      console.warn(error);
+    }
+
+    showToast(
+      "Form BA berhasil dikosongkan.",
+      "success"
+    );
+
+  }
+
+});
+
+/* =========================================================
+   FINISH SESSION LOADING
+========================================================= */
+
+window.addEventListener("load", function () {
+
+  document.documentElement.classList.remove(
+    "ba-session-restoring"
+  );
+
+}, { once: true });

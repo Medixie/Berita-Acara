@@ -12,6 +12,57 @@
 
   <title>BA Generator | Admin Project</title>
 
+  <!-- =====================================================
+     EARLY SESSION LOADING
+     MENCEGAH HALAMAN LOGIN MUNCUL SAAT REFRESH
+====================================================== -->
+
+<script>
+  try {
+
+    const sessionUser = JSON.parse(
+      sessionStorage.getItem("currentBAUser")
+    );
+
+    if (
+      sessionUser &&
+      sessionUser.id &&
+      sessionUser.username
+    ) {
+
+      document.documentElement.classList.add(
+        "ba-session-restoring"
+      );
+
+    }
+
+  } catch (error) {
+    console.warn("Session check:", error);
+  }
+</script>
+
+<style>
+
+  html.ba-session-restoring #loginPage {
+    display: none !important;
+  }
+
+  html.ba-session-restoring #loadingOverlay {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0;
+    z-index: 999999 !important;
+    background: #ffffff;
+    align-items: center;
+    justify-content: center;
+  }
+
+  html.ba-session-restoring body {
+    overflow: hidden;
+  }
+
+</style>
+
 
   <!-- BOOTSTRAP -->
   <link
@@ -667,6 +718,17 @@
               <span>Siap digunakan</span>
             </div>
 
+            <!-- TOMBOL REFRESH BA -->
+
+            <button
+              type="button"
+              class="btn topbar-draft-btn"
+              onclick="refreshFormBA()"
+              title="Kosongkan seluruh form BA"
+            >
+              ⟳ Refresh
+            </button>
+
 
             <button
               type="button"
@@ -689,8 +751,8 @@
               class="btn-final-ba"
               onclick="finalizeBA()"
             >
-              <span>✓</span>
-              Finalisasi BA
+              <span></span>
+              Finalisasi
             </button>
 
           </div>
@@ -2721,6 +2783,34 @@
                   oninput="syncFormOpnameBaru()"
                 >
 
+                <!-- KEPALA CABANG PROJECT -->
+
+                  <label class="form-opname-label">
+                    Nama Kepala Cabang Project
+                  </label>
+
+                  <select
+                    id="formOpnameKepalaCabang"
+                    class="form-control mb-3"
+                    onchange="syncFormOpnameBaru()"
+                  >
+                    <option value="Teuku Raja Sri Mustika">
+                      Teuku Raja Sri Mustika
+                    </option>
+
+                    <option value="Ade Himawan Mukti">
+                      Ade Himawan Mukti
+                    </option>
+
+                    <option value="Muhamad Irfanudin">
+                      Muhamad Irfanudin
+                    </option>
+
+                    <option value="Farid Ardhyansyah">
+                      Farid Ardhyansyah
+                    </option>
+                  </select>
+
 
                 <!-- TANGGAL -->
 
@@ -2895,6 +2985,35 @@
 >
   <option value="">
     Pilih Nama Pemborong
+  </option>
+</select>
+
+
+<!-- KEPALA CABANG PROJECT INFRA -->
+
+<label class="form-opname-label">
+  Nama Kepala Cabang Project
+</label>
+
+<select
+  id="infraKepalaCabang"
+  class="form-control mb-3"
+  onchange="hitungFormInfra()"
+>
+  <option value="Teuku Raja Sri Mustika">
+    Teuku Raja Sri Mustika
+  </option>
+
+  <option value="Ade Himawan Mukti">
+    Ade Himawan Mukti
+  </option>
+
+  <option value="Muhamad Irfanudin">
+    Muhamad Irfanudin
+  </option>
+
+  <option value="Farid Ardhyansyah">
+    Farid Ardhyansyah
   </option>
 </select>
 
