@@ -38581,3 +38581,1855 @@ tbody tr:last-child td {
   }
 
 }
+
+/* =========================================================
+   FORM INFRA - MULTI STEP WIZARD
+========================================================= */
+
+
+/* SEMBUNYIKAN STEPPER BA BIASA KHUSUS INFRA */
+
+#page-buatBA.infra-wizard-active > .ba-stepper {
+
+  display: none !important;
+
+}
+
+
+/* =========================================================
+   01. STEPPER CONTAINER
+========================================================= */
+
+#infraWizardStepper {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
+
+  align-items: start;
+
+  padding: 15px 12px;
+
+  margin-bottom: 18px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+
+}
+
+
+#infraWizardStepper[hidden] {
+
+  display: none !important;
+
+}
+
+
+/* =========================================================
+   02. STEPPER ITEM
+========================================================= */
+
+#infraWizardStepper .infra-wizard-step {
+
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 0 5px;
+
+  background: transparent;
+
+  border: none;
+
+  cursor: pointer;
+
+}
+
+
+/* NUMBER */
+
+#infraWizardStepper .infra-wizard-number {
+
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 29px;
+  height: 29px;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+}
+
+
+/* LABEL */
+
+#infraWizardStepper .infra-wizard-label {
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  color: #94a3b8;
+
+  text-align: center;
+
+}
+
+
+/* GARIS PENGHUBUNG */
+
+#infraWizardStepper
+.infra-wizard-step:not(:last-child)::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: 14px;
+  left: 50%;
+
+  width: 100%;
+  height: 1px;
+
+  background: #e2e8f0;
+
+}
+
+
+/* ACTIVE STEP */
+
+#infraWizardStepper
+.infra-wizard-step.active
+.infra-wizard-number {
+
+  background: #d71920;
+
+  border-color: #d71920;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 0 0 4px rgba(215, 25, 32, 0.1);
+
+}
+
+
+#infraWizardStepper
+.infra-wizard-step.active
+.infra-wizard-label {
+
+  color: #b91c1c;
+
+  font-weight: 600;
+
+}
+
+
+/* HOVER DAN FOCUS */
+
+#infraWizardStepper
+.infra-wizard-step:hover
+.infra-wizard-number {
+
+  border-color: #b91c1c;
+
+}
+
+
+#infraWizardStepper
+.infra-wizard-step:focus-visible {
+
+  outline: 2px solid #b91c1c;
+
+  outline-offset: 4px;
+
+  border-radius: 6px;
+
+}
+
+
+/* =========================================================
+   03. FORM PAGE
+========================================================= */
+
+#formInfraBox .infra-wizard-panel {
+
+  width: 100%;
+
+  min-width: 0;
+
+}
+
+
+#formInfraBox .infra-wizard-panel[hidden] {
+
+  display: none !important;
+
+}
+
+
+/* =========================================================
+   04. NAVIGATION BUTTONS
+========================================================= */
+
+#formInfraBox .infra-wizard-actions {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding-top: 18px;
+
+  margin-top: 20px;
+
+  border-top: 1px solid #e2e8f0;
+
+}
+
+
+#formInfraBox .infra-wizard-back,
+#formInfraBox .infra-wizard-next {
+
+  padding: 9px 15px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+}
+
+
+#formInfraBox .infra-wizard-back {
+
+  background: #ffffff;
+
+  border: 1px solid #cbd5e1;
+
+  color: #64748b;
+
+}
+
+
+#formInfraBox .infra-wizard-next {
+
+  background: #d71920;
+
+  border: 1px solid #d71920;
+
+  color: #ffffff;
+
+}
+
+
+#formInfraBox .infra-wizard-back:disabled,
+#formInfraBox .infra-wizard-next:disabled {
+
+  opacity: 0.4;
+
+  cursor: not-allowed;
+
+}
+
+
+/* =========================================================
+   05. RESPONSIVE STEPPER
+========================================================= */
+
+@media (max-width: 768px) {
+
+  #infraWizardStepper {
+
+    padding: 12px 5px;
+
+  }
+
+  #infraWizardStepper .infra-wizard-label {
+
+    font-size: 9px;
+
+    overflow-wrap: anywhere;
+
+  }
+
+  #infraWizardStepper .infra-wizard-number {
+
+    width: 25px;
+    height: 25px;
+
+    font-size: 10px;
+
+  }
+
+  #infraWizardStepper
+  .infra-wizard-step:not(:last-child)::after {
+
+    top: 12px;
+
+  }
+
+}
+
+/* =========================================================
+   FORM INFRA - COMPACT PROFESSIONAL UI
+   ORIENTAL RED THEME
+========================================================= */
+
+
+/* =========================================================
+   01. FORM CONTAINER
+========================================================= */
+
+#formInfraBox {
+
+  padding: 14px !important;
+
+  font-size: 12px !important;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+
+}
+
+
+/* =========================================================
+   02. HEADER FORM INFRA
+========================================================= */
+
+#formInfraBox .infra-modern-title {
+
+  padding: 12px 15px !important;
+
+  margin: 0 0 8px !important;
+
+  font-size: 15px !important;
+
+  font-weight: 650;
+
+  color: #ffffff !important;
+
+  border: none !important;
+
+  border-radius: 6px !important;
+
+  background-color: #850300 !important;
+
+  background-image:
+
+    linear-gradient(
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      115deg,
+      #690300,
+      #940500,
+      #b90805
+    ) !important;
+
+  background-size:
+    20px 20px,
+    20px 20px,
+    auto !important;
+
+}
+
+
+/* DESKRIPSI FORM */
+
+#formInfraBox .infra-modern-description,
+#formInfraBox .form-opname-info,
+#formInfraBox .infra-form-info,
+#formInfraBox .infra-info {
+
+  padding: 9px 11px !important;
+
+  margin-bottom: 12px !important;
+
+  background: #fff7f6 !important;
+
+  border: 1px solid #f3d5d2 !important;
+
+  border-radius: 5px !important;
+
+  color: #8c3c36 !important;
+
+  font-size: 11px !important;
+
+  line-height: 1.5;
+
+}
+
+
+/* =========================================================
+   03. JUDUL SETIAP STEP
+========================================================= */
+
+#formInfraBox .infra-modern-step-title {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 9px 10px !important;
+
+  margin: 12px 0 !important;
+
+  background: #fdf2f2 !important;
+
+  border: none !important;
+
+  border-left: 2px solid #b91c1c !important;
+
+  border-radius: 4px !important;
+
+  color: #991b1b !important;
+
+  font-size: 12px !important;
+
+  font-weight: 600;
+
+}
+
+
+#formInfraBox .infra-modern-step-title::before {
+
+  width: 20px;
+  height: 20px;
+
+  font-size: 10px;
+
+  background: #b91c1c;
+
+}
+
+
+/* =========================================================
+   04. LABEL FORM
+========================================================= */
+
+#formInfraBox label {
+
+  font-size: 11px !important;
+
+  font-weight: 500 !important;
+
+  color: #475569;
+
+  margin-bottom: 5px !important;
+
+  line-height: 1.5;
+
+}
+
+
+/* =========================================================
+   05. INPUT FORM
+========================================================= */
+
+#formInfraBox .form-control,
+#formInfraBox .form-select,
+
+#formInfraBox input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+
+#formInfraBox select,
+#formInfraBox textarea {
+
+  font-size: 12px !important;
+
+  border: 1px solid #dce2e8;
+
+  border-radius: 5px !important;
+
+  padding: 7px 10px !important;
+
+  color: #334155;
+
+}
+
+
+/* TINGGI INPUT */
+
+#formInfraBox .form-control:not(textarea):not([type="file"]),
+#formInfraBox .form-select,
+
+#formInfraBox input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+
+#formInfraBox select {
+
+  height: 34px !important;
+
+  min-height: 34px !important;
+
+}
+
+
+/* TEXTAREA */
+
+#formInfraBox textarea {
+
+  min-height: 55px !important;
+
+  resize: vertical;
+
+}
+
+
+/* PLACEHOLDER */
+
+#formInfraBox input::placeholder,
+#formInfraBox textarea::placeholder {
+
+  color: #94a3b8;
+
+  font-size: 11px;
+
+}
+
+
+/* INPUT ACTIVE */
+
+#formInfraBox input:focus,
+#formInfraBox textarea:focus,
+#formInfraBox select:focus {
+
+  border-color: #b91c1c !important;
+
+  box-shadow:
+    0 0 0 2px rgba(185, 28, 28, 0.07) !important;
+
+}
+
+
+/* =========================================================
+   06. JARAK ANTAR INPUT
+========================================================= */
+
+#formInfraBox .mb-3 {
+
+  margin-bottom: 10px !important;
+
+}
+
+#formInfraBox .mb-4 {
+
+  margin-bottom: 12px !important;
+
+}
+
+#formInfraBox .form-group {
+
+  margin-bottom: 10px;
+
+}
+
+
+/* =========================================================
+   07. SELECT2 MINIMAL
+========================================================= */
+
+#formInfraBox
+.select2-container--default
+.select2-selection--single {
+
+  height: 34px !important;
+
+  border: 1px solid #dce2e8 !important;
+
+  border-radius: 5px !important;
+
+}
+
+
+#formInfraBox
+.select2-container--default
+.select2-selection--single
+.select2-selection__rendered {
+
+  padding-left: 10px;
+
+  font-size: 12px !important;
+
+  line-height: 32px !important;
+
+  color: #334155;
+
+}
+
+
+#formInfraBox
+.select2-container--default
+.select2-selection--single
+.select2-selection__arrow {
+
+  height: 32px !important;
+
+}
+
+
+#formInfraBox
+.select2-selection__placeholder {
+
+  font-size: 11px !important;
+
+  color: #94a3b8 !important;
+
+}
+
+
+/* =========================================================
+   08. COMPACT TABLE TERMIN
+========================================================= */
+
+#formInfraBox table {
+
+  width: 100%;
+
+  font-size: 11px !important;
+
+}
+
+
+#formInfraBox table th {
+
+  padding: 8px 7px !important;
+
+  font-size: 10px !important;
+
+  font-weight: 600;
+
+}
+
+
+#formInfraBox table td {
+
+  padding: 6px 7px !important;
+
+  font-size: 11px !important;
+
+  vertical-align: middle;
+
+}
+
+
+#formInfraBox table select,
+#formInfraBox table input:not([type="checkbox"]):not([type="radio"]) {
+
+  height: 30px !important;
+
+  min-height: 30px !important;
+
+  padding: 4px 6px !important;
+
+  font-size: 11px !important;
+
+}
+
+
+/* TOMBOL DI DALAM FORM */
+
+#formInfraBox .btn {
+
+  font-size: 11px !important;
+
+  padding: 7px 12px;
+
+  border-radius: 5px;
+
+}
+
+
+/* =========================================================
+   09. TOP STEPPER COMPACT
+========================================================= */
+
+#infraWizardStepper {
+
+  padding: 12px 10px;
+
+  margin-bottom: 14px;
+
+  border-radius: 8px;
+
+}
+
+
+#infraWizardStepper .infra-wizard-number {
+
+  width: 26px;
+  height: 26px;
+
+  font-size: 10px;
+
+}
+
+
+#infraWizardStepper .infra-wizard-label {
+
+  font-size: 10px;
+
+  font-weight: 500;
+
+}
+
+
+#infraWizardStepper
+.infra-wizard-step:not(:last-child)::after {
+
+  top: 12px;
+
+}
+
+
+/* =========================================================
+   10. WIZARD ACTION BUTTONS
+========================================================= */
+
+#formInfraBox .infra-wizard-actions {
+
+  padding-top: 12px;
+
+  margin-top: 14px;
+
+  border-top: 1px solid #e2e8f0;
+
+}
+
+
+#formInfraBox .infra-wizard-back,
+#formInfraBox .infra-wizard-next {
+
+  min-height: 32px;
+
+  padding: 7px 13px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  border-radius: 5px;
+
+}
+
+
+/* ANIMASI RINGAN SAAT BERPINDAH STEP */
+
+#formInfraBox .infra-wizard-panel:not([hidden]) {
+
+  animation: infraPanelFade 0.2s ease-out;
+
+}
+
+@keyframes infraPanelFade {
+
+  from {
+
+    opacity: 0;
+
+    transform: translateY(3px);
+
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+  }
+
+}
+
+
+/* =========================================================
+   11. RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  #formInfraBox {
+
+    padding: 12px !important;
+
+  }
+
+  #infraWizardStepper .infra-wizard-label {
+
+    font-size: 9px;
+
+  }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #formInfraBox .infra-wizard-panel {
+
+    animation: none !important;
+
+  }
+
+}
+
+/* =========================================================
+   FORM OPNAME HOUSING
+   MODERN COMPACT WIZARD
+========================================================= */
+
+
+/* STEPPER BA BIASA */
+
+#page-buatBA.opname-wizard-active > .ba-stepper,
+
+#page-buatBA.opname-wizard-active #btnPreviousStep,
+
+#page-buatBA.opname-wizard-active #btnNextStep {
+
+  display: none !important;
+
+}
+
+
+/* TAMPILKAN AREA FORM HOUSING */
+
+/* Tampilkan pilihan jenis dokumen */
+#page-buatBA.opname-wizard-active
+[data-step-content="1"] {
+    display: block !important;
+}
+
+/* Sembunyikan seluruh form BA standar */
+#page-buatBA.opname-wizard-active
+[data-step-content="2"],
+#page-buatBA.opname-wizard-active
+[data-step-content="3"],
+#page-buatBA.opname-wizard-active
+[data-step-content="4"] {
+    display: none !important;
+}
+
+
+
+/* =========================================================
+   01. STEPPER TOP
+========================================================= */
+
+#opnameWizardStepper {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  padding: 12px;
+
+  margin-bottom: 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+
+}
+
+
+#opnameWizardStepper[hidden] {
+
+  display: none !important;
+
+}
+
+
+#opnameWizardStepper .opname-wizard-step {
+
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  cursor: pointer;
+
+}
+
+
+/* NOMOR */
+
+#opnameWizardStepper .opname-wizard-number {
+
+  position: relative;
+
+  z-index: 1;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 26px;
+  height: 26px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 50%;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+}
+
+
+/* LABEL */
+
+#opnameWizardStepper .opname-wizard-label {
+
+  font-size: 10px;
+
+  color: #94a3b8;
+
+  font-weight: 500;
+
+}
+
+
+/* GARIS PENGHUBUNG */
+
+#opnameWizardStepper
+.opname-wizard-step:first-child::after {
+
+  content: "";
+
+  position: absolute;
+
+  top: 12px;
+  left: 50%;
+
+  width: 100%;
+  height: 1px;
+
+  background: #e2e8f0;
+
+}
+
+
+/* STEP AKTIF */
+
+#opnameWizardStepper
+.opname-wizard-step.active
+.opname-wizard-number {
+
+  background: #d71920;
+
+  border-color: #d71920;
+
+  color: #ffffff;
+
+  box-shadow:
+
+    0 0 0 4px rgba(215, 25, 32, 0.1);
+
+}
+
+
+#opnameWizardStepper
+.opname-wizard-step.active
+.opname-wizard-label {
+
+  color: #b91c1c;
+
+  font-weight: 600;
+
+}
+
+
+/* =========================================================
+   02. FORM CONTAINER
+========================================================= */
+
+#formOpnameBox {
+
+  padding: 14px !important;
+
+  font-size: 12px !important;
+
+  border-radius: 8px;
+
+  background: #ffffff;
+
+}
+
+
+#formOpnameBox .opname-wizard-panel[hidden] {
+
+  display: none !important;
+
+}
+
+
+/* =========================================================
+   03. RED TECHNOLOGY HEADER
+========================================================= */
+
+#formOpnameBox .section-title {
+
+  padding: 12px 15px !important;
+
+  margin-bottom: 8px !important;
+
+  border: none !important;
+
+  border-radius: 6px !important;
+
+  font-size: 15px !important;
+
+  font-weight: 650;
+
+  color: #ffffff !important;
+
+  background:
+
+    linear-gradient(
+      rgba(255,255,255,0.05) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,0.05) 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      115deg,
+      #690300,
+      #940500,
+      #b90805
+    ) !important;
+
+  background-size:
+    20px 20px,
+    20px 20px,
+    auto !important;
+
+}
+
+
+#formOpnameBox .form-opname-info {
+
+  padding: 9px 11px !important;
+
+  margin-bottom: 12px !important;
+
+  background: #fff7f6 !important;
+
+  border: 1px solid #f3d5d2 !important;
+
+  border-radius: 5px;
+
+  color: #8c3c36 !important;
+
+  font-size: 11px !important;
+
+  line-height: 1.5;
+
+}
+
+
+/* =========================================================
+   04. SECTION TITLE
+========================================================= */
+
+#formOpnameBox .opname-step-title {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 9px 10px;
+
+  margin: 12px 0;
+
+  background: #fdf2f2;
+
+  border-left: 2px solid #b91c1c;
+
+  border-radius: 4px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  color: #991b1b;
+
+}
+
+
+#formOpnameBox .opname-step-title span {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+
+  border-radius: 50%;
+
+  background: #b91c1c;
+
+  color: #ffffff;
+
+  font-size: 10px;
+
+}
+
+
+/* =========================================================
+   05. COMPACT INPUT
+========================================================= */
+
+#formOpnameBox label {
+
+  font-size: 11px !important;
+
+  font-weight: 500 !important;
+
+  margin-bottom: 5px !important;
+
+  color: #475569;
+
+}
+
+
+#formOpnameBox input:not([type="hidden"]),
+#formOpnameBox select,
+#formOpnameBox textarea {
+
+  padding: 7px 10px !important;
+
+  font-size: 12px !important;
+
+  border-radius: 5px !important;
+
+}
+
+
+#formOpnameBox input:not([type="hidden"]),
+#formOpnameBox select {
+
+  height: 34px !important;
+
+  min-height: 34px !important;
+
+}
+
+
+#formOpnameBox textarea {
+
+  min-height: 55px !important;
+
+}
+
+
+#formOpnameBox .mb-3 {
+
+  margin-bottom: 10px !important;
+
+}
+
+
+#formOpnameBox input::placeholder,
+#formOpnameBox textarea::placeholder {
+
+  font-size: 11px;
+
+  color: #94a3b8;
+
+}
+
+
+#formOpnameBox input:focus,
+#formOpnameBox select:focus,
+#formOpnameBox textarea:focus {
+
+  border-color: #b91c1c !important;
+
+  box-shadow:
+
+    0 0 0 2px rgba(185, 28, 28, 0.07) !important;
+
+}
+
+
+/* SELECT2 */
+
+#formOpnameBox
+.select2-selection--single {
+
+  height: 34px !important;
+
+  border-radius: 5px !important;
+
+}
+
+
+#formOpnameBox
+.select2-selection__rendered {
+
+  font-size: 12px !important;
+
+  line-height: 32px !important;
+
+}
+
+
+#formOpnameBox
+.select2-selection__arrow {
+
+  height: 32px !important;
+
+}
+
+
+/* =========================================================
+   06. COMPACT CALCULATION SUMMARY
+========================================================= */
+
+#formOpnameBox .form-opname-calc {
+
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+
+  margin-top: 12px;
+
+}
+
+
+#formOpnameBox .form-opname-calc > div {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 5px;
+
+  padding: 10px !important;
+
+  border-radius: 6px;
+
+}
+
+
+#formOpnameBox .form-opname-calc span {
+
+  font-size: 11px !important;
+
+}
+
+
+#formOpnameBox .form-opname-calc strong {
+
+  font-size: 13px !important;
+
+  font-weight: 650;
+
+  overflow-wrap: anywhere;
+
+}
+
+
+#formOpnameBox .form-opname-calc-total strong {
+
+  font-size: 15px !important;
+
+}
+
+
+/* =========================================================
+   07. NAVIGATION BUTTONS
+========================================================= */
+
+#formOpnameBox .opname-wizard-actions {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-top: 14px;
+
+  padding-top: 12px;
+
+  border-top: 1px solid #e2e8f0;
+
+}
+
+
+#formOpnameBox .opname-wizard-back,
+#formOpnameBox .opname-wizard-next {
+
+  padding: 7px 13px;
+
+  min-height: 32px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+
+}
+
+
+#formOpnameBox .opname-wizard-back {
+
+  background: #ffffff;
+
+  border: 1px solid #cbd5e1;
+
+  color: #64748b;
+
+}
+
+
+#formOpnameBox .opname-wizard-next {
+
+  background: #d71920;
+
+  border: 1px solid #d71920;
+
+  color: #ffffff;
+
+}
+
+
+#formOpnameBox .opname-wizard-back:disabled,
+#formOpnameBox .opname-wizard-next:disabled {
+
+  opacity: 0.4;
+
+  cursor: not-allowed;
+
+}
+
+
+/* TRANSISI ANTAR STEP */
+
+#formOpnameBox .opname-wizard-panel:not([hidden]) {
+
+  animation: housingStepFade 0.2s ease-out;
+
+}
+
+@keyframes housingStepFade {
+
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #formOpnameBox .opname-wizard-panel {
+
+    animation: none !important;
+
+  }
+
+}
+
+/* =========================================================
+   DASHBOARD HERO - ORIENTAL RED TECHNOLOGY
+========================================================= */
+
+#page-dashboard .dashboard-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 135px;
+    padding: 22px 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-radius: 12px;
+    border: 1px solid rgba(120, 0, 0, .25);
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.045) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            ellipse at 85% 50%,
+            rgba(255,70,45,.24),
+            transparent 48%
+        ),
+        linear-gradient(
+            110deg,
+            #590300 0%,
+            #940500 48%,
+            #b00805 75%,
+            #690300 100%
+        );
+
+    background-size:
+        26px 26px,
+        26px 26px,
+        100% 100%,
+        100% 100%;
+
+    box-shadow:
+        0 4px 15px rgba(100,0,0,.08);
+}
+
+
+/* =========================================================
+   HAPUS DEKORASI BANNER LAMA
+========================================================= */
+
+#page-dashboard .dashboard-hero::before {
+    content: none;
+}
+
+
+/* =========================================================
+   ANIMASI GARIS CAHAYA
+========================================================= */
+
+#page-dashboard .dashboard-hero::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    top: auto;
+
+    width: 35%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffb4a0,
+        transparent
+    );
+
+    animation: dashboardHeroScan 6s linear infinite;
+
+    pointer-events: none;
+}
+
+@keyframes dashboardHeroScan {
+
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(300%);
+    }
+
+}
+
+
+/* =========================================================
+   TYPOGRAPHY MINIMALIST
+========================================================= */
+
+#page-dashboard .dashboard-hero-content {
+    position: relative;
+    z-index: 2;
+
+    flex: 1;
+    min-width: 0;
+}
+
+#page-dashboard .dashboard-hero-label {
+    display: block;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+
+    color: #ffc5ba;
+
+    margin-bottom: 8px;
+}
+
+#page-dashboard .dashboard-hero h1 {
+    font-size: 24px;
+    font-weight: 650;
+    line-height: 1.3;
+
+    color: #ffffff;
+    margin: 0 0 7px;
+}
+
+#page-dashboard .dashboard-hero h1 span {
+    color: #ffffff;
+}
+
+#page-dashboard .dashboard-hero p {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: rgba(255,255,255,.78);
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   TECHNOLOGY VISUAL
+========================================================= */
+
+#page-dashboard .dashboard-hero-visual {
+
+    position: relative;
+    inset: auto;
+
+    width: 130px;
+    height: 110px;
+
+    flex: 0 0 130px;
+
+    display: grid;
+    place-items: center;
+
+    transform: none;
+
+    margin-right: 25px;
+}
+
+
+/* LINGKARAN LUAR */
+
+#page-dashboard .dashboard-hero-visual::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 106px;
+    height: 106px;
+
+    border: 1px dashed rgba(255,183,165,.5);
+    border-radius: 50%;
+
+    animation: dashboardHeroOrbit 20s linear infinite;
+}
+
+
+/* LINGKARAN DALAM */
+
+#page-dashboard .dashboard-hero-visual::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 86px;
+    height: 86px;
+
+    border: 1px solid rgba(255,183,165,.2);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 25px rgba(255,90,65,.12);
+
+    pointer-events: none;
+}
+
+@keyframes dashboardHeroOrbit {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   DOCUMENT TECHNOLOGY ICON
+========================================================= */
+
+#page-dashboard .hero-paper {
+
+    position: relative;
+    inset: auto;
+    z-index: 2;
+
+    width: 42px;
+    height: 55px;
+
+    box-sizing: border-box;
+
+    padding: 10px 8px;
+
+    border-radius: 5px;
+    border: 1px solid #ffc1b2;
+
+    background: rgba(255,180,160,.06);
+
+    transform: none;
+
+    box-shadow:
+        0 0 18px rgba(255,180,160,.18);
+}
+
+#page-dashboard .hero-paper-head {
+
+    width: 15px;
+    height: 3px;
+
+    border-radius: 2px;
+
+    background: #ffc1b2;
+
+    margin-bottom: 8px;
+}
+
+#page-dashboard .hero-paper span {
+
+    display: block;
+
+    width: 100%;
+    height: 1px;
+
+    border-radius: 2px;
+
+    background: rgba(255,193,178,.75);
+
+    margin-bottom: 5px;
+}
+
+#page-dashboard .hero-paper span:last-child {
+    width: 65%;
+}
+
+
+/* HILANGKAN PEN LAMA */
+
+#page-dashboard .hero-pen {
+    display: none;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 576px) {
+
+    #page-dashboard .dashboard-hero {
+
+        padding: 18px;
+
+        min-height: 110px;
+
+    }
+
+    #page-dashboard .dashboard-hero h1 {
+        font-size: 19px;
+    }
+
+    #page-dashboard .dashboard-hero p {
+        font-size: 11px;
+    }
+
+    #page-dashboard .dashboard-hero-visual {
+        display: none;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #page-dashboard .dashboard-hero::after,
+    #page-dashboard .dashboard-hero-visual::before {
+
+        animation: none;
+
+    }
+
+}
+
+/* =========================================================
+   DASHBOARD - RED TECHNOLOGY TEXTURE
+========================================================= */
+
+#page-dashboard .dashboard-hero {
+
+    background:
+
+        /* GRID HORIZONTAL */
+        linear-gradient(
+            rgba(255, 195, 175, .08) 1px,
+            transparent 1px
+        ),
+
+        /* GRID VERTICAL */
+        linear-gradient(
+            90deg,
+            rgba(255, 195, 175, .08) 1px,
+            transparent 1px
+        ),
+
+        /* RED LIGHT EFFECT */
+        radial-gradient(
+            ellipse at 78% 50%,
+            rgba(255, 35, 10, .40),
+            transparent 60%
+        ),
+
+        /* ORIENTAL RED GRADIENT */
+        linear-gradient(
+            110deg,
+            #690300 0%,
+            #800500 25%,
+            #a50700 50%,
+            #c20d05 75%,
+            #780200 100%
+        ) !important;
+
+    background-size:
+        30px 30px,
+        30px 30px,
+        100% 100%,
+        100% 100% !important;
+
+    background-position: center;
+
+    border: 1px solid rgba(140, 0, 0, .2);
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 15px rgba(100, 0, 0, .08),
+        inset 0 0 35px rgba(60, 0, 0, .15);
+
+}
+
+#page-dashboard .hero-paper {
+
+    background: rgba(100, 0, 0, .25);
+
+    border-color: #ffc0a6;
+
+    box-shadow:
+        0 0 20px rgba(255, 155, 120, .2);
+
+}
+
+#page-dashboard .dashboard-hero-visual::before {
+
+    border-color: rgba(255, 185, 155, .45);
+
+}
+
+#page-dashboard .dashboard-hero-visual::after {
+
+    border-color: rgba(255, 185, 155, .25);
+
+}

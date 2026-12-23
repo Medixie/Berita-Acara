@@ -3251,8 +3251,8 @@ function toggleJenis() {
      IDENTIFIKASI JENIS
   ===================================================== */
 
-  const isFormOpname =
-    j === "form_opname";
+const isFormOpname =
+  isJenisFormOpname(j);
 
   const isFormInfra =
     isJenisFormInfra(j);
@@ -3432,6 +3432,12 @@ function toggleJenis() {
         : "none";
 
   }
+
+  if (!isFormOpname) {
+
+  hideHousingWizardBA();
+
+}
 
 
   /* =====================================================
@@ -7021,7 +7027,7 @@ function showBAStep(stepNumber) {
     FORM OPNAME tidak menggunakan
     stepper BA normal.
   */
-  if (jenis === "form_opname") {
+  if (isJenisFormOpname(jenis)) {
 
     currentBAStep = 1;
 
@@ -18802,6 +18808,12 @@ function setupFormOpnameSingleProcess() {
   const isFormOpname =
   isJenisFormOpname(jenis);
 
+  if (!isFormOpname) {
+
+  hideHousingWizardBA();
+
+}
+
 
   /*
     STEPPER
@@ -18883,10 +18895,14 @@ function setupFormOpnameSingleProcess() {
         "formOpnameBox"
       );
 
-    if (formBox) {
-      formBox.style.display =
-        "block";
-    }
+      if (formBox) {
+
+        formBox.style.display =
+          "block";
+
+        initHousingWizardBA();
+
+      }
 
 
     /*
@@ -20592,6 +20608,8 @@ function setupFormInfraUI() {
 
   formInfraBox.style.display = "block";
 
+  initInfraModernStepper();
+
 
   /* ==========================================
      SEMBUNYIKAN FORM EXISTING
@@ -20783,6 +20801,8 @@ function setupFormInfraUI() {
 ========================================================= */
 
 function restoreFormInfraUI() {
+
+  hideInfraWizardBA();
 
   const formInfraBox =
     getInfraElement("formInfraBox");
@@ -26326,8 +26346,11 @@ function renderDatabaseSettingsBA() {
 
             <span>Google Drive</span>
 
-            <strong class="database-status-neutral">
-              Belum diverifikasi
+            <strong
+              id="dbDriveStatusBA"
+              class="database-status-neutral"
+            >
+              Menunggu pengecekan
             </strong>
 
           </div>
@@ -26458,6 +26481,9 @@ async function refreshDatabaseSettingsBA(
   draftOutput.textContent = "—";
 
   recordOutput.textContent = "—";
+
+  const driveCheck =
+  refreshDriveStatusBA(panel, user);
 
 
   /* DATA SESUAI HAK AKSES */
@@ -26594,11 +26620,16 @@ async function refreshDatabaseSettingsBA(
       lastSync.textContent =
         new Date().toLocaleString("id-ID");
 
-      if (download) {
+    if (download) {
 
-        downloadDatabaseBackupBA(backupData);
+      backupData.includedTables =
+        allowedSources.map(
+          source => source.key
+        );
 
-      }
+      downloadDatabaseBackupBA(backupData);
+
+    }
 
     } else if (successCount > 0) {
 
@@ -26638,15 +26669,17 @@ async function refreshDatabaseSettingsBA(
       error
     );
 
-  } finally {
+    } finally {
 
-    buttons.forEach(button => {
+      await driveCheck;
 
-      button.disabled = false;
+      buttons.forEach(button => {
 
-    });
+        button.disabled = false;
 
-  }
+      });
+
+    }
 
 }
 
@@ -26746,12 +26779,47 @@ function downloadDatabaseBackupBA(backupData) {
 
     : [];
 
+    const includedTables = [];
+
+if (
+  canAccessBAMenu("draft") &&
+  backupData.includedTables?.includes("drafts")
+) {
+
+  includedTables.push("DRAFTS");
+
+}
+
+if (
+  canAccessBAMenu("riwayat") &&
+  backupData.includedTables?.includes("records")
+) {
+
+  includedTables.push("BA_RECORDS");
+
+}
+
+if (!includedTables.length) {
+
+  showToast(
+    "Tidak ada data yang diizinkan untuk backup.",
+    "warning"
+  );
+
+  return;
+
+}
+
 
   const backup = {
 
     application: "BA Generator",
 
-    backupVersion: "1.0",
+    backupVersion: "1.1",
+
+    includedTables: includedTables,
+
+    containsPDFFiles: false,
 
     source: "Google Sheets",
 
@@ -27784,3 +27852,959 @@ function renderAboutSettingsBA() {
 /* =========================================================
    END ABOUT SYSTEM MODULE
 ========================================================= */
+
+/* =========================================================
+   FORM INFRA - MULTI STEP WIZARD
+========================================================= */
+
+function initInfraModernStepper() {
+
+  const form =
+    document.getElementById("formInfraBox");
+
+  const page =
+    document.getElementById("page-buatBA");
+
+  if (!form || !page) return;
+
+
+  /* JIKA WIZARD SUDAH DIBUAT */
+
+  if (form.dataset.infraWizardReady === "true") {
+
+    const existingStepper =
+
+      document.getElementById("infraWizardStepper");
+
+    if (existingStepper) {
+
+      existingStepper.hidden = false;
+
+      page.classList.add("infra-wizard-active");
+
+    }
+
+    return;
+
+  }
+
+
+  /* DETEKSI JUDUL BAGIAN A-F */
+
+  const elements = Array.from(
+
+    form.querySelectorAll(
+      "h1,h2,h3,h4,h5,h6,div,p,legend"
+    )
+
+  ).filter(element =>
+
+    !element.querySelector(
+      "input,select,textarea,button,table"
+    )
+
+    &&
+
+    Array.from(element.children).every(child =>
+
+      child.matches("strong,b,span")
+
+    )
+
+  );
+
+
+  const sections = new Map();
+
+  elements.forEach(element => {
+
+    const text = element.textContent
+
+      .replace(/\s+/g, " ")
+
+      .trim();
+
+    const match = text.match(
+      /^([A-F])[.)]\s+(.+)$/
+    );
+
+    if (!match || text.length > 100) return;
+
+    if (!sections.has(match[1])) {
+
+      sections.set(match[1], {
+
+        element: element,
+
+        title: match[2]
+
+      });
+
+    }
+
+  });
+
+
+  const headings = ["A", "B", "C", "D", "E", "F"]
+
+    .map(letter => sections.get(letter));
+
+
+  if (headings.some(item => !item)) {
+
+    console.warn(
+      "Infra Wizard: Bagian A-F tidak ditemukan lengkap."
+    );
+
+    return;
+
+  }
+
+
+  /* CARI PARENT BERSAMA SEMUA BAGIAN */
+
+  let parent = headings[0].element.parentElement;
+
+  while (
+
+    parent &&
+
+    form.contains(parent) &&
+
+    !headings.every(item =>
+      parent.contains(item.element)
+    )
+
+  ) {
+
+    parent = parent.parentElement;
+
+  }
+
+  if (!parent || !form.contains(parent)) return;
+
+
+  /* TENTUKAN BATAS SETIAP BAGIAN */
+
+  const anchors = headings.map(item => {
+
+    let element = item.element;
+
+    while (
+
+      element.parentElement !== parent
+
+    ) {
+
+      element = element.parentElement;
+
+    }
+
+    return element;
+
+  });
+
+
+  /* VALIDASI STRUKTUR HTML */
+
+  if (new Set(anchors).size !== headings.length) {
+
+    console.warn(
+      "Infra Wizard: Struktur bagian perlu disesuaikan."
+    );
+
+    return;
+
+  }
+
+
+  const childElements = Array.from(parent.children);
+
+  const indexes = anchors.map(anchor =>
+
+    childElements.indexOf(anchor)
+
+  );
+
+  if (indexes.some((value, index) =>
+
+    index > 0 && value <= indexes[index - 1]
+
+  )) {
+
+    console.warn("Urutan bagian Infra tidak valid.");
+
+    return;
+
+  }
+
+
+  /* SEMBUNYIKAN STEPPER BA EXISTING */
+
+  const originalStepper = page.querySelector(".ba-stepper");
+
+  if (!originalStepper) return;
+
+
+  /* =====================================================
+     BUAT HALAMAN FORM PER BAGIAN
+  ====================================================== */
+
+  const panels = [];
+
+
+  headings.forEach((item, index) => {
+
+    const panel = document.createElement("section");
+
+    panel.className = "infra-wizard-panel";
+
+    panel.id = `infraWizardPanel${index + 1}`;
+
+    panel.dataset.infraStep = index + 1;
+
+
+    /* UBAH JUDUL MENJADI NOMOR */
+
+    item.element.classList.add(
+      "infra-modern-step-title"
+    );
+
+    item.element.dataset.step = index + 1;
+
+    item.element.textContent = item.title;
+
+
+    /* PINDAHKAN ELEMEN ASLI TANPA MEMBUAT INPUT BARU */
+
+    const start = anchors[index];
+
+    const stop = anchors[index + 1] || null;
+
+    parent.insertBefore(panel, start);
+
+    let node = start;
+
+    while (node && node !== stop) {
+
+      const next = node.nextSibling;
+
+      panel.appendChild(node);
+
+      node = next;
+
+    }
+
+    panels.push(panel);
+
+  });
+
+
+  /* =====================================================
+     BUAT STEPPER DI BAGIAN ATAS WORKSPACE
+  ====================================================== */
+
+  const stepper = document.createElement("nav");
+
+  stepper.id = "infraWizardStepper";
+
+  stepper.className = "infra-wizard-top";
+
+  stepper.setAttribute(
+    "aria-label",
+    "Tahapan Form Infra"
+  );
+
+
+  const stepButtons = [];
+
+
+  headings.forEach((item, index) => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className = "infra-wizard-step";
+
+
+    button.setAttribute(
+
+      "aria-controls",
+
+      panels[index].id
+
+    );
+
+
+    const number = document.createElement("span");
+
+    number.className = "infra-wizard-number";
+
+    number.textContent = index + 1;
+
+
+    const label = document.createElement("span");
+
+    label.className = "infra-wizard-label";
+
+    label.textContent = item.title;
+
+
+    button.append(number, label);
+
+
+    button.addEventListener("click", function () {
+
+      showStep(index);
+
+    });
+
+
+    stepButtons.push(button);
+
+    stepper.appendChild(button);
+
+  });
+
+
+  originalStepper.after(stepper);
+
+
+  /* =====================================================
+     TOMBOL KEMBALI DAN LANJUTKAN
+  ====================================================== */
+
+  const actions = document.createElement("div");
+
+  actions.className = "infra-wizard-actions";
+
+
+  const previousButton = document.createElement("button");
+
+  previousButton.type = "button";
+
+  previousButton.className =
+    "infra-wizard-back";
+
+  previousButton.textContent =
+    "← Kembali";
+
+
+  const nextButton = document.createElement("button");
+
+  nextButton.type = "button";
+
+  nextButton.className =
+    "infra-wizard-next";
+
+  nextButton.textContent =
+    "Lanjutkan →";
+
+
+  actions.append(previousButton, nextButton);
+
+  parent.appendChild(actions);
+
+
+  let activeIndex = 0;
+
+
+  /* =====================================================
+     TAMPILKAN SATU HALAMAN FORM
+  ====================================================== */
+
+  function showStep(index) {
+
+    if (index < 0 || index >= panels.length) return;
+
+    activeIndex = index;
+
+
+    panels.forEach((panel, i) => {
+
+      panel.hidden = i !== activeIndex;
+
+    });
+
+
+    stepButtons.forEach((button, i) => {
+
+      button.classList.toggle(
+
+        "active",
+
+        i === activeIndex
+
+      );
+
+      if (i === activeIndex) {
+
+        button.setAttribute("aria-current", "step");
+
+      } else {
+
+        button.removeAttribute("aria-current");
+
+      }
+
+    });
+
+
+    previousButton.disabled =
+      activeIndex === 0;
+
+
+    nextButton.disabled =
+      activeIndex === panels.length - 1;
+
+
+    // Perbarui kalkulasi dan preview
+
+    if (
+
+      typeof hitungFormInfra === "function"
+
+    ) {
+
+      hitungFormInfra();
+
+    }
+
+  }
+
+
+  previousButton.addEventListener("click", function () {
+
+    showStep(activeIndex - 1);
+
+  });
+
+
+  nextButton.addEventListener("click", function () {
+
+    showStep(activeIndex + 1);
+
+  });
+
+
+  /* REDESIGN HEADER UTAMA */
+
+  const mainTitle = elements.find(element =>
+
+    element.textContent.trim() === "Form Infra"
+
+  );
+
+  if (mainTitle) {
+
+    mainTitle.classList.add(
+      "infra-modern-title"
+    );
+
+  }
+
+
+  page.classList.add("infra-wizard-active");
+
+  stepper.hidden = false;
+
+  form.dataset.infraWizardReady = "true";
+
+  showStep(0);
+
+}
+
+
+/* =========================================================
+   SEMBUNYIKAN WIZARD SAAT JENIS BA BERUBAH
+========================================================= */
+
+function hideInfraWizardBA() {
+
+  const page =
+    document.getElementById("page-buatBA");
+
+  const stepper =
+    document.getElementById("infraWizardStepper");
+
+  if (stepper) {
+
+    stepper.hidden = true;
+
+  }
+
+  if (page) {
+
+    page.classList.remove(
+      "infra-wizard-active"
+    );
+
+  }
+
+}
+
+/* =========================================================
+   FORM OPNAME HOUSING
+   TWO STEP WIZARD
+========================================================= */
+
+function initHousingWizardBA() {
+
+  const form =
+    document.getElementById("formOpnameBox");
+
+  const page =
+    document.getElementById("page-buatBA");
+
+  const jenis = getJenisBAAktif();
+
+  if (!isJenisFormOpname(jenis)) {
+
+    hideHousingWizardBA();
+
+    return;
+
+  }
+
+  if (!form || !page) return;
+
+
+  /* HINDARI BENTROK DENGAN STEPPER INFRA */
+
+  if (
+
+    typeof hideInfraWizardBA === "function"
+
+  ) {
+
+    hideInfraWizardBA();
+
+  }
+
+
+  /* JIKA STEPPER SUDAH DIBUAT */
+
+  const existing =
+
+    document.getElementById("opnameWizardStepper");
+
+  if (
+
+    form.dataset.housingWizardReady === "true"
+    && existing
+
+  ) {
+
+    const resetStep =
+
+      existing.hidden ||
+
+      form.dataset.housingWizardType !== jenis;
+
+
+    existing.hidden = false;
+
+    page.classList.add("opname-wizard-active");
+
+    form.dataset.housingWizardType = jenis;
+
+
+    if (resetStep) {
+
+      existing.querySelector("button")?.click();
+
+    }
+
+    return;
+
+  }
+
+
+  /* AMBIL HALAMAN FORM */
+
+  const panels = Array.from(
+
+    form.querySelectorAll(".opname-wizard-panel")
+
+  );
+
+  if (panels.length !== 2) {
+
+    console.warn(
+      "Housing Wizard: Pastikan terdapat dua panel."
+    );
+
+    return;
+
+  }
+
+
+  /* AMBIL STEPPER BA EXISTING */
+
+  const originalStepper =
+
+    page.querySelector(".ba-stepper");
+
+  if (!originalStepper) return;
+
+
+  /* BUAT STEPPER HOUSING */
+
+  const stepper = document.createElement("nav");
+
+  stepper.id = "opnameWizardStepper";
+
+  stepper.className = "opname-wizard-top";
+
+  stepper.setAttribute(
+    "aria-label",
+    "Tahapan Form Opname"
+  );
+
+  const labels = [
+
+    "Informasi Pekerjaan",
+
+    "Nilai & Pengajuan"
+
+  ];
+
+  const buttons = [];
+
+
+  labels.forEach((label, index) => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className = "opname-wizard-step";
+
+
+    button.innerHTML = `
+
+      <span class="opname-wizard-number">
+
+        ${index + 1}
+
+      </span>
+
+      <span class="opname-wizard-label">
+
+        ${label}
+
+      </span>
+
+    `;
+
+
+    button.addEventListener("click", function () {
+
+      showStep(index);
+
+    });
+
+
+    buttons.push(button);
+
+    stepper.appendChild(button);
+
+  });
+
+
+  originalStepper.after(stepper);
+
+
+  /* =====================================================
+     NAVIGASI FORM
+  ====================================================== */
+
+  const actions = document.createElement("div");
+
+  actions.className = "opname-wizard-actions";
+
+
+  const previous = document.createElement("button");
+
+  previous.type = "button";
+
+  previous.className = "opname-wizard-back";
+
+  previous.textContent = "← Kembali";
+
+
+  const next = document.createElement("button");
+
+  next.type = "button";
+
+  next.className = "opname-wizard-next";
+
+  next.textContent = "Lanjutkan →";
+
+
+  actions.append(previous, next);
+
+  form.appendChild(actions);
+
+
+  let activeIndex = 0;
+
+
+  /* TAMPILKAN HALAMAN AKTIF */
+
+  function showStep(index) {
+
+    if (index < 0 || index >= panels.length) return;
+
+    activeIndex = index;
+
+
+    panels.forEach((panel, i) => {
+
+      panel.hidden = i !== activeIndex;
+
+    });
+
+
+    buttons.forEach((button, i) => {
+
+      button.classList.toggle(
+
+        "active",
+
+        i === activeIndex
+
+      );
+
+
+      if (i === activeIndex) {
+
+        button.setAttribute("aria-current", "step");
+
+      } else {
+
+        button.removeAttribute("aria-current");
+
+      }
+
+    });
+
+
+    previous.disabled = activeIndex === 0;
+
+    next.disabled =
+      activeIndex === panels.length - 1;
+
+
+    /* UPDATE PREVIEW DAN KALKULASI EXISTING */
+
+    if (
+
+      typeof syncFormOpnameFinal === "function"
+
+    ) {
+
+      syncFormOpnameFinal();
+
+    }
+
+  }
+
+
+  previous.addEventListener("click", function () {
+
+    showStep(activeIndex - 1);
+
+  });
+
+
+  next.addEventListener("click", function () {
+
+    showStep(activeIndex + 1);
+
+  });
+
+
+  form.dataset.housingWizardReady = "true";
+
+  form.dataset.housingWizardType = jenis;
+
+  page.classList.add("opname-wizard-active");
+
+  showStep(0);
+
+}
+
+
+/* =========================================================
+   SEMBUNYIKAN STEPPER HOUSING
+========================================================= */
+
+function hideHousingWizardBA() {
+
+  const stepper =
+
+    document.getElementById("opnameWizardStepper");
+
+  const page =
+
+    document.getElementById("page-buatBA");
+
+  if (stepper) {
+
+    stepper.hidden = true;
+
+  }
+
+  if (page) {
+
+    page.classList.remove(
+      "opname-wizard-active"
+    );
+
+  }
+
+}
+
+/* =========================================================
+   GOOGLE DRIVE CONNECTION ENGINE
+========================================================= */
+
+async function refreshDriveStatusBA(panel, user) {
+
+  const status =
+    panel.querySelector("#dbDriveStatusBA");
+
+  if (!status) return;
+
+  status.textContent = "Memeriksa...";
+
+  status.className =
+    "database-status-neutral";
+
+  const controller =
+    new AbortController();
+
+  const timeout = setTimeout(
+    () => controller.abort(),
+    10000
+  );
+
+  function isCurrentPanel() {
+
+    const activeUser =
+      getDatabaseSessionBA();
+
+    return (
+
+      panel.isConnected &&
+
+      activeUser &&
+
+      String(activeUser.id) ===
+        String(user.id) &&
+
+      activeUser.username === user.username
+
+    );
+
+  }
+
+  try {
+
+    const url = new URL(DATABASE_API_URL);
+
+    url.searchParams.set(
+      "action",
+      "drive_status"
+    );
+
+    const response = await fetch(url, {
+
+      method: "GET",
+
+      cache: "no-store",
+
+      signal: controller.signal
+
+    });
+
+    if (!response.ok) {
+
+      throw new Error(
+        "Drive status gagal."
+      );
+
+    }
+
+    const result = await response.json();
+
+    if (!isCurrentPanel()) return;
+
+    if (
+
+      result.success === true &&
+      result.drive === "available"
+
+    ) {
+
+      status.textContent =
+        "Folder PDF tersedia";
+
+      status.className =
+        "database-status-success";
+
+    } else if (
+
+      result.success === true &&
+      result.drive === "missing"
+
+    ) {
+
+      status.textContent =
+        "Folder belum tersedia";
+
+      status.className =
+        "database-status-warning";
+
+    } else if (
+
+      result.success === true &&
+      result.drive === "unavailable"
+
+    ) {
+
+      status.textContent =
+        "Gagal diakses";
+
+      status.className =
+        "database-status-danger";
+
+    } else {
+
+      status.textContent =
+        "Belum terverifikasi";
+
+      status.className =
+        "database-status-neutral";
+
+    }
+
+  } catch (error) {
+
+    if (!isCurrentPanel()) return;
+
+    status.textContent =
+      "Belum terverifikasi";
+
+    status.className =
+      "database-status-neutral";
+
+  } finally {
+
+    clearTimeout(timeout);
+
+  }
+
+}
