@@ -1778,6 +1778,12 @@ async function saveDraft() {
           renderDraftList();
         }
 
+        logActivityBA(
+          "DRAFT_UPDATE",
+          "Draft BA berhasil diperbarui.",
+          existingDraft.id
+        );
+
 
         showToast(
           "Draft berhasil diperbarui!",
@@ -1925,6 +1931,12 @@ async function saveDraft() {
     ) {
       renderDraftList();
     }
+
+    logActivityBA(
+      "DRAFT_CREATE",
+      "Draft BA berhasil dibuat.",
+      id
+    );
 
 
     showToast(
@@ -2658,6 +2670,13 @@ const yakin =
        BERHASIL
     ===================================================== */
 
+    logActivityBA(
+      "DRAFT_DELETE",
+      "Draft BA berhasil dihapus.",
+      id
+    );
+
+
     showToast(
       "Draft berhasil dihapus.",
       "warning"
@@ -2882,12 +2901,12 @@ function showToast(msg, type="danger"){
 
   setTimeout(() => {
     toast.style.opacity = "1";
-    toast.style.transform = "translate(-50%, 0)";
+    toast.style.transform = "translateY(0)";
   }, 10);
 
   setTimeout(() => {
     toast.style.opacity = "0";
-    toast.style.transform = "translate(-50%, -20px)";
+    toast.style.transform = "translateY(-12px)";
     setTimeout(() => {
       toast.style.display = "none";
     }, 300);
@@ -3098,6 +3117,11 @@ if (loginUser) {
       // buka halaman dashboard
       openPage("dashboard");
 
+      logActivityBA(
+        "LOGIN",
+        "Pengguna berhasil login."
+      );
+
       showToast("Login berhasil!", "success");
 
     }, 1000);
@@ -3117,6 +3141,11 @@ if (jenisSelect) {
 });
 
 function logout(){
+
+  logActivityBA(
+  "LOGOUT",
+  "Pengguna keluar dari sistem."
+);
 
   sessionStorage.removeItem(CURRENT_USER_KEY);
   sessionStorage.removeItem("BA_REFRESH_MODE");
@@ -5891,6 +5920,16 @@ async function saveMasterPihak() {
 
     closePihakModal();
 
+    logActivityBA(
+
+      id ? "PIHAK_UPDATE" : "PIHAK_CREATE",
+
+      id
+        ? "Data pihak diperbarui."
+        : "Pihak baru ditambahkan."
+
+    );
+
 
     showToast(
 
@@ -6025,6 +6064,12 @@ const confirmDelete =
 
     await loadMasterPihakDatabase(
       false
+    );
+
+    logActivityBA(
+      "PIHAK_DELETE",
+      "Data pihak berhasil dihapus.",
+      id
     );
 
 
@@ -6549,7 +6594,28 @@ function fitPreviewToContainer() {
 
 function openPage(pageName) {
 
+/* GLOBAL MENU ACCESS CONTROL */
+
+if (!canAccessBAMenu(pageName)) {
+
+  showToast(
+    "Akses ditolak! Anda tidak memiliki izin membuka menu ini.",
+    "danger"
+  );
+
+  return false;
+
+}
+
   sessionStorage.setItem("BA_ACTIVE_PAGE", pageName);
+
+  /* RESET HALAMAN PENGATURAN */
+
+  if (pageName === "pengaturan") {
+
+    closeSettingsBA();
+
+  }
 
   const pages =
     document.querySelectorAll(".app-page");
@@ -11431,6 +11497,12 @@ try {
 
     }
 
+    logActivityBA(
+      "BA_FINAL",
+      "Berita Acara berhasil difinalisasi.",
+      recordId
+    );
+
 
     showToast(
       "Berita Acara berhasil difinalisasi dan PDF tersimpan.",
@@ -13822,6 +13894,17 @@ async function saveMasterProject() {
     closeProjectModal();
 
 
+    logActivityBA(
+
+      id ? "PROJECT_UPDATE" : "PROJECT_CREATE",
+
+      id
+        ? "Data project diperbarui."
+        : "Project baru ditambahkan."
+
+    );
+
+
     showToast(
 
       id
@@ -13959,6 +14042,11 @@ const yakin =
       false
     );
 
+    logActivityBA(
+      "PROJECT_DELETE",
+      "Data project berhasil dihapus.",
+      id
+    );
 
     showToast(
       "Project berhasil dihapus.",
@@ -15175,6 +15263,16 @@ async function saveMasterUser() {
 
     closeUserModal();
 
+    logActivityBA(
+
+      id ? "USER_UPDATE" : "USER_CREATE",
+
+      id
+        ? "Data user diperbarui."
+        : "User baru ditambahkan."
+
+    );
+
 
     showToast(
 
@@ -15317,6 +15415,12 @@ async function deleteMasterUser(id) {
     /* =========================
        SUCCESS
     ========================= */
+
+    logActivityBA(
+      "USER_DELETE",
+      "Data user berhasil dihapus.",
+      id
+    );
 
     showToast(
       "User berhasil dihapus.",
@@ -25057,7 +25161,11 @@ window.addEventListener("load", function () {
       : "dashboard";
 
   // Buka kembali halaman terakhir
-  openPage(activePage);
+  if (openPage(activePage) === false) {
+
+  openPage("dashboard");
+
+}
 
   if (activePage === "buatBA") {
     showBAStep(1);
@@ -25102,3 +25210,2577 @@ window.addEventListener("load", function () {
   );
 
 }, { once: true });
+
+/* =========================================================
+   ADMINISTRATOR ACCESS CONTROL
+========================================================= */
+
+function isAdministratorBA() {
+
+  try {
+
+    const user = JSON.parse(
+      sessionStorage.getItem(CURRENT_USER_KEY)
+    );
+
+    if (!user) return false;
+
+    return String(user.username || "")
+      .trim()
+      .toLowerCase() === "admin";
+
+  } catch (error) {
+
+    return false;
+
+  }
+
+}
+
+/* =========================================================
+   SETTINGS MODULE V1.0
+   TAHAP 3 - NAVIGATION ENGINE
+========================================================= */
+
+
+/* =========================================================
+   01. SETTINGS CONFIGURATION
+========================================================= */
+
+const BA_SETTINGS_CONFIG = {
+
+  security: {
+    title: "Hak Akses & Keamanan",
+    description:
+      "Kelola hak akses menu, role pengguna, dan keamanan sesi login.",
+    icon: "⛨",
+    iconClass: "security-icon",
+    adminOnly: true
+  },
+
+  database: {
+    title: "Database & Backup",
+    description:
+      "Monitor koneksi database, sinkronisasi, dan pencadangan data.",
+    icon: "▤",
+    iconClass: "database-icon",
+    adminOnly: false
+  },
+
+  activity: {
+    title: "Log Aktivitas",
+    description:
+      "Pantau riwayat aktivitas pengguna dan perubahan data sistem.",
+    icon: "◷",
+    iconClass: "activity-icon",
+    adminOnly: false
+  },
+
+  about: {
+    title: "Tentang Sistem",
+    description:
+      "Informasi aplikasi, versi sistem dan riwayat pembaruan.",
+    icon: "ⓘ",
+    iconClass: "about-icon",
+    adminOnly: false
+  }
+
+};
+
+
+/* =========================================================
+   02. SETTINGS ACCESS CONTROL
+========================================================= */
+
+function canAccessSettingsBA(menu) {
+
+  if (
+    !Object.prototype.hasOwnProperty.call(
+      BA_SETTINGS_CONFIG,
+      menu
+    )
+  ) {
+    return false;
+  }
+
+  const config = BA_SETTINGS_CONFIG[menu];
+
+  // Menu yang dapat diakses semua pengguna
+
+  if (!config.adminOnly) {
+    return true;
+  }
+
+  // Menu khusus Administrator
+
+  return (
+    typeof isAdministratorBA === "function" &&
+    isAdministratorBA()
+  );
+
+}
+
+
+/* =========================================================
+   03. RENDER SETTINGS DETAIL
+========================================================= */
+
+function renderSettingsDetailBA(menu) {
+
+  if (menu === "security") {
+
+    return renderSecuritySettingsBA();
+
+  }
+
+  if (menu === "database") {
+
+    return renderDatabaseSettingsBA();
+
+  }
+
+  if (menu === "activity") {
+
+    return renderActivitySettingsBA();
+
+  }
+
+  if (menu === "about") {
+
+    return renderAboutSettingsBA();
+
+  }
+
+  const config = BA_SETTINGS_CONFIG[menu];
+
+  if (!config) return "";
+
+  return `
+
+    <div class="settings-card card">
+
+      <div class="card-body">
+
+        <div class="settings-card-header">
+
+          <div class="
+            settings-card-icon
+            ${config.iconClass}
+          ">
+            ${config.icon}
+          </div>
+
+          <span class="
+            settings-badge
+            ${config.adminOnly ? "admin-badge" : "public-badge"}
+          ">
+            ${config.adminOnly ? "Administrator Only" : "All User"}
+          </span>
+
+        </div>
+
+        <h3 class="settings-card-title">
+          ${config.title}
+        </h3>
+
+        <p class="settings-card-description">
+          ${config.description}
+        </p>
+
+        <div class="settings-card-footer">
+
+          <p class="settings-card-description">
+
+            Fitur ini akan diintegrasikan
+            pada tahap pengembangan berikutnya.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   04. OPEN SETTINGS DETAIL
+========================================================= */
+
+function openSettingsBA(menu) {
+
+  // Periksa hak akses
+
+  if (!canAccessSettingsBA(menu)) {
+
+    showToast(
+      "Akses ditolak! Pengaturan ini hanya dapat diakses oleh Administrator.",
+      "danger"
+    );
+
+    return false;
+
+  }
+
+
+  const dashboard =
+    document.getElementById("settingsDashboard");
+
+  const detail =
+    document.getElementById("settingsDetail");
+
+  const content =
+    document.getElementById("settingsDetailContent");
+
+
+  if (!dashboard || !detail || !content) {
+
+    console.error(
+      "Settings Module: Elemen HTML tidak ditemukan."
+    );
+
+    return false;
+
+  }
+
+
+  // Render halaman detail
+
+  content.innerHTML = renderSettingsDetailBA(menu);
+
+  if (menu === "security") {
+
+  updateSecuritySummaryBA();
+
+  
+}
+
+if (menu === "database") {
+
+  refreshDatabaseSettingsBA(false);
+
+}
+
+if (menu === "activity") {
+
+  renderActivityTableBA();
+
+}
+
+
+  // Sembunyikan dashboard pengaturan
+
+  dashboard.hidden = true;
+
+
+  // Tampilkan halaman detail
+
+  detail.hidden = false;
+
+
+  // Simpan menu pengaturan yang sedang aktif
+
+  detail.dataset.activeSettings = menu;
+
+
+  // Scroll ke atas
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+
+  return true;
+
+}
+
+
+/* =========================================================
+   05. BACK TO SETTINGS DASHBOARD
+========================================================= */
+
+function closeSettingsBA() {
+
+  const dashboard =
+    document.getElementById("settingsDashboard");
+
+  const detail =
+    document.getElementById("settingsDetail");
+
+  const content =
+    document.getElementById("settingsDetailContent");
+
+
+  if (!dashboard || !detail || !content) return;
+
+
+  // Tampilkan kembali empat card pengaturan
+
+  dashboard.hidden = false;
+
+
+  // Sembunyikan halaman detail
+
+  detail.hidden = true;
+
+
+  // Bersihkan halaman detail
+
+  content.innerHTML = "";
+
+
+  // Reset menu aktif
+
+  delete detail.dataset.activeSettings;
+
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+
+/* =========================================================
+   06. INITIALIZE SETTINGS NAVIGATION
+========================================================= */
+
+function initSettingsNavigationBA() {
+
+  const page = document.getElementById("page-pengaturan");
+
+  if (!page) return;
+
+
+  // Mencegah event listener terpasang dua kali
+
+  if (page.dataset.settingsReady === "true") return;
+
+  page.dataset.settingsReady = "true";
+
+
+  // Integrasi tombol empat card
+
+  page
+    .querySelectorAll("[data-settings-target]")
+    .forEach(button => {
+
+      button.addEventListener("click", function () {
+
+        const menu =
+          this.dataset.settingsTarget;
+
+        openSettingsBA(menu);
+
+      });
+
+    });
+
+
+  // Integrasi tombol kembali
+
+  const backButton =
+    document.getElementById("btnSettingsBack");
+
+  if (backButton) {
+
+    backButton.addEventListener(
+      "click",
+      closeSettingsBA
+    );
+
+  }
+
+
+  console.log(
+    "Settings Module: Navigation Engine siap."
+  );
+
+}
+
+
+/* =========================================================
+   07. INITIALIZE MODULE
+========================================================= */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initSettingsNavigationBA
+  );
+
+} else {
+
+  initSettingsNavigationBA();
+
+}
+
+
+/* =========================================================
+   END SETTINGS MODULE - TAHAP 3
+========================================================= */
+
+/* =========================================================
+   SETTINGS MODULE V1.0
+   TAHAP 4 - ACCESS CONTROL
+========================================================= */
+
+
+/* =========================================================
+   01. MASTER KONFIGURASI HAK AKSES
+========================================================= */
+
+const BA_MENU_ACCESS_KEY = "BA_MENU_ACCESS_V1";
+
+const BA_MENU_ACCESS_CONFIG = [
+
+  { key: "dashboard", label: "Dashboard", fixed: "all" },
+
+  { key: "buatBA", label: "Buat Berita Acara", fixed: "all" },
+
+  { key: "draft", label: "Draft Saya" },
+
+  { key: "riwayat", label: "Riwayat" },
+
+  { key: "laporan", label: "Laporan" },
+
+  { key: "project", label: "Master Project" },
+
+  { key: "user", label: "Master User", fixed: "admin" },
+
+  { key: "pihak", label: "Master Pihak" },
+
+  { key: "pengaturan", label: "Pengaturan", fixed: "all" },
+
+  {
+    key: "security",
+    label: "Hak Akses & Keamanan",
+    fixed: "admin"
+  },
+
+  {
+    key: "database",
+    label: "Database & Backup",
+    fixed: "all"
+  },
+
+  {
+    key: "activity",
+    label: "Log Aktivitas",
+    fixed: "all"
+  },
+
+  {
+    key: "about",
+    label: "Tentang Sistem",
+    fixed: "all"
+  }
+
+];
+
+
+/* =========================================================
+   02. AMBIL KONFIGURASI HAK AKSES
+========================================================= */
+
+function getBAMenuAccess() {
+
+  let saved = {};
+
+  try {
+
+    saved = JSON.parse(
+      localStorage.getItem(BA_MENU_ACCESS_KEY)
+    ) || {};
+
+  } catch (error) {
+
+    saved = {};
+
+  }
+
+  const result = {};
+
+  BA_MENU_ACCESS_CONFIG.forEach(item => {
+
+    if (item.fixed === "admin") {
+
+      result[item.key] = false;
+
+    } else if (item.fixed === "all") {
+
+      result[item.key] = true;
+
+    } else {
+
+      result[item.key] = saved[item.key] !== false;
+
+    }
+
+  });
+
+  return result;
+
+}
+
+
+/* =========================================================
+   03. VALIDASI HAK AKSES MENU
+========================================================= */
+
+function canAccessBAMenu(pageName) {
+
+  if (
+    typeof isAdministratorBA === "function" &&
+    isAdministratorBA()
+  ) {
+    return true;
+  }
+
+  const access = getBAMenuAccess();
+
+  return access[pageName] !== false;
+
+}
+
+
+/* =========================================================
+   04. RENDER HALAMAN HAK AKSES
+========================================================= */
+
+function renderSecuritySettingsBA() {
+
+  if (!isAdministratorBA()) return "";
+
+  const access = getBAMenuAccess();
+
+  const rows = BA_MENU_ACCESS_CONFIG.map(item => {
+
+    const checked = access[item.key]
+      ? "checked"
+      : "";
+
+    const disabled = item.fixed
+      ? "disabled"
+      : "";
+
+    return `
+
+      <tr>
+
+        <td>
+          ${item.label}
+        </td>
+
+        <td class="text-center">
+
+          <span class="access-badge access-allowed">
+            Diizinkan
+          </span>
+
+        </td>
+
+        <td class="text-center">
+
+          <div class="
+            form-check
+            form-switch
+            settings-access-switch
+          ">
+
+            <input
+              class="form-check-input"
+              type="checkbox"
+              data-ba-permission="${item.key}"
+              aria-label="Akses user: ${item.label}"
+              ${checked}
+              ${disabled}
+              onchange="updateSecuritySummaryBA()"
+            >
+
+          </div>
+
+        </td>
+
+      </tr>
+
+    `;
+
+  }).join("");
+
+  return `
+
+    <div class="settings-security-panel">
+
+      <div class="settings-card card">
+
+        <div class="card-body">
+
+          <!-- HEADER SECURITY TECHNOLOGY -->
+
+<div class="sec-tech-hero">
+
+  <div class="sec-tech-header">
+
+    <h2>Hak Akses & Keamanan</h2>
+
+    <p>Kelola izin akses pengguna.</p>
+
+    <span class="sec-tech-badge">
+
+      Administrator Only
+
+    </span>
+
+  </div>
+
+
+  <!-- ANIMASI SECURITY -->
+
+  <div
+    class="sec-tech-visual"
+    aria-hidden="true"
+  >
+
+    <div class="sec-orbit sec-orbit-one"></div>
+
+    <div class="sec-orbit sec-orbit-two"></div>
+
+    <div class="sec-lock"></div>
+
+  </div>
+
+</div>
+
+          <!-- RINGKASAN -->
+
+          <div class="settings-security-summary">
+
+            <div class="security-summary-card">
+
+              <span>
+                Khusus Administrator
+              </span>
+
+              <strong id="totalAdminMenuBA">
+                0
+              </strong>
+
+            </div>
+
+            <div class="security-summary-card">
+
+              <span>
+                Akses Semua User
+              </span>
+
+              <strong id="totalPublicMenuBA">
+                0
+              </strong>
+
+            </div>
+
+          </div>
+
+
+          <!-- TABEL HAK AKSES -->
+
+          <div class="table-responsive">
+
+            <table class="
+              table
+              settings-access-table
+            ">
+
+              <thead>
+
+                <tr>
+
+                  <th>Menu Sistem</th>
+
+                  <th class="text-center">
+                    Administrator
+                  </th>
+
+                  <th class="text-center">
+                    User Biasa
+                  </th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                ${rows}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+
+          <!-- TOMBOL AKSI -->
+
+          <div class="settings-security-actions">
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              onclick="resetSecuritySettingsBA()"
+            >
+              Reset Default
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-danger"
+              onclick="saveSecuritySettingsBA()"
+            >
+              Simpan Pengaturan
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   05. UPDATE SUMMARY
+========================================================= */
+
+function updateSecuritySummaryBA() {
+
+  const container =
+    document.getElementById("settingsDetailContent");
+
+  if (!container) return;
+
+  const inputs = Array.from(
+
+    container.querySelectorAll(
+      "[data-ba-permission]"
+    )
+
+  );
+
+  const totalPublic =
+    inputs.filter(input => input.checked).length;
+
+  const totalAdmin =
+    inputs.length - totalPublic;
+
+  const adminOutput =
+    document.getElementById("totalAdminMenuBA");
+
+  const publicOutput =
+    document.getElementById("totalPublicMenuBA");
+
+  if (adminOutput) {
+    adminOutput.textContent = totalAdmin;
+  }
+
+  if (publicOutput) {
+    publicOutput.textContent = totalPublic;
+  }
+
+}
+
+
+/* =========================================================
+   06. SIMPAN HAK AKSES
+========================================================= */
+
+function saveSecuritySettingsBA() {
+
+  if (!isAdministratorBA()) {
+
+    showToast("Akses ditolak!", "danger");
+
+    return;
+
+  }
+
+  const access = getBAMenuAccess();
+
+  BA_MENU_ACCESS_CONFIG.forEach(item => {
+
+    // Akses tetap tidak dapat diubah
+
+    if (item.fixed) return;
+
+    const input = document.querySelector(
+
+      `#settingsDetailContent
+       [data-ba-permission="${item.key}"]`
+
+    );
+
+    if (input) {
+
+      access[item.key] = input.checked;
+
+    }
+
+  });
+
+  try {
+
+    localStorage.setItem(
+
+      BA_MENU_ACCESS_KEY,
+
+      JSON.stringify(access)
+
+    );
+
+    logActivityBA(
+      "ACCESS_UPDATE",
+      "Pengaturan hak akses diperbarui."
+    );
+
+    showToast(
+      "Pengaturan hak akses berhasil disimpan.",
+      "success"
+    );
+
+    updateSecuritySummaryBA();
+
+  } catch (error) {
+
+    showToast(
+      "Gagal menyimpan pengaturan hak akses.",
+      "danger"
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   07. RESET DEFAULT
+========================================================= */
+
+async function resetSecuritySettingsBA() {
+
+  if (!isAdministratorBA()) return;
+
+  const confirm = await showConfirm({
+
+    title: "Reset Hak Akses?",
+
+    message:
+      "Hak akses akan dikembalikan ke konfigurasi awal.",
+
+    confirmText: "Reset Sekarang",
+
+    type: "danger"
+
+  });
+
+  if (!confirm) return;
+
+  try {
+
+    localStorage.removeItem(
+      BA_MENU_ACCESS_KEY
+    );
+
+    openSettingsBA("security");
+
+    showToast(
+      "Hak akses berhasil dikembalikan ke default.",
+      "success"
+    );
+
+  } catch (error) {
+
+    showToast(
+      "Gagal mereset hak akses.",
+      "danger"
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   END ACCESS CONTROL MODULE
+========================================================= */
+
+/* =========================================================
+   SETTINGS MODULE V1.0
+   TAHAP 5 - DATABASE & BACKUP
+========================================================= */
+
+
+/* =========================================================
+   01. AMBIL SESI PENGGUNA
+========================================================= */
+
+function getDatabaseSessionBA() {
+
+  try {
+
+    const user = JSON.parse(
+      sessionStorage.getItem(CURRENT_USER_KEY)
+    );
+
+    if (!user || !user.id || !user.username) {
+
+      return null;
+
+    }
+
+    return user;
+
+  } catch (error) {
+
+    return null;
+
+  }
+
+}
+
+
+/* =========================================================
+   02. FILTER DATA SESUAI PENGGUNA
+========================================================= */
+
+function filterBackupRecordsBA(records, user) {
+
+  if (!Array.isArray(records) || !user) {
+
+    return [];
+
+  }
+
+  if (isAdministratorBA()) {
+
+    return records;
+
+  }
+
+  return records.filter(item => {
+
+    let owner = item.createdBy || {};
+
+    if (typeof owner === "string") {
+
+      try {
+
+        owner = JSON.parse(owner);
+
+      } catch (error) {
+
+        return false;
+
+      }
+
+    }
+
+    if (!owner || !owner.id || !owner.username) {
+
+      return false;
+
+    }
+
+    return (
+
+      String(owner.id) === String(user.id)
+
+      &&
+
+      String(owner.username).toLowerCase() ===
+      String(user.username).toLowerCase()
+
+    );
+
+  });
+
+}
+
+
+/* =========================================================
+   03. RENDER HALAMAN DATABASE
+========================================================= */
+
+function renderDatabaseSettingsBA() {
+
+  return `
+
+    <div id="baDatabasePanel" class="db-tech-panel">
+
+
+      <!-- HEADER TECHNOLOGY -->
+
+      <div class="db-tech-hero">
+
+        <div class="db-tech-header">
+
+          <h2>Database & Backup</h2>
+
+          <p>Monitoring database dan pencadangan data.</p>
+
+          <span class="db-tech-badge">
+            All User
+          </span>
+
+        </div>
+
+
+        <!-- TECHNOLOGY ANIMATION -->
+
+        <div
+          class="db-tech-visual"
+          aria-hidden="true"
+        >
+
+          <div class="db-orbit db-orbit-one"></div>
+
+          <div class="db-orbit db-orbit-two"></div>
+
+          <div class="db-server">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SUMMARY -->
+
+      <div class="db-tech-summary">
+
+        <div class="db-tech-stat">
+
+          <span>Total Draft BA</span>
+
+          <strong id="dbTotalDraftBA">
+            —
+          </strong>
+
+        </div>
+
+        <div class="db-tech-stat db-stat-blue">
+
+          <span>Total Riwayat BA</span>
+
+          <strong id="dbTotalRecordBA">
+            —
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <!-- DETAIL GRID -->
+
+      <div class="db-tech-grid">
+
+
+        <!-- STATUS CONNECTION -->
+
+        <div class="db-tech-card">
+
+          <h3>Status Koneksi</h3>
+
+          <div class="db-tech-status-row">
+
+            <span>Google Sheets</span>
+
+            <strong
+              id="dbSheetsStatusBA"
+              class="database-status-neutral"
+            >
+              Menunggu pengecekan
+            </strong>
+
+          </div>
+
+          <div class="db-tech-status-row">
+
+            <span>Google Drive</span>
+
+            <strong class="database-status-neutral">
+              Belum diverifikasi
+            </strong>
+
+          </div>
+
+          <div class="db-sync-info">
+
+            <span>Sinkronisasi terakhir</span>
+
+            <strong id="dbLastSyncBA">
+              —
+            </strong>
+
+          </div>
+
+          <button
+            type="button"
+            id="btnRefreshDatabaseBA"
+            class="db-tech-button db-button-outline"
+            onclick="refreshDatabaseSettingsBA(false)"
+          >
+            ⟳ Perbarui Data
+          </button>
+
+        </div>
+
+
+        <!-- BACKUP DATA -->
+
+        <div class="db-tech-card">
+
+          <h3>Backup Data</h3>
+
+          <div class="db-file-box">
+
+            <div
+              class="db-file-icon"
+              aria-hidden="true"
+            >
+              { }
+            </div>
+
+            <div>
+
+              <strong>JSON Backup</strong>
+
+              <p>Draft BA dan Riwayat BA</p>
+
+            </div>
+
+          </div>
+
+          <p class="db-backup-description">
+
+            Unduh data sesuai hak akses pengguna.
+
+          </p>
+
+          <button
+            type="button"
+            id="btnBackupDatabaseBA"
+            class="db-tech-button db-button-primary"
+            onclick="refreshDatabaseSettingsBA(true)"
+          >
+            ↓ Backup JSON
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   04. CEK DATABASE DAN AMBIL DATA
+========================================================= */
+
+async function refreshDatabaseSettingsBA(
+  download = false
+) {
+
+  const user = getDatabaseSessionBA();
+
+  if (!user) {
+
+    showToast(
+      "Sesi pengguna tidak ditemukan.",
+      "danger"
+    );
+
+    return;
+
+  }
+
+  const panel =
+    document.getElementById("baDatabasePanel");
+
+  if (!panel) return;
+
+  const status =
+    document.getElementById("dbSheetsStatusBA");
+
+  const draftOutput =
+    document.getElementById("dbTotalDraftBA");
+
+  const recordOutput =
+    document.getElementById("dbTotalRecordBA");
+
+  const lastSync =
+    document.getElementById("dbLastSyncBA");
+
+  const buttons = panel.querySelectorAll("button");
+
+  buttons.forEach(button => {
+
+    button.disabled = true;
+
+  });
+
+  status.textContent = "Memeriksa database...";
+
+  status.className = "database-status-neutral";
+
+  draftOutput.textContent = "—";
+
+  recordOutput.textContent = "—";
+
+
+  /* DATA SESUAI HAK AKSES */
+
+  const sources = [
+
+    {
+      key: "drafts",
+      menu: "draft",
+      output: draftOutput,
+      fetchData: fetchDraftsFromAPI
+    },
+
+    {
+      key: "records",
+      menu: "riwayat",
+      output: recordOutput,
+      fetchData: fetchBARecordsFromAPI
+    }
+
+  ];
+
+  const allowedSources = sources.filter(source => {
+
+    const allowed = canAccessBAMenu(source.menu);
+
+    if (!allowed) {
+
+      source.output.textContent = "Tidak diizinkan";
+
+    }
+
+    return allowed;
+
+  });
+
+  const backupData = {
+    drafts: [],
+    records: []
+  };
+
+
+  try {
+
+    if (!allowedSources.length) {
+
+      status.textContent =
+        "Tidak ada data yang diizinkan";
+
+      showToast(
+        "Anda tidak memiliki akses data untuk backup.",
+        "warning"
+      );
+
+      return;
+
+    }
+
+
+    /* AMBIL DATA AKTUAL GOOGLE SHEETS */
+
+    const results = await Promise.allSettled(
+
+      allowedSources.map(source =>
+
+        source.fetchData()
+
+      )
+
+    );
+
+
+    /* CEGAH UPDATE JIKA HALAMAN SUDAH DITUTUP */
+
+    if (!panel.isConnected) return;
+
+    const activeUser = getDatabaseSessionBA();
+
+    if (
+
+      !activeUser ||
+
+      String(activeUser.id) !== String(user.id) ||
+
+      activeUser.username !== user.username
+
+    ) {
+
+      return;
+
+    }
+
+    let successCount = 0;
+
+
+    results.forEach((result, index) => {
+
+      const source = allowedSources[index];
+
+      if (result.status === "fulfilled") {
+
+        const records = filterBackupRecordsBA(
+
+          result.value,
+
+          activeUser
+
+        );
+
+        backupData[source.key] = records;
+
+        source.output.textContent = records.length;
+
+        successCount++;
+
+      } else {
+
+        source.output.textContent = "Gagal";
+
+      }
+
+    });
+
+
+    /* UPDATE STATUS DATABASE */
+
+    if (successCount === allowedSources.length) {
+
+      status.textContent = "Terhubung";
+
+      status.className =
+        "database-status-success";
+
+      lastSync.textContent =
+        new Date().toLocaleString("id-ID");
+
+      if (download) {
+
+        downloadDatabaseBackupBA(backupData);
+
+      }
+
+    } else if (successCount > 0) {
+
+      status.textContent =
+        "Sebagian data gagal dimuat";
+
+      status.className =
+        "database-status-warning";
+
+      showToast(
+        "Sebagian database gagal diakses. Coba kembali.",
+        "warning"
+      );
+
+    } else {
+
+      status.textContent = "Gagal terhubung";
+
+      status.className =
+        "database-status-danger";
+
+      showToast(
+        "Database tidak dapat diakses.",
+        "danger"
+      );
+
+    }
+
+  } catch (error) {
+
+    status.textContent = "Terjadi kesalahan";
+
+    status.className = "database-status-danger";
+
+    console.error(
+      "Database Settings:",
+      error
+    );
+
+  } finally {
+
+    buttons.forEach(button => {
+
+      button.disabled = false;
+
+    });
+
+  }
+
+}
+
+
+/* =========================================================
+   05. FORMAT DATA BACKUP
+========================================================= */
+
+function formatBackupRecordBA(item) {
+
+  let owner = item.createdBy || {};
+
+  if (typeof owner === "string") {
+
+    try {
+
+      owner = JSON.parse(owner);
+
+    } catch (error) {
+
+      owner = {};
+
+    }
+
+  }
+
+  owner = owner || {};
+
+  return {
+
+    id: item.id || "",
+
+    jenis: item.jenis || "",
+
+    judul: item.judul || "",
+
+    status: item.status || "",
+
+    tanggal: item.tanggal || "",
+
+    createdAt: item.createdAt || "",
+
+    updatedAt: item.updatedAt || "",
+
+    createdBy: {
+
+      id: owner.id || "",
+
+      nama: owner.nama || "",
+
+      username: owner.username || "",
+
+      department: owner.department || ""
+
+    },
+
+    pdfFileId: item.pdfFileId || "",
+
+    pdfUrl: item.pdfUrl || "",
+
+    data: item.data || {}
+
+  };
+
+}
+
+
+/* =========================================================
+   06. DOWNLOAD BACKUP JSON
+========================================================= */
+
+function downloadDatabaseBackupBA(backupData) {
+
+  const user = getDatabaseSessionBA();
+
+  if (!user) return;
+
+
+  /* VALIDASI ULANG HAK AKSES */
+
+  const drafts = canAccessBAMenu("draft")
+
+    ? filterBackupRecordsBA(
+        backupData.drafts,
+        user
+      )
+
+    : [];
+
+
+  const records = canAccessBAMenu("riwayat")
+
+    ? filterBackupRecordsBA(
+        backupData.records,
+        user
+      )
+
+    : [];
+
+
+  const backup = {
+
+    application: "BA Generator",
+
+    backupVersion: "1.0",
+
+    source: "Google Sheets",
+
+    scope: isAdministratorBA()
+      ? "all_records"
+      : "own_records",
+
+    exportedAt: new Date().toISOString(),
+
+    totalDraft: drafts.length,
+
+    totalRecords: records.length,
+
+    drafts: drafts.map(formatBackupRecordBA),
+
+    records: records.map(formatBackupRecordBA)
+
+  };
+
+
+  const blob = new Blob(
+
+    [JSON.stringify(backup, null, 2)],
+
+    { type: "application/json" }
+
+  );
+
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  const timestamp = new Date()
+    .toISOString()
+    .replace(/[:.]/g, "-");
+
+  link.href = url;
+
+  link.download =
+    `BA-Generator-Backup-${timestamp}.json`;
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  link.remove();
+
+  setTimeout(() => {
+
+    URL.revokeObjectURL(url);
+
+  }, 1000);
+
+  logActivityBA(
+    "BACKUP",
+    "File backup JSON dibuat."
+  );
+
+
+  showToast(
+
+    "File backup berhasil dibuat.",
+
+    "success"
+
+  );
+
+}
+
+
+/* =========================================================
+   END DATABASE & BACKUP MODULE
+========================================================= */
+
+/* =========================================================
+   SETTINGS MODULE V1.0
+   TAHAP 6 - ACTIVITY LOG
+========================================================= */
+
+
+/* =========================================================
+   01. CONFIGURATION
+========================================================= */
+
+const BA_ACTIVITY_LOG_KEY = "BA_ACTIVITY_LOG_V1";
+
+const BA_ACTIVITY_MAX_LOG = 1000;
+
+const BA_ACTIVITY_TYPES = {
+
+  LOGIN: "Login",
+
+  LOGOUT: "Logout",
+
+  DRAFT_CREATE: "Simpan Draft",
+
+  DRAFT_UPDATE: "Edit Draft",
+
+  DRAFT_DELETE: "Hapus Draft",
+
+  BA_FINAL: "Finalisasi BA",
+
+  PROJECT_CREATE: "Tambah Project",
+
+  PROJECT_UPDATE: "Edit Project",
+
+  PROJECT_DELETE: "Hapus Project",
+
+  PIHAK_CREATE: "Tambah Pihak",
+
+  PIHAK_UPDATE: "Edit Pihak",
+
+  PIHAK_DELETE: "Hapus Pihak",
+
+  USER_CREATE: "Tambah User",
+
+  USER_UPDATE: "Edit User",
+
+  USER_DELETE: "Hapus User",
+
+  ACCESS_UPDATE: "Hak Akses",
+
+  BACKUP: "Backup Data"
+
+};
+
+
+/* =========================================================
+   02. AMBIL LOG AKTIVITAS
+========================================================= */
+
+function getAllActivityLogsBA() {
+
+  try {
+
+    const logs = JSON.parse(
+
+      localStorage.getItem(
+        BA_ACTIVITY_LOG_KEY
+      )
+
+    );
+
+    return Array.isArray(logs)
+      ? logs
+      : [];
+
+  } catch (error) {
+
+    return [];
+
+  }
+
+}
+
+
+/* =========================================================
+   03. CATAT AKTIVITAS
+========================================================= */
+
+function logActivityBA(action, description, reference = "") {
+
+  try {
+
+    const user = getDatabaseSessionBA();
+
+    if (!user) return;
+
+    const logs = getAllActivityLogsBA();
+
+    const activity = {
+
+      timestamp: new Date().toISOString(),
+
+      userId: String(user.id),
+
+      username: user.username,
+
+      action: action,
+
+      description: String(description),
+
+      reference: String(reference)
+
+    };
+
+    // Aktivitas terbaru berada di atas
+
+    logs.unshift(activity);
+
+    // Batasi penyimpanan maksimal
+
+    localStorage.setItem(
+
+      BA_ACTIVITY_LOG_KEY,
+
+      JSON.stringify(
+        logs.slice(0, BA_ACTIVITY_MAX_LOG)
+      )
+
+    );
+
+    // Perbarui tampilan jika sedang dibuka
+
+    if (
+      document.getElementById("activityLogTableBA")
+    ) {
+
+      renderActivityTableBA();
+
+    }
+
+  } catch (error) {
+
+    console.warn(
+      "Activity Log gagal disimpan:",
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   04. FILTER AKTIVITAS SESUAI PENGGUNA
+========================================================= */
+
+function getVisibleActivityLogsBA() {
+
+  const user = getDatabaseSessionBA();
+
+  if (!user) return [];
+
+  const logs = getAllActivityLogsBA();
+
+  if (isAdministratorBA()) {
+
+    return logs;
+
+  }
+
+  return logs.filter(item =>
+
+    String(item.userId) === String(user.id)
+
+    &&
+
+    String(item.username).toLowerCase() ===
+    String(user.username).toLowerCase()
+
+  );
+
+}
+
+
+/* =========================================================
+   05. RENDER HALAMAN LOG AKTIVITAS
+========================================================= */
+
+function renderActivitySettingsBA() {
+
+  const options = Object.entries(
+    BA_ACTIVITY_TYPES
+  ).map(([key, label]) => `
+
+    <option value="${key}">
+      ${label}
+    </option>
+
+  `).join("");
+
+  return `
+
+    <div class="settings-card card activity-tech-panel">
+
+      <div class="card-body">
+
+       <!-- HEADER ACTIVITY TECHNOLOGY -->
+
+<div class="sec-tech-hero activity-tech-hero">
+
+  <div class="sec-tech-header">
+
+    <h2>Log Aktivitas</h2>
+
+    <p>Monitoring riwayat aktivitas pengguna.</p>
+
+    <span class="sec-tech-badge activity-tech-badge">
+
+      All User
+
+    </span>
+
+  </div>
+
+
+  <!-- ANIMASI ACTIVITY CLOCK -->
+
+  <div
+    class="sec-tech-visual"
+    aria-hidden="true"
+  >
+
+    <div class="sec-orbit sec-orbit-one"></div>
+
+    <div class="sec-orbit sec-orbit-two"></div>
+
+    <div class="activity-tech-clock">
+
+      <span class="activity-clock-hour"></span>
+
+      <span class="activity-clock-minute"></span>
+
+      <span class="activity-clock-second"></span>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="settings-security-summary">
+
+          <div class="security-summary-card">
+
+            <span>Total Aktivitas</span>
+
+            <strong id="activityTotalBA">
+              0
+            </strong>
+
+          </div>
+
+          <div class="security-summary-card">
+
+            <span>Aktivitas Hari Ini</span>
+
+            <strong id="activityTodayBA">
+              0
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- FILTER -->
+
+        <div class="activity-filter-bar">
+
+          <div>
+
+            <label>Tanggal</label>
+
+            <input
+              type="date"
+              id="activityDateBA"
+              class="form-control"
+              onchange="renderActivityTableBA()"
+            >
+
+          </div>
+
+          <div>
+
+            <label>Jenis Aktivitas</label>
+
+            <select
+              id="activityTypeBA"
+              class="form-select"
+              onchange="renderActivityTableBA()"
+            >
+
+              <option value="">
+                Semua Aktivitas
+              </option>
+
+              ${options}
+
+            </select>
+
+          </div>
+
+          <div>
+
+            <label>Pencarian</label>
+
+            <input
+              type="text"
+              id="activitySearchBA"
+              class="form-control"
+              placeholder="Cari aktivitas..."
+              oninput="renderActivityTableBA()"
+            >
+
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            onclick="resetActivityFilterBA()"
+          >
+            Reset Filter
+          </button>
+
+        </div>
+
+
+        <!-- TABEL AKTIVITAS -->
+
+        <div class="table-responsive">
+
+          <table class="table activity-log-table">
+
+            <thead>
+
+              <tr>
+
+                <th>No</th>
+
+                <th>Tanggal & Waktu</th>
+
+                <th>Username</th>
+
+                <th>Aktivitas</th>
+
+                <th>Keterangan</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="activityLogTableBA">
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   06. FORMAT TANGGAL FILTER
+========================================================= */
+
+function getActivityDateKeyBA(value) {
+
+  const date = new Date(value);
+
+  if (isNaN(date.getTime())) return "";
+
+  const year = date.getFullYear();
+
+  const month = String(
+    date.getMonth() + 1
+  ).padStart(2, "0");
+
+  const day = String(
+    date.getDate()
+  ).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+
+}
+
+
+/* =========================================================
+   07. RENDER TABEL AKTIVITAS
+========================================================= */
+
+function renderActivityTableBA() {
+
+  const tbody =
+    document.getElementById("activityLogTableBA");
+
+  if (!tbody) return;
+
+
+  const dateFilter =
+
+    document.getElementById(
+      "activityDateBA"
+    )?.value || "";
+
+
+  const typeFilter =
+
+    document.getElementById(
+      "activityTypeBA"
+    )?.value || "";
+
+
+  const search = (
+
+    document.getElementById(
+      "activitySearchBA"
+    )?.value || ""
+
+  ).toLowerCase().trim();
+
+
+  const logs = getVisibleActivityLogsBA();
+
+  const today = getActivityDateKeyBA(
+    new Date()
+  );
+
+
+  /* UPDATE SUMMARY */
+
+  document.getElementById(
+    "activityTotalBA"
+  ).textContent = logs.length;
+
+  document.getElementById(
+    "activityTodayBA"
+  ).textContent = logs.filter(item =>
+
+    getActivityDateKeyBA(item.timestamp) === today
+
+  ).length;
+
+
+  /* FILTER DATA */
+
+  const filtered = logs.filter(item => {
+
+    const dateMatch =
+
+      !dateFilter ||
+
+      getActivityDateKeyBA(item.timestamp)
+        === dateFilter;
+
+    const typeMatch =
+
+      !typeFilter ||
+
+      item.action === typeFilter;
+
+    const searchMatch = [
+
+      item.username,
+
+      BA_ACTIVITY_TYPES[item.action],
+
+      item.description,
+
+      item.reference
+
+    ].join(" ").toLowerCase().includes(search);
+
+    return dateMatch && typeMatch && searchMatch;
+
+  });
+
+
+  /* BERSIHKAN TABEL */
+
+  tbody.replaceChildren();
+
+
+  if (!filtered.length) {
+
+    const row = tbody.insertRow();
+
+    const cell = row.insertCell();
+
+    cell.colSpan = 5;
+
+    cell.className = "activity-empty-state";
+
+    cell.textContent =
+      "Belum ada aktivitas yang sesuai.";
+
+    return;
+
+  }
+
+
+  /* TAMPILKAN DATA SECARA AMAN */
+
+  filtered.forEach((item, index) => {
+
+    const row = tbody.insertRow();
+
+    const values = [
+
+      index + 1,
+
+      new Date(item.timestamp)
+        .toLocaleString("id-ID"),
+
+      item.username,
+
+      BA_ACTIVITY_TYPES[item.action] ||
+        item.action,
+
+      item.description +
+        (item.reference
+          ? ` — ${item.reference}`
+          : "")
+
+    ];
+
+    values.forEach(value => {
+
+      const cell = row.insertCell();
+
+      cell.textContent = value;
+
+    });
+
+  });
+
+}
+
+
+/* =========================================================
+   08. RESET FILTER
+========================================================= */
+
+function resetActivityFilterBA() {
+
+  document.getElementById(
+    "activityDateBA"
+  ).value = "";
+
+  document.getElementById(
+    "activityTypeBA"
+  ).value = "";
+
+  document.getElementById(
+    "activitySearchBA"
+  ).value = "";
+
+  renderActivityTableBA();
+
+}
+
+
+/* =========================================================
+   END ACTIVITY LOG MODULE
+========================================================= */
+
+/* =========================================================
+   SETTINGS MODULE V1.0
+   TAHAP 7 - ABOUT SYSTEM
+========================================================= */
+
+
+/* =========================================================
+   01. SYSTEM INFORMATION
+========================================================= */
+
+const BA_SYSTEM_INFO = {
+
+  name: "BA Generator",
+
+  subtitle: "Berita Acara Automation System",
+
+  version: "1.0",
+
+  company: "PT Raja Sukses Propertindo",
+
+  developer: "Tim Asal Dadi",
+
+  platform: "Web Application",
+
+  database: "Google Sheets",
+
+  storage: "Google Drive",
+
+  backend: "Google Apps Script",
+
+  logo: "Asset/kop.png",
+
+  lastUpdate: "23 Desember 2026",
+
+  copyright: "2026 Raja Sukses Propertindo"
+
+};
+
+
+/* =========================================================
+   02. SYSTEM CHANGELOG
+========================================================= */
+
+const BA_SYSTEM_CHANGELOG = [
+
+  {
+    title: "Settings Module",
+    description:
+      "Penambahan hak akses, database & backup, log aktivitas dan informasi sistem."
+  },
+
+  {
+    title: "Session & Security Improvement",
+    description:
+      "Pemulihan sesi login, refresh tanpa login ulang, loading screen dan pembatasan akses Master User."
+  },
+
+  {
+    title: "Form Infra & Opname",
+    description:
+      "Penambahan form infrastruktur, kalkulasi termin, retensi dan penandatangan dinamis."
+  },
+
+  {
+    title: "Database Integration",
+    description:
+      "Integrasi Draft BA, Riwayat BA, Master Data dan penyimpanan PDF."
+  },
+
+  {
+    title: "BA Generator Development",
+    description:
+      "Pengembangan dashboard, generator berita acara dan preview dokumen."
+  }
+
+];
+
+
+/* =========================================================
+   03. RENDER ABOUT SYSTEM
+========================================================= */
+
+function renderAboutSettingsBA() {
+
+  const info = BA_SYSTEM_INFO;
+
+
+  /* RENDER CHANGELOG */
+
+  const changelog = BA_SYSTEM_CHANGELOG.map(item => `
+
+    <div class="about-timeline-item">
+
+      <div class="about-timeline-dot"></div>
+
+      <div class="about-timeline-content">
+
+        <h4>
+          ${item.title}
+        </h4>
+
+        <p>
+          ${item.description}
+        </p>
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+
+  return `
+
+    <div class="settings-about-panel">
+
+
+      <!-- =========================================
+           SISTEM INFORMATION
+      ========================================== -->
+
+      <div class="settings-card card">
+
+        <div class="card-body">
+
+
+         <!-- ABOUT TECHNOLOGY HEADER -->
+
+<div class="sec-tech-hero about-tech-hero">
+
+  <div class="about-tech-brand">
+
+    <!-- LOGO APLIKASI -->
+
+    <div class="about-tech-logo">
+
+      <img
+        src="${info.logo}"
+        alt="Logo Raja Sukses Propertindo"
+      >
+
+    </div>
+
+
+    <!-- INFORMASI APLIKASI -->
+
+    <div class="sec-tech-header">
+
+      <h2>${info.name}</h2>
+
+      <p>${info.subtitle}</p>
+
+      <div class="about-tech-badges">
+
+        <span class="
+          sec-tech-badge
+          about-tech-version
+        ">
+
+          V${info.version}
+
+        </span>
+
+        <span class="
+          sec-tech-badge
+          activity-tech-badge
+        ">
+
+          Internal System
+
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ANIMASI INFORMATION ORBIT -->
+
+  <div
+    class="sec-tech-visual"
+    aria-hidden="true"
+  >
+
+    <div class="sec-orbit sec-orbit-one"></div>
+
+    <div class="sec-orbit sec-orbit-two"></div>
+
+    <div class="about-tech-symbol">
+
+      i
+
+    </div>
+
+  </div>
+
+</div>
+
+
+          <!-- DESCRIPTION -->
+
+          <div class="about-system-description">
+
+            BA Generator merupakan sistem digital
+            untuk mendukung proses pembuatan,
+            pengelolaan, penyimpanan dan finalisasi
+            dokumen Berita Acara di lingkungan
+            PT Raja Sukses Propertindo.
+
+          </div>
+
+
+          <!-- SYSTEM INFO GRID -->
+
+          <div class="about-info-grid">
+
+
+            <div class="about-info-item">
+
+              <span>Nama Aplikasi</span>
+
+              <strong>
+                ${info.name}
+              </strong>
+
+            </div>
+
+
+            <div class="about-info-item">
+
+              <span>Versi Aplikasi</span>
+
+              <strong>
+                V${info.version}
+              </strong>
+
+            </div>
+
+
+            <div class="about-info-item">
+
+              <span>Perusahaan</span>
+
+              <strong>
+                ${info.company}
+              </strong>
+
+            </div>
+
+
+            <div class="about-info-item">
+
+              <span>Pengembang</span>
+
+              <strong>
+                ${info.developer}
+              </strong>
+
+            </div>
+
+
+            <div class="about-info-item">
+
+              <span>Platform</span>
+
+              <strong>
+                ${info.platform}
+              </strong>
+
+            </div>
+
+
+            <div class="about-info-item">
+
+              <span>Database</span>
+
+              <strong>
+                ${info.database}
+              </strong>
+
+            </div>
+
+
+            <div class="about-info-item">
+
+              <span>Penyimpanan Dokumen</span>
+
+              <strong>
+                ${info.storage}
+              </strong>
+
+            </div>
+
+
+            <div class="about-info-item">
+
+              <span>Backend</span>
+
+              <strong>
+                ${info.backend}
+              </strong>
+
+            </div>
+
+
+            <div class="about-info-item">
+
+              <span>Tanggal Revisi</span>
+
+              <strong>
+                ${info.lastUpdate}
+              </strong>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =========================================
+           CHANGELOG
+      ========================================== -->
+
+      <div class="settings-card card">
+
+        <div class="card-body">
+
+          <h3 class="settings-card-title">
+            Riwayat Pengembangan
+          </h3>
+
+          <p class="settings-card-description">
+
+            Ringkasan pengembangan fitur
+            dan peningkatan sistem BA Generator.
+
+          </p>
+
+          <div class="about-timeline">
+
+            ${changelog}
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- COPYRIGHT -->
+
+      <div class="about-system-footer">
+
+        © ${info.copyright}.
+        All rights reserved.
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   END ABOUT SYSTEM MODULE
+========================================================= */

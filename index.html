@@ -5502,33 +5502,284 @@
            PENGATURAN
       ================================================== -->
 
-      <section
-        id="page-pengaturan"
-        class="app-page"
-      >
+<!-- =================================================
+     PENGATURAN SISTEM
+================================================== -->
 
-        <div class="ba-page-header">
+<section
+  id="page-pengaturan"
+  class="app-page"
+>
 
-          <div>
+  <div class="settings-container">
 
-            <h1 class="ba-page-title">
-              Pengaturan
-            </h1>
+    <!-- HEADER PENGATURAN -->
 
-            <p class="ba-page-description">
-              Konfigurasi BA Generator.
-            </p>
+    <div class="ba-page-header">
+
+      <div>
+
+        <h1 class="ba-page-title">
+          Pengaturan Sistem
+        </h1>
+
+        <p class="ba-page-description">
+          Kelola konfigurasi dan informasi BA Generator.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SETTINGS DASHBOARD
+    ================================================== -->
+
+    <div id="settingsDashboard">
+
+      <div class="settings-grid row g-3">
+
+
+        <!-- =========================================
+             1. HAK AKSES & KEAMANAN
+        ========================================== -->
+
+        <div class="col-12 col-md-6">
+
+          <div class="settings-card card h-100">
+
+            <div class="card-body">
+
+              <div class="settings-card-header">
+
+                <div class="settings-card-icon security-icon">
+                  ⛨
+                </div>
+
+                <span class="settings-badge admin-badge">
+                  Administrator Only
+                </span>
+
+              </div>
+
+              <h3 class="settings-card-title">
+                Hak Akses & Keamanan
+              </h3>
+
+              <p class="settings-card-description">
+                Kelola hak akses menu, role pengguna,
+                dan keamanan sesi login.
+              </p>
+
+              <div class="settings-card-footer">
+
+                <button
+                  type="button"
+                  id="btnSettingsSecurity"
+                  class="settings-open-btn btn btn-outline-secondary"
+                  data-settings-target="security"
+                  data-admin-only="true"
+                >
+                  Buka Pengaturan
+                  <span>→</span>
+                </button>
+
+              </div>
+
+            </div>
 
           </div>
 
         </div>
 
 
-        <div class="empty-page">
-          Pengaturan sistem akan dibuat pada tahap berikutnya.
+        <!-- =========================================
+             2. DATABASE & BACKUP
+        ========================================== -->
+
+        <div class="col-12 col-md-6">
+
+          <div class="settings-card card h-100">
+
+            <div class="card-body">
+
+              <div class="settings-card-header">
+
+                <div class="settings-card-icon database-icon">
+                  ▤
+                </div>
+
+                <span class="settings-badge public-badge">
+                  All User
+                </span>
+
+              </div>
+
+              <h3 class="settings-card-title">
+                Database & Backup
+              </h3>
+
+              <p class="settings-card-description">
+                Monitor koneksi database, sinkronisasi,
+                dan pencadangan data sistem.
+              </p>
+
+              <div class="settings-card-footer">
+
+                <button
+                  type="button"
+                  id="btnSettingsDatabase"
+                  class="settings-open-btn btn btn-outline-secondary"
+                  data-settings-target="database"
+                >
+                  Buka Pengaturan
+                  <span>→</span>
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
 
-      </section>
+
+        <!-- =========================================
+             3. LOG AKTIVITAS
+        ========================================== -->
+
+        <div class="col-12 col-md-6">
+
+          <div class="settings-card card h-100">
+
+            <div class="card-body">
+
+              <div class="settings-card-header">
+
+                <div class="settings-card-icon activity-icon">
+                  ◷
+                </div>
+
+                <span class="settings-badge public-badge">
+                  All User
+                </span>
+
+              </div>
+
+              <h3 class="settings-card-title">
+                Log Aktivitas
+              </h3>
+
+              <p class="settings-card-description">
+                Pantau riwayat aktivitas pengguna
+                dan perubahan data dalam sistem.
+              </p>
+
+              <div class="settings-card-footer">
+
+                <button
+                  type="button"
+                  id="btnSettingsActivity"
+                  class="settings-open-btn btn btn-outline-secondary"
+                  data-settings-target="activity"
+                >
+                  Buka Pengaturan
+                  <span>→</span>
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =========================================
+             4. TENTANG SISTEM
+        ========================================== -->
+
+        <div class="col-12 col-md-6">
+
+          <div class="settings-card card h-100">
+
+            <div class="card-body">
+
+              <div class="settings-card-header">
+
+                <div class="settings-card-icon about-icon">
+                  ⓘ
+                </div>
+
+                <span class="settings-badge public-badge">
+                  All User
+                </span>
+
+              </div>
+
+              <h3 class="settings-card-title">
+                Tentang Sistem
+              </h3>
+
+              <p class="settings-card-description">
+                Informasi aplikasi, versi sistem,
+                pengembang dan riwayat pembaruan.
+              </p>
+
+              <div class="settings-card-footer">
+
+                <button
+                  type="button"
+                  id="btnSettingsAbout"
+                  class="settings-open-btn btn btn-outline-secondary"
+                  data-settings-target="about"
+                >
+                  Buka Pengaturan
+                  <span>→</span>
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         DETAIL PENGATURAN
+         DIINTEGRASIKAN PADA TAHAP BERIKUTNYA
+    ================================================== -->
+
+    <div id="settingsDetail" hidden>
+
+      <button
+        type="button"
+        id="btnSettingsBack"
+        class="settings-back-btn btn btn-outline-secondary"
+      >
+        ← Kembali ke Pengaturan
+      </button>
+
+      <div id="settingsDetailContent"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =================================================
+     END PENGATURAN SISTEM
+================================================== -->
 
 
     </div>
