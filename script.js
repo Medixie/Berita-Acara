@@ -19302,178 +19302,485 @@ document.addEventListener(
 );
 
 /* =========================================================
-   DASHBOARD V3
-   WORKFLOW ANIMATION + NAVIGATION
-   DASHBOARD ONLY
+   DASHBOARD INTERACTIVE WORKFLOW V4
 ========================================================= */
 
-(function () {
+function initDashboardWorkflowV3() {
 
-  let db3FlowTimer = null;
-  let db3FlowPosition = 0;
+  const dashboard =
+    document.getElementById("page-dashboard");
 
+  if (!dashboard) return;
 
-  /* =======================================================
-     WORKFLOW ANIMATION
-  ======================================================= */
+  const canvas =
+    dashboard.querySelector(".db3-flow-canvas");
 
-  function initDashboardWorkflowV3() {
+  if (!canvas) return;
 
-    const dashboard =
-      document.getElementById("page-dashboard");
+  if (canvas.dataset.interactiveReady === "true") {
+    return;
+  }
 
-    if (!dashboard) return;
-
-
-    const nodes =
-      Array.from(
-        dashboard.querySelectorAll(
-          "[data-flow-index]"
-        )
-      )
-      .sort(
-        (a, b) =>
-          Number(a.dataset.flowIndex) -
-          Number(b.dataset.flowIndex)
-      );
+  canvas.dataset.interactiveReady = "true";
 
 
-    if (!nodes.length) return;
+  /* INFORMASI WORKFLOW */
+
+  const details = {
+
+    1: [
+      "Buat Berita Acara",
+      "Mulai pembuatan dokumen BA baru."
+    ],
+
+    2: [
+      "Pilih Jenis BA",
+      "Tentukan jenis berita acara sesuai kebutuhan."
+    ],
+
+    3: [
+      "Isi Form BA",
+      "Lengkapi informasi dan data pekerjaan."
+    ],
+
+    4: [
+      "Data Pendukung",
+      "Lengkapi pihak terkait dan lampiran jika diperlukan."
+    ],
+
+    5: [
+      "Validasi Data",
+      "Periksa kelengkapan dan kesesuaian dokumen."
+    ],
+
+    6: [
+      "Data Lengkap?",
+      "Jika lengkap, lanjut Generate. Jika belum, kembali ke form."
+    ],
+
+    7: [
+      "Kembali ke Form",
+      "Perbaiki data sebelum melakukan validasi ulang."
+    ],
+
+    8: [
+      "Generate Dokumen",
+      "Sistem membentuk preview berdasarkan data form."
+    ],
+
+    9: [
+      "Preview & Finalisasi",
+      "Periksa hasil dokumen sebelum finalisasi."
+    ],
+
+    10: [
+      "Simpan ke Database",
+      "Dokumen final dicatat di Google Sheets."
+    ],
+
+    11: [
+      "Output System",
+      "Dokumen dapat dilihat melalui riwayat dan laporan."
+    ]
+
+  };
 
 
-    if (db3FlowTimer) {
-      clearInterval(db3FlowTimer);
-      db3FlowTimer = null;
-    }
+  /* AMBIL NODE EXISTING */
+
+  const nodes = Array.from(
+
+    canvas.querySelectorAll("[data-flow-index]")
+
+  );
 
 
-    nodes.forEach(node => {
-      node.classList.remove(
-        "db3-flow-active"
-      );
-    });
+  /* TOOLBAR */
+
+  const toolbar =
+    document.createElement("div");
+
+  toolbar.className =
+    "db3-interactive-toolbar";
+
+  toolbar.innerHTML = `
+
+    <button
+      type="button"
+      class="db3-control db3-control-primary"
+      data-action="normal"
+    >
+      ▶ Simulasi Alur
+    </button>
+
+    <button
+      type="button"
+      class="db3-control"
+      data-action="revision"
+    >
+      ↻ Simulasi Revisi
+    </button>
+
+    <button
+      type="button"
+      class="db3-control"
+      data-action="pause"
+      disabled
+    >
+      Jeda
+    </button>
+
+  `;
+
+  const workflowHeader =
+  dashboard.querySelector(".db3-workflow-header");
+
+if (workflowHeader) {
+
+  workflowHeader.insertBefore(
+
+    toolbar,
+
+    workflowHeader.querySelector(".db3-system-status")
+
+  );
+
+} else {
+
+  canvas.before(toolbar);
+
+}
 
 
-    db3FlowPosition = 0;
+  /* DETAIL PANEL */
+
+  const detail =
+    document.createElement("div");
+
+  detail.className =
+    "db3-interactive-detail";
+
+  detail.innerHTML = `
+
+    <div aria-live="polite">
+
+      <div class="db3-detail-title">
+        Panduan Workflow
+      </div>
+
+      <div class="db3-detail-description">
+        Klik salah satu tahapan untuk melihat informasi.
+      </div>
+
+    </div>
+
+    <button
+      type="button"
+      class="db3-control db3-control-primary"
+      data-action="open"
+    >
+      Buka Form BA →
+    </button>
+
+  `;
+
+  canvas.after(detail);
 
 
-    function activateNextNode() {
+  /* STATUS PANDUAN */
 
-      nodes.forEach(node => {
-        node.classList.remove(
-          "db3-flow-active"
-        );
-      });
+  const status =
+    dashboard.querySelector(".db3-system-status");
 
+  if (status) {
 
-      const activeNode =
-        nodes[db3FlowPosition];
-
-
-      if (activeNode) {
-
-        activeNode.classList.add(
-          "db3-flow-active"
-        );
-
-      }
-
-
-      db3FlowPosition++;
-
-      if (
-        db3FlowPosition >= nodes.length
-      ) {
-
-        db3FlowPosition = 0;
-
-      }
-
-    }
-
-
-    activateNextNode();
-
-
-    db3FlowTimer =
-      setInterval(
-        activateNextNode,
-        1150
-      );
+    status.innerHTML =
+      "<span></span> PANDUAN INTERAKTIF";
 
   }
 
 
-  /* =======================================================
-     PAUSE ANIMATION WHEN TAB HIDDEN
-  ======================================================= */
+  /* SIMULATION STATE */
+
+  let timer = null;
+
+  let position = 0;
+
+  let sequence = [];
+
+  const pauseButton =
+    toolbar.querySelector('[data-action="pause"]');
+
+
+  /* PILIH NODE */
+
+  function selectNode(index, description = "") {
+
+    nodes.forEach(node => {
+
+      const active =
+        Number(node.dataset.flowIndex) === index;
+
+      node.classList.remove("db3-flow-active");
+
+      node.classList.toggle(
+        "db3-node-selected",
+        active
+      );
+
+      if (
+        node.matches(".db3-node, .db3-decision")
+      ) {
+
+        node.setAttribute(
+          "aria-pressed",
+          String(active)
+        );
+
+      }
+
+    });
+
+    const info = details[index];
+
+    if (!info) return;
+
+    detail.querySelector(
+      ".db3-detail-title"
+    ).textContent = info[0];
+
+    detail.querySelector(
+      ".db3-detail-description"
+    ).textContent = description || info[1];
+
+  }
+
+
+  /* STOP SIMULATION */
+
+  function stopSimulation() {
+
+    clearInterval(timer);
+
+    timer = null;
+
+    canvas.classList.remove(
+      "workflow-running"
+    );
+
+    pauseButton.disabled = true;
+
+  }
+
+
+  /* SIMULATION STEP */
+
+  function nextStep() {
+
+    if (
+      document.hidden ||
+      !dashboard.getClientRects().length
+    ) {
+
+      stopSimulation();
+
+      return;
+
+    }
+
+    if (position >= sequence.length) {
+
+      stopSimulation();
+
+      return;
+
+    }
+
+    const current = sequence[position];
+
+    const next = sequence[position + 1];
+
+    let note = "";
+
+    if (current === 6) {
+
+      note = next === 7
+
+        ? "Simulasi: data belum lengkap. Kembali ke form."
+
+        : "Simulasi: data lengkap. Lanjut Generate dokumen.";
+
+    }
+
+    selectNode(current, note);
+
+    position++;
+
+    if (position >= sequence.length) {
+
+      stopSimulation();
+
+    }
+
+  }
+
+
+  /* START SIMULATION */
+
+  function startSimulation(revision = false) {
+
+    stopSimulation();
+
+    sequence = revision
+
+      ? [
+
+          1, 2, 3, 4, 5, 6, 7,
+
+          3, 4, 5, 6, 8, 9, 10, 11
+
+        ]
+
+      : [
+
+          1, 2, 3, 4, 5, 6, 8, 9, 10, 11
+
+        ];
+
+    position = 0;
+
+    canvas.dataset.workflowMode =
+      revision ? "revision" : "normal";
+
+    canvas.classList.add(
+      "workflow-running"
+    );
+
+    pauseButton.disabled = false;
+
+    timer = setInterval(nextStep, 1300);
+
+    nextStep();
+
+  }
+
+
+  /* INTERAKSI SETIAP NODE */
+
+  nodes.forEach(node => {
+
+    if (
+      !node.matches(".db3-node, .db3-decision")
+    ) {
+      return;
+    }
+
+    node.tabIndex = 0;
+
+    node.setAttribute("role", "button");
+
+    function activateNode() {
+
+      stopSimulation();
+
+      selectNode(
+        Number(node.dataset.flowIndex)
+      );
+
+    }
+
+    node.addEventListener(
+      "click",
+      activateNode
+    );
+
+    node.addEventListener(
+      "keydown",
+      event => {
+
+        if (
+          event.key === "Enter" ||
+          event.key === " "
+        ) {
+
+          event.preventDefault();
+
+          activateNode();
+
+        }
+
+      }
+    );
+
+  });
+
+
+  /* CONTROL BUTTON */
+
+  toolbar.querySelector(
+    '[data-action="normal"]'
+  ).addEventListener("click", () => {
+
+    startSimulation(false);
+
+  });
+
+  toolbar.querySelector(
+    '[data-action="revision"]'
+  ).addEventListener("click", () => {
+
+    startSimulation(true);
+
+  });
+
+  pauseButton.addEventListener(
+    "click",
+    stopSimulation
+  );
+
+  detail.querySelector(
+    '[data-action="open"]'
+  ).addEventListener("click", () => {
+
+    stopSimulation();
+
+    db3OpenPage("buatBA");
+
+  });
+
+
+  /* PAUSE KETIKA TAB TIDAK AKTIF */
 
   document.addEventListener(
     "visibilitychange",
-    function () {
+    () => {
 
       if (document.hidden) {
 
-        if (db3FlowTimer) {
-          clearInterval(db3FlowTimer);
-          db3FlowTimer = null;
-        }
-
-        return;
-      }
-
-
-      const dashboard =
-        document.getElementById(
-          "page-dashboard"
-        );
-
-
-      if (
-        dashboard &&
-        dashboard.classList.contains("active")
-      ) {
-
-        initDashboardWorkflowV3();
+        stopSimulation();
 
       }
 
     }
   );
 
+}
 
-  /* =======================================================
-     INIT
-  ======================================================= */
+
+/* INITIALIZATION */
+
+if (document.readyState === "loading") {
 
   document.addEventListener(
     "DOMContentLoaded",
-    function () {
-
-      const dashboard =
-        document.getElementById(
-          "page-dashboard"
-        );
-
-
-      if (
-        dashboard &&
-        dashboard.classList.contains("active")
-      ) {
-
-        initDashboardWorkflowV3();
-
-      }
-
-    }
+    initDashboardWorkflowV3
   );
 
+} else {
 
-  /* expose */
-  window.initDashboardWorkflowV3 =
-    initDashboardWorkflowV3;
+  initDashboardWorkflowV3();
 
-})();
+}
 
 
 /* =========================================================

@@ -40433,3 +40433,529 @@ tbody tr:last-child td {
     border-color: rgba(255, 185, 155, .25);
 
 }
+
+/* =========================================================
+   DASHBOARD INTERACTIVE WORKFLOW V4
+========================================================= */
+
+#page-dashboard .db3-workflow-card {
+
+    border: 1px solid #e6e7eb;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 4px 20px rgba(0,0,0,.025);
+
+}
+
+
+/* HEADER MINIMAL */
+
+#page-dashboard .db3-workflow-header h2 {
+
+    font-size: 19px;
+
+    font-weight: 650;
+
+    margin-bottom: 5px;
+
+}
+
+#page-dashboard .db3-workflow-header p {
+
+    font-size: 11px;
+
+    color: #87909e;
+
+}
+
+#page-dashboard .db3-eyebrow {
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+
+    color: #b30908;
+
+}
+
+
+/* =========================================================
+   TECHNOLOGY CANVAS
+========================================================= */
+
+#page-dashboard .db3-flow-canvas {
+
+    background:
+
+        linear-gradient(
+            rgba(160,20,20,.045) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(160,20,20,.045) 1px,
+            transparent 1px
+        ),
+
+        radial-gradient(
+            ellipse at 90% 40%,
+            rgba(190,15,15,.045),
+            transparent 65%
+        ),
+
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #fbf7f7
+        );
+
+    background-size:
+
+        32px 32px,
+
+        32px 32px,
+
+        100% 100%,
+
+        100% 100%;
+
+    border: 1px solid #eadfe0;
+
+    border-radius: 12px;
+
+}
+
+
+/* =========================================================
+   INTERACTIVE WORKFLOW NODE
+========================================================= */
+
+#page-dashboard .db3-node {
+
+    cursor: pointer;
+
+    transition:
+
+        background .22s ease,
+
+        box-shadow .22s ease,
+
+        border-color .22s ease;
+
+}
+
+#page-dashboard .db3-node:hover {
+
+    border-color: #d71920;
+
+    background: #fffafa;
+
+    box-shadow:
+        0 5px 22px rgba(180,0,0,.10);
+
+}
+
+#page-dashboard .db3-node-selected {
+
+    border-color: #c81019 !important;
+
+    outline: 2px solid rgba(200,16,25,.35);
+
+    outline-offset: 3px;
+
+    box-shadow:
+        0 0 20px rgba(200,16,25,.12);
+
+}
+
+#page-dashboard .db3-node-selected
+.db3-step-badge {
+
+    background: #c81019;
+
+    color: #ffffff;
+
+}
+
+#page-dashboard .db3-decision {
+
+    cursor: pointer;
+
+}
+
+#page-dashboard .db3-node:focus-visible,
+#page-dashboard .db3-decision:focus-visible {
+
+    outline: 2px solid #c81019;
+
+    outline-offset: 4px;
+
+}
+
+
+/* TEXT MINIMAL */
+
+#page-dashboard .db3-node-copy small {
+
+    font-size: 8px;
+
+    letter-spacing: .8px;
+
+}
+
+#page-dashboard .db3-node-copy strong {
+
+    font-size: 12px;
+
+    font-weight: 650;
+
+}
+
+#page-dashboard .db3-node-copy > span {
+
+    font-size: 9px;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================================
+   ANIMATED CONNECTION
+========================================================= */
+
+#page-dashboard .ba-dynamic-route {
+
+    stroke-dasharray: 8 6;
+
+}
+
+#page-dashboard .workflow-running
+.ba-dynamic-route:not(.is-return) {
+
+    animation: workflowDataMove 1s linear infinite;
+
+}
+
+#page-dashboard .workflow-running[data-workflow-mode="revision"]
+.ba-dynamic-route.is-return {
+
+    animation: workflowDataMove 1s linear infinite;
+
+}
+
+@keyframes workflowDataMove {
+
+    to {
+        stroke-dashoffset: -28;
+    }
+
+}
+
+
+/* Hapus progress 80% statis */
+
+#page-dashboard .db3-generate .db3-progress {
+
+    display: none;
+
+}
+
+
+/* =========================================================
+   INTERACTIVE TOOLBAR
+========================================================= */
+
+#page-dashboard .db3-interactive-toolbar {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin: 14px 0;
+
+}
+
+#page-dashboard .db3-control {
+
+    min-height: 32px;
+
+    padding: 7px 12px;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    border: 1px solid #e2e5e9;
+
+    background: #ffffff;
+
+    color: #475569;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+
+}
+
+#page-dashboard .db3-control:hover {
+
+    border-color: #c81019;
+
+    color: #c81019;
+
+}
+
+#page-dashboard .db3-control-primary {
+
+    background: linear-gradient(
+        110deg,
+        #850603,
+        #c81019
+    );
+
+    color: #ffffff;
+
+    border-color: transparent;
+
+}
+
+#page-dashboard .db3-control-primary:hover {
+
+    color: #ffffff;
+
+    background: #a70808;
+
+}
+
+#page-dashboard .db3-control:disabled {
+
+    opacity: .45;
+
+    cursor: default;
+
+}
+
+
+/* =========================================================
+   DETAIL PANEL
+========================================================= */
+
+#page-dashboard .db3-interactive-detail {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 10px;
+
+    padding: 13px 16px;
+
+    border: 1px solid #eddddd;
+
+    border-left: 3px solid #b90805;
+
+    border-radius: 8px;
+
+    background: #fffafa;
+
+}
+
+#page-dashboard .db3-detail-title {
+
+    font-size: 12px;
+
+    color: #9d0805;
+
+    font-weight: 650;
+
+}
+
+#page-dashboard .db3-detail-description {
+
+    font-size: 11px;
+
+    color: #64748b;
+
+    line-height: 1.5;
+
+    margin-top: 4px;
+
+}
+
+
+/* QUICK ACCESS HOVER */
+
+#page-dashboard .db3-quick-item:hover {
+
+    border-color: #c81019;
+
+    background: #fff8f8;
+
+    box-shadow:
+        0 4px 15px rgba(180,0,0,.06);
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    #page-dashboard .ba-dynamic-route {
+
+        animation: none !important;
+
+    }
+
+}
+
+/* SEMBUNYIKAN JUDUL DAN DESKRIPSI WORKFLOW */
+
+#page-dashboard .db3-workflow-header h2,
+#page-dashboard .db3-workflow-header p {
+    display: none !important;
+}
+
+
+/* RAPATKAN HEADER WORKFLOW */
+
+#page-dashboard .db3-workflow-header {
+    padding: 0;
+    margin-bottom: 12px;
+    min-height: auto;
+    align-items: center;
+}
+
+
+/* RAPATKAN TOOLBAR SIMULASI */
+
+#page-dashboard .db3-interactive-toolbar {
+    margin: 10px 0 14px;
+}
+
+/* =========================================================
+   WORKFLOW HEADER - INLINE TOOLBAR
+========================================================= */
+
+#page-dashboard .db3-workflow-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    padding: 0;
+
+    margin-bottom: 14px;
+
+}
+
+
+/* LABEL WORKFLOW */
+
+#page-dashboard .db3-workflow-header > div:first-child {
+
+    flex: 1;
+
+    min-width: 120px;
+
+}
+
+#page-dashboard .db3-eyebrow {
+
+    margin: 0;
+
+    font-size: 10px;
+
+}
+
+
+/* TOOLBAR SIMULASI */
+
+#page-dashboard .db3-interactive-toolbar {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* UKURAN TOMBOL */
+
+#page-dashboard .db3-control {
+
+    min-height: 30px;
+
+    padding: 6px 12px;
+
+    font-size: 10px;
+
+    white-space: nowrap;
+
+}
+
+
+/* STATUS INTERAKTIF */
+
+#page-dashboard .db3-system-status {
+
+    margin: 0;
+
+    font-size: 9px;
+
+    white-space: nowrap;
+
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    #page-dashboard .db3-interactive-toolbar {
+
+        order: 3;
+
+        width: 100%;
+
+    }
+
+}
+
+/* SEMBUNYIKAN PANEL DETAIL WORKFLOW */
+
+#page-dashboard .db3-interactive-detail {
+    display: none !important;
+}
