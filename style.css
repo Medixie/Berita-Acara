@@ -40958,4 +40958,5505 @@ tbody tr:last-child td {
 
 #page-dashboard .db3-interactive-detail {
     display: none !important;
+} 
+
+/* =========================================================
+   BA ANALYTICS - RED TECHNOLOGY THEME
+========================================================= */
+
+#page-laporan .laporan-page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+/* BANNER TECHNOLOGY */
+
+#page-laporan .laporan-header {
+    position: relative;
+    overflow: hidden;
+
+    padding: 25px 30px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            rgba(255,195,175,.08) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,195,175,.08) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            ellipse at 80% 50%,
+            rgba(255,35,10,.4),
+            transparent 60%
+        ),
+        linear-gradient(
+            110deg,
+            #690300,
+            #940500,
+            #c20d05,
+            #780200
+        );
+
+    background-size:
+        30px 30px,
+        30px 30px,
+        100% 100%,
+        100% 100%;
+
+    box-shadow: 0 4px 15px rgba(100,0,0,.08);
+}
+
+#page-laporan .laporan-header h1 {
+    font-size: 21px;
+    font-weight: 650;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+#page-laporan .laporan-header p {
+    font-size: 11px;
+    color: rgba(255,255,255,.8);
+    margin: 0;
+}
+
+#page-laporan .laporan-export-btn {
+    background: rgba(255,255,255,.12);
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,.3);
+
+    border-radius: 6px;
+    font-size: 11px;
+    padding: 9px 14px;
+
+    transition: .2s ease;
+}
+
+#page-laporan .laporan-export-btn:hover {
+    background: rgba(255,255,255,.22);
+}
+
+
+/* =========================================================
+   STATISTIC CARDS
+========================================================= */
+
+#page-laporan .laporan-summary-grid {
+    gap: 12px;
+}
+
+#page-laporan .laporan-summary-card {
+    position: relative;
+
+    min-width: 0;
+    min-height: 90px;
+
+    padding: 16px;
+
+    border: 1px solid #e8e3e3;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.025);
+
+    transition: .22s ease;
+}
+
+#page-laporan .laporan-summary-card:hover {
+    border-color: #d4a3a3;
+    box-shadow: 0 5px 18px rgba(150,0,0,.07);
+}
+
+#page-laporan .laporan-summary-card span {
+    font-size: 11px;
+    color: #64748b;
+}
+
+#page-laporan .laporan-summary-card strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 650;
+    color: #900603;
+    font-variant-numeric: tabular-nums;
+}
+
+#page-laporan .laporan-summary-card
+.laporan-summary-text {
+    font-size: 15px;
+}
+
+#page-laporan .laporan-summary-icon {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 8px;
+    border: 1px solid #f1dddd;
+
+    background: #fff5f5;
+    color: #b90805;
+
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   FILTER
+========================================================= */
+
+#page-laporan .laporan-filter-card {
+    border: 1px solid #e6e7eb;
+    border-radius: 9px;
+    padding: 14px 16px;
+}
+
+#page-laporan .laporan-filter-title {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#page-laporan .laporan-filter-field label {
+    font-size: 11px;
+}
+
+#page-laporan .laporan-filter-field input,
+#page-laporan .laporan-filter-field select {
+    height: 34px;
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+#page-laporan .laporan-reset-btn {
+    min-height: 34px;
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+
+/* =========================================================
+   ANALYTICS PANEL
+========================================================= */
+
+#page-laporan .laporan-content-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#page-laporan .laporan-panel {
+    min-width: 0;
+    padding: 16px;
+
+    border: 1px solid #e6e7eb;
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.02);
+}
+
+#page-laporan .laporan-panel-header h3 {
+    font-size: 14px;
+    font-weight: 650;
+}
+
+#page-laporan .laporan-panel-header p {
+    font-size: 10px;
+    color: #87909e;
+}
+
+
+/* DISTRIBUTION CHART */
+
+#page-laporan .laporan-stat-row {
+    display: block;
+    width: 100%;
+    text-align: left;
+
+    padding: 8px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+#page-laporan .laporan-stat-row:not(:disabled):hover {
+    background: #fff7f7;
+    border-color: #eddada;
+}
+
+#page-laporan .laporan-stat-row:disabled {
+    cursor: default;
+}
+
+#page-laporan .laporan-stat-info {
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+#page-laporan .laporan-stat-track {
+    height: 6px;
+    background: #f0eeee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#page-laporan .laporan-stat-bar {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #850603,
+        #dc191e
+    );
+
+    border-radius: 20px;
+    animation: laporanBarGrow .6s ease-out;
+}
+
+@keyframes laporanBarGrow {
+    from {
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    to {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+}
+
+
+/* =========================================================
+   MONTHLY BAR CHART
+========================================================= */
+
+#page-laporan .laporan-month-chart {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+
+    height: 220px;
+    overflow-x: auto;
+
+    padding: 10px 3px;
+}
+
+#page-laporan .laporan-month-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex: 1 0 62px;
+
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+
+    padding: 6px;
+
+    cursor: pointer;
+}
+
+#page-laporan .laporan-month-column:hover,
+#page-laporan .laporan-month-column[aria-pressed="true"] {
+    background: #fff3f3;
+}
+
+#page-laporan .laporan-month-value {
+    font-size: 12px;
+    font-weight: 650;
+    color: #850603;
+    margin-bottom: 6px;
+}
+
+#page-laporan .laporan-month-track {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 100%;
+    height: 145px;
+
+    border-bottom: 1px solid #e6e7eb;
+
+    background: repeating-linear-gradient(
+        to top,
+        transparent 0,
+        transparent 28px,
+        #f1eded 28px,
+        #f1eded 29px
+    );
+}
+
+#page-laporan .laporan-month-bar {
+    width: 60%;
+    max-width: 48px;
+
+    border-radius: 5px 5px 0 0;
+
+    background: linear-gradient(
+        to top,
+        #800500,
+        #d71920
+    );
+
+    transition: height .35s ease;
+}
+
+#page-laporan .laporan-month-label {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 9px;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   DETAIL TABLE
+========================================================= */
+
+#page-laporan .laporan-table-wrap {
+    max-height: 480px;
+    overflow: auto;
+    border-radius: 7px;
+}
+
+#page-laporan .laporan-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+
+    background: #fff3f3;
+    color: #850603;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#page-laporan .laporan-table td {
+    font-size: 11px;
+    padding: 11px 12px;
+}
+
+#page-laporan .laporan-table tbody tr:hover {
+    background: #fffafa;
+}
+
+#page-laporan .laporan-table td small {
+    display: block;
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 3px;
+}
+
+#page-laporan #laporanFilteredCount {
+    background: #fff1f1;
+    color: #a90805;
+    border: 1px solid #efdddd;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    #page-laporan .laporan-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #page-laporan .laporan-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #page-laporan .laporan-stat-bar {
+        animation: none;
+    }
+
+}
+
+/* FIX WARNA TEKS BANNER LAPORAN */
+
+#page-laporan .laporan-page .laporan-header h1 {
+    color: #ffffff !important;
+    font-size: 21px !important;
+    font-weight: 650 !important;
+}
+
+#page-laporan .laporan-page .laporan-header p {
+    color: #ffffff !important;
+    font-size: 11px !important;
+    opacity: .85;
+}
+
+#page-laporan .laporan-header .laporan-export-btn {
+    color: #ffffff !important;
+
+    background: rgba(255,255,255,.12) !important;
+
+    border: 1px solid rgba(255,255,255,.35) !important;
+}
+
+/* =========================================================
+   BA ANALYTICS - MODERN CHART DESIGN
+========================================================= */
+
+#page-laporan .laporan-stat-list,
+#page-laporan .laporan-month-list {
+    display: block !important;
+}
+
+#page-laporan .laporan-panel {
+    padding: 18px !important;
+    min-width: 0;
+    border-radius: 12px !important;
+}
+
+
+/* DONUT LAYOUT */
+
+#page-laporan .ba-donut-layout {
+    display: grid;
+
+    grid-template-columns: minmax(150px, 1fr) minmax(190px, 1.2fr);
+
+    align-items: center;
+    gap: 20px;
+
+    min-height: 250px;
+}
+
+#page-laporan .ba-donut-chart {
+    position: relative;
+    height: 230px;
+    min-width: 0;
+}
+
+#page-laporan .ba-donut-center {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    pointer-events: none;
+}
+
+#page-laporan .ba-donut-center strong {
+    font-size: 28px;
+    font-weight: 650;
+    color: #850603;
+}
+
+#page-laporan .ba-donut-center small {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+
+/* INTERACTIVE LEGEND */
+
+#page-laporan .ba-chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#page-laporan .ba-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    padding: 10px 7px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    text-align: left;
+    cursor: pointer;
+
+    color: #475569;
+    font-size: 11px;
+
+    transition: .2s ease;
+}
+
+#page-laporan .ba-legend-item:not(:disabled):hover,
+#page-laporan .ba-legend-item[aria-pressed="true"] {
+    background: #fff3f3;
+    border-color: #efdddd;
+}
+
+#page-laporan .ba-legend-item:disabled {
+    cursor: default;
+}
+
+#page-laporan .ba-legend-dot {
+    width: 9px;
+    height: 9px;
+
+    flex-shrink: 0;
+    border-radius: 3px;
+}
+
+#page-laporan .ba-legend-name {
+    flex: 1;
+}
+
+#page-laporan .ba-legend-item strong {
+    white-space: nowrap;
+
+    font-weight: 600;
+    font-size: 11px;
+}
+
+
+/* LINE CHART */
+
+#page-laporan .ba-trend-chart {
+    position: relative;
+
+    width: 100%;
+    height: 250px;
+
+    padding-top: 5px;
+    box-sizing: border-box;
+}
+
+#page-laporan .ba-chart-note {
+    font-size: 10px;
+    color: #8b95a4;
+    margin-top: 8px;
+}
+
+#page-laporan .ba-donut-chart canvas,
+#page-laporan .ba-trend-chart canvas {
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+
+    #page-laporan .ba-donut-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================================
+   RIWAYAT BA — RED CORPORATE TECHNOLOGY
+========================================================= */
+
+#page-riwayat .riwayat-page {
+  --rh-red: #b70c08;
+  --rh-dark: #690300;
+  --rh-border: #e5e7eb;
+  --rh-text: #1f2937;
+  --rh-muted: #84909e;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   HERO BANNER
+========================================================= */
+
+#page-riwayat .riwayat-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 25px 30px;
+  margin-bottom: 18px;
+
+  min-height: 120px;
+  border: none;
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      110deg,
+      #690300 0%,
+      #940500 35%,
+      #c20d05 75%,
+      #780200 100%
+    );
+
+  background-size:
+    30px 30px,
+    30px 30px,
+    100% 100%;
+
+  box-shadow: 0 5px 18px rgba(120,0,0,.10);
+}
+
+
+/* Efek pencahayaan banner */
+
+#page-riwayat .riwayat-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at 75% 35%,
+    rgba(255,125,85,.19),
+    transparent 60%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO TYPOGRAPHY
+========================================================= */
+
+#page-riwayat .riwayat-header .riwayat-label {
+  color: #ffd1cc !important;
+
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+
+  display: block;
+  margin-bottom: 6px;
+}
+
+#page-riwayat .riwayat-header h1 {
+  color: #ffffff !important;
+
+  font-size: 21px !important;
+  font-weight: 700;
+  line-height: 1.3;
+
+  margin: 0 0 6px;
+}
+
+#page-riwayat .riwayat-header p {
+  color: rgba(255,255,255,.82) !important;
+
+  font-size: 11px !important;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+
+/* =========================================================
+   CREATE BUTTON
+========================================================= */
+
+#page-riwayat .riwayat-create-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  background: rgba(255,255,255,.12);
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 7px;
+
+  padding: 11px 15px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+
+  transition: all .2s ease;
+}
+
+#page-riwayat .riwayat-create-btn:hover {
+  background: #ffffff;
+  color: #990500 !important;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+#page-riwayat .riwayat-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+
+  margin-bottom: 16px;
+}
+
+#page-riwayat .riwayat-summary-card {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 15px 18px;
+  min-height: 76px;
+
+  background: #ffffff;
+  border: 1px solid #e4e7eb;
+  border-radius: 9px;
+
+  box-shadow: 0 2px 5px rgba(0,0,0,.02);
+
+  transition: all .2s ease;
+}
+
+#page-riwayat .riwayat-summary-card:hover {
+  border-color: #e2a3a3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(150,0,0,.06);
+}
+
+#page-riwayat .riwayat-summary-icon {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff0f0;
+  color: #b70c08;
+  border: 1px solid #f9dddd;
+  border-radius: 8px;
+
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+#page-riwayat .riwayat-summary-card span {
+  display: block;
+
+  color: #778190;
+  font-size: 10px;
+  margin-bottom: 3px;
+}
+
+#page-riwayat .riwayat-summary-card strong {
+  color: #202938;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* =========================================================
+   FILTER & SEARCH
+========================================================= */
+
+#page-riwayat .riwayat-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: #ffffff;
+  border: 1px solid #e4e7eb;
+  border-radius: 9px;
+
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+#page-riwayat .riwayat-search {
+  display: flex;
+  align-items: center;
+
+  width: 320px;
+  max-width: 100%;
+
+  border: 1px solid #dde1e6;
+  border-radius: 6px;
+  background: #fafbfc;
+
+  padding: 0 10px;
+}
+
+#page-riwayat .riwayat-search input {
+  width: 100%;
+  height: 34px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  font-size: 11px;
+}
+
+#page-riwayat .riwayat-search:focus-within {
+  border-color: #b70c08;
+  box-shadow: 0 0 0 3px rgba(183,12,8,.06);
+}
+
+#page-riwayat #riwayatFilterJenis {
+  min-width: 200px;
+  height: 36px;
+
+  padding: 0 10px;
+
+  background: #ffffff;
+  border: 1px solid #dde1e6;
+  border-radius: 6px;
+
+  color: #374151;
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   TABLE CONTAINER
+========================================================= */
+
+#page-riwayat .riwayat-table-card {
+  background: #ffffff;
+  border: 1px solid #dfe3e8;
+  border-radius: 9px;
+
+  overflow: hidden;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,.025);
+}
+
+#page-riwayat .riwayat-table-wrapper {
+  width: 100%;
+  max-height: 65vh;
+
+  overflow: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdd2 #f5f6f7;
+}
+
+
+/* =========================================================
+   TABLE STRUCTURE
+========================================================= */
+
+#page-riwayat .riwayat-table {
+  display: table !important;
+
+  width: 100%;
+  min-width: 1000px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  font-size: 11px;
+}
+
+#page-riwayat .riwayat-table thead {
+  display: table-header-group !important;
+}
+
+#page-riwayat .riwayat-table tbody {
+  display: table-row-group !important;
+}
+
+#page-riwayat .riwayat-table tr {
+  display: table-row !important;
+}
+
+#page-riwayat .riwayat-table th,
+#page-riwayat .riwayat-table td {
+  display: table-cell !important;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+#page-riwayat .riwayat-table th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  padding: 12px 13px;
+
+  background: #f4f5f7;
+  color: #4b5563;
+
+  font-size: 10px;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .35px;
+
+  border-bottom: 1px solid #dfe3e8;
+  white-space: nowrap;
+}
+
+
+/* Ukuran masing-masing kolom */
+
+#page-riwayat .riwayat-table th:nth-child(1) {
+  width: 24%;
+}
+
+#page-riwayat .riwayat-table th:nth-child(2) {
+  width: 20%;
+}
+
+#page-riwayat .riwayat-table th:nth-child(3) {
+  width: 16%;
+}
+
+#page-riwayat .riwayat-table th:nth-child(4) {
+  width: 15%;
+}
+
+#page-riwayat .riwayat-table th:nth-child(5) {
+  width: 8%;
+  text-align: center;
+}
+
+#page-riwayat .riwayat-table th:nth-child(6) {
+  width: 17%;
+  text-align: center;
+}
+
+
+/* =========================================================
+   TABLE BODY
+========================================================= */
+
+#page-riwayat .riwayat-table td {
+  padding: 10px 13px;
+
+  vertical-align: middle;
+
+  border-bottom: 1px solid #edf0f2;
+
+  color: #374151;
+  font-size: 11px;
+
+  overflow-wrap: anywhere;
+
+  transition: background .15s ease;
+}
+
+#page-riwayat .riwayat-table tbody tr:nth-child(odd) td {
+  background: #ffffff;
+}
+
+#page-riwayat .riwayat-table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+#page-riwayat .riwayat-table tbody tr:hover td {
+  background: #fff3f3 !important;
+}
+
+#page-riwayat .riwayat-table td:nth-child(5),
+#page-riwayat .riwayat-table td:nth-child(6) {
+  text-align: center;
+}
+
+
+/* =========================================================
+   TABLE TYPOGRAPHY
+========================================================= */
+
+#page-riwayat .table-id {
+  display: block;
+
+  color: #384454;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#page-riwayat .table-primary {
+  display: block;
+
+  color: #303a49;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+#page-riwayat .table-secondary {
+  display: block;
+
+  color: #8a94a0;
+  font-size: 10px;
+
+  margin-top: 3px;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+#page-riwayat .status-final {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 4px 9px;
+
+  background: #e9f8ef;
+  border: 1px solid #ceeedb;
+  border-radius: 5px;
+
+  color: #187747;
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+#page-riwayat .table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+#page-riwayat .table-action-btn {
+  padding: 6px 8px;
+
+  min-height: 28px;
+
+  background: #ffffff;
+  border: 1px solid #dce1e7;
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: all .15s ease;
+}
+
+#page-riwayat .table-actions .btn-detail {
+  color: #475569;
+}
+
+#page-riwayat .table-actions .btn-pdf {
+  color: #b70c08;
+  border-color: #f0cccc;
+}
+
+#page-riwayat .table-actions .btn-delete {
+  color: #9ca3af;
+}
+
+#page-riwayat .table-action-btn:not(:disabled):hover {
+  background: #b70c08;
+  border-color: #b70c08;
+  color: #ffffff !important;
+
+  transform: translateY(-1px);
+}
+
+#page-riwayat .table-action-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+#page-riwayat .table-empty {
+  text-align: center;
+
+  padding: 45px 15px !important;
+
+  color: #84909e;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  #page-riwayat .riwayat-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  #page-riwayat .riwayat-toolbar {
+    flex-wrap: wrap;
+  }
+
+  #page-riwayat .riwayat-search {
+    width: 100%;
+  }
+
+  #page-riwayat #riwayatFilterJenis {
+    width: 100%;
+  }
+
+  #page-riwayat .riwayat-summary-card {
+    padding: 12px;
+  }
+
+}
+
+/* =========================================================
+   MASTER PROJECT - RED CORPORATE TECHNOLOGY
+========================================================= */
+
+#page-project .master-project-page {
+  font-size: 12px;
+  --mp-red: #b70c08;
+  --mp-border: #e3e6ea;
+}
+
+
+/* =========================================================
+   HERO BANNER
+========================================================= */
+
+#page-project .master-project-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  min-height: 120px;
+  padding: 25px 30px;
+  margin-bottom: 18px;
+
+  border: none;
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      110deg,
+      #690300 0%,
+      #940500 35%,
+      #c20d05 75%,
+      #780200 100%
+    );
+
+  background-size:
+    30px 30px,
+    30px 30px,
+    100% 100%;
+
+  box-shadow: 0 5px 18px rgba(120,0,0,.10);
+}
+
+
+/* Efek pencahayaan */
+
+#page-project .master-project-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at 75% 35%,
+    rgba(255,125,85,.20),
+    transparent 60%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO TYPOGRAPHY
+========================================================= */
+
+#page-project .master-project-header h1 {
+  color: #ffffff !important;
+  font-size: 21px !important;
+  font-weight: 700;
+
+  margin: 0 0 7px;
+}
+
+#page-project .master-project-header p {
+  color: rgba(255,255,255,.85) !important;
+  font-size: 11px !important;
+
+  margin: 0;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   TAMBAH PROJECT BUTTON
+========================================================= */
+
+#page-project .master-project-add-btn {
+  background: rgba(255,255,255,.12);
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 7px;
+
+  padding: 11px 16px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+#page-project .master-project-add-btn:hover {
+  background: #ffffff;
+  color: #990500 !important;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+#page-project .master-project-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#page-project .master-project-summary-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  min-width: 0;
+  min-height: 85px;
+
+  padding: 15px 18px 15px 75px;
+
+  background: #ffffff;
+  border: 1px solid #e3e6ea;
+  border-radius: 9px;
+
+  box-shadow: 0 2px 5px rgba(0,0,0,.02);
+
+  transition: all .2s ease;
+}
+
+#page-project .master-project-summary-card:hover {
+  border-color: #e4a9a9;
+
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(150,0,0,.07);
+}
+
+
+/* =========================================================
+   SUMMARY ICONS
+========================================================= */
+
+#page-project .master-project-summary-card::before {
+  position: absolute;
+
+  left: 17px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 8px;
+
+  font-size: 19px;
+  font-weight: 600;
+}
+
+
+/* Total Project */
+
+#page-project .master-project-summary-card:nth-child(1)::before {
+  content: "▦";
+
+  background: #fff0f0;
+  color: #b70c08;
+  border: 1px solid #f6dddd;
+}
+
+
+/* Project Aktif */
+
+#page-project .master-project-summary-card:nth-child(2)::before {
+  content: "✓";
+
+  background: #eaf8ef;
+  color: #16854b;
+  border: 1px solid #d5efdf;
+}
+
+
+/* Project Nonaktif */
+
+#page-project .master-project-summary-card:nth-child(3)::before {
+  content: "−";
+
+  background: #f1f3f5;
+  color: #64748b;
+  border: 1px solid #e4e7eb;
+}
+
+
+/* =========================================================
+   SUMMARY TYPOGRAPHY
+========================================================= */
+
+#page-project .master-project-summary-card span {
+  color: #7a8492;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  margin-bottom: 5px;
+}
+
+#page-project .master-project-summary-card strong {
+  color: #202938;
+
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   TABLE MAIN CARD
+========================================================= */
+
+#page-project .master-project-card {
+  padding: 14px;
+
+  background: #ffffff;
+  border: 1px solid #e0e4e8;
+  border-radius: 10px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,.025);
+}
+
+
+/* =========================================================
+   SEARCH & FILTER TOOLBAR
+========================================================= */
+
+#page-project .master-project-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+#page-project .master-project-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 360px;
+  max-width: 100%;
+
+  padding: 0 12px;
+
+  background: #fafbfc;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+
+  transition: all .2s ease;
+}
+
+#page-project .master-project-search input {
+  width: 100%;
+  height: 35px;
+
+  background: transparent;
+  border: none;
+  outline: none;
+
+  font-size: 11px;
+}
+
+#page-project .master-project-search:focus-within {
+  border-color: #b70c08;
+
+  box-shadow: 0 0 0 3px rgba(183,12,8,.06);
+}
+
+#page-project #projectStatusFilter {
+  height: 36px;
+  min-width: 170px;
+
+  padding: 0 10px;
+
+  background: #ffffff;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+
+  color: #374151;
+  font-size: 11px;
+}
+
+#page-project #projectStatusFilter:focus {
+  border-color: #b70c08;
+  outline: none;
+}
+
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+#page-project .master-project-table-wrap {
+  width: 100%;
+  max-height: 65vh;
+
+  overflow: auto;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdd2 #f5f6f7;
+}
+
+
+/* =========================================================
+   TABLE STRUCTURE
+========================================================= */
+
+#page-project .master-project-table {
+  width: 100%;
+  min-width: 760px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+#page-project .master-project-table th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  padding: 12px 15px;
+
+  background: #f2f4f6;
+  color: #4b5563;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+
+  border-bottom: 1px solid #dce1e6;
+}
+
+
+/* Pengaturan lebar kolom */
+
+#page-project .master-project-table th:nth-child(1) {
+  width: 14%;
+}
+
+#page-project .master-project-table th:nth-child(2) {
+  width: 38%;
+}
+
+#page-project .master-project-table th:nth-child(3) {
+  width: 20%;
+}
+
+#page-project .master-project-table th:nth-child(4) {
+  width: 12%;
+  text-align: center;
+}
+
+#page-project .master-project-table th:nth-child(5) {
+  width: 16%;
+  text-align: center;
+}
+
+
+/* =========================================================
+   TABLE BODY
+========================================================= */
+
+#page-project .master-project-table td {
+  padding: 9px 15px;
+
+  vertical-align: middle;
+
+  color: #526071;
+  font-size: 11px;
+
+  border-bottom: 1px solid #edf0f2;
+
+  overflow-wrap: anywhere;
+
+  transition: background .15s ease;
+}
+
+#page-project .master-project-table tbody tr:nth-child(odd) td {
+  background: #ffffff;
+}
+
+#page-project .master-project-table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+#page-project .master-project-table tbody tr:hover td {
+  background: #fff2f2 !important;
+}
+
+#page-project .master-project-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =========================================================
+   KODE PROJECT BADGE
+========================================================= */
+
+#page-project .master-project-table td:first-child strong {
+  display: inline-block;
+
+  padding: 5px 8px;
+
+  background: #f1f3f5;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+
+  color: #475569;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+#page-project .master-project-table td:nth-child(2) strong {
+  color: #273444;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#page-project .master-project-table td:nth-child(4),
+#page-project .master-project-table td:nth-child(5) {
+  text-align: center;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+#page-project .project-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 4px 9px;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#page-project .project-status::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: currentColor;
+}
+
+
+/* Status Aktif */
+
+#page-project .project-status.aktif {
+  background: #eaf8ef !important;
+  color: #16834b !important;
+
+  border: 1px solid #d1eedc;
+}
+
+
+/* Status Nonaktif */
+
+#page-project .project-status.nonaktif {
+  background: #f1f3f5 !important;
+  color: #7b8490 !important;
+
+  border: 1px solid #e1e5e9;
+}
+
+
+/* =========================================================
+   TABLE ACTION BUTTONS
+========================================================= */
+
+#page-project .project-action {
+  padding: 6px 10px;
+  margin: 0 2px;
+
+  min-height: 28px;
+
+  background: #ffffff;
+  border: 1px solid #dfe3e8;
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: all .15s ease;
+}
+
+#page-project .project-action.edit {
+  color: #475569;
+}
+
+#page-project .project-action.delete {
+  color: #b70c08;
+  border-color: #f0d2d2;
+}
+
+#page-project .project-action.edit:not(:disabled):hover {
+  background: #f0f3f7;
+  border-color: #a3afbd;
+  color: #334155;
+
+  transform: translateY(-1px);
+}
+
+#page-project .project-action.delete:not(:disabled):hover {
+  background: #b70c08;
+  border-color: #b70c08;
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+#page-project .project-action:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+#page-project .master-project-empty {
+  padding: 45px 15px !important;
+
+  text-align: center;
+  color: #8993a0;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  #page-project .master-project-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 20px;
+  }
+
+  #page-project .master-project-summary {
+    grid-template-columns: 1fr;
+  }
+
+  #page-project .master-project-toolbar {
+    flex-wrap: wrap;
+  }
+
+  #page-project .master-project-search,
+  #page-project #projectStatusFilter {
+    width: 100%;
+  }
+
+}
+
+
+/* Menghormati pengaturan pengurangan animasi */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #page-project .master-project-summary-card,
+  #page-project .master-project-add-btn,
+  #page-project .project-action {
+    transition: none;
+    transform: none !important;
+  }
+
+}
+
+/* =========================================================
+   FIX MASTER PROJECT SUMMARY CARD
+========================================================= */
+
+#page-project .master-project-summary-card {
+  position: relative !important;
+
+  display: grid !important;
+
+  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+
+  align-content: center;
+  align-items: center;
+
+  column-gap: 14px;
+  row-gap: 4px;
+
+  padding: 16px 20px !important;
+
+  min-height: 85px;
+  box-sizing: border-box;
+}
+
+
+/* Posisi ikon */
+
+#page-project .master-project-summary-card::before {
+  position: static !important;
+
+  grid-column: 1;
+  grid-row: 1 / 3;
+
+  transform: none !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  margin: 0 !important;
+}
+
+
+/* Posisi judul */
+
+#page-project .master-project-summary-card > span {
+  grid-column: 2;
+  grid-row: 1;
+
+  position: static !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  text-align: left;
+
+  color: #778190;
+  font-size: 11px !important;
+  font-weight: 500;
+}
+
+
+/* Posisi angka */
+
+#page-project .master-project-summary-card > strong {
+  grid-column: 2;
+  grid-row: 2;
+
+  position: static !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  text-align: left;
+
+  color: #202938;
+  font-size: 23px !important;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* =========================================================
+   MASTER PIHAK - RED CORPORATE TECHNOLOGY
+========================================================= */
+
+#page-pihak .master-pihak-page {
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   HERO BANNER
+========================================================= */
+
+#page-pihak .master-pihak-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  min-height: 120px;
+  padding: 25px 30px;
+  margin-bottom: 18px;
+
+  border: none;
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      110deg,
+      #690300 0%,
+      #940500 35%,
+      #c20d05 75%,
+      #780200 100%
+    );
+
+  background-size:
+    30px 30px,
+    30px 30px,
+    100% 100%;
+
+  box-shadow: 0 5px 18px rgba(120,0,0,.10);
+}
+
+#page-pihak .master-pihak-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at 75% 35%,
+    rgba(255,125,85,.20),
+    transparent 60%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO TYPOGRAPHY
+========================================================= */
+
+#page-pihak .master-pihak-header h1 {
+  color: #ffffff !important;
+  font-size: 21px !important;
+  font-weight: 700;
+
+  margin: 0 0 7px;
+}
+
+#page-pihak .master-pihak-header p {
+  color: rgba(255,255,255,.85) !important;
+  font-size: 11px !important;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+
+/* =========================================================
+   TAMBAH PIHAK BUTTON
+========================================================= */
+
+#page-pihak .master-pihak-add-btn {
+  background: rgba(255,255,255,.12);
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 7px;
+
+  padding: 11px 16px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+#page-pihak .master-pihak-add-btn:hover {
+  background: #ffffff;
+  color: #990500 !important;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SUMMARY CARD - GRID LAYOUT
+========================================================= */
+
+#page-pihak .master-pihak-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#page-pihak .master-pihak-summary-card {
+  position: relative !important;
+  display: grid !important;
+
+  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+
+  align-content: center;
+  align-items: center;
+
+  column-gap: 14px;
+  row-gap: 4px;
+
+  min-height: 85px;
+
+  padding: 16px 20px !important;
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #e3e6ea;
+  border-radius: 9px;
+
+  box-shadow: 0 2px 5px rgba(0,0,0,.02);
+
+  transition: all .2s ease;
+}
+
+#page-pihak .master-pihak-summary-card:hover {
+  border-color: #e4a9a9;
+
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(150,0,0,.07);
+}
+
+
+/* =========================================================
+   SUMMARY ICON
+========================================================= */
+
+#page-pihak .master-pihak-summary-card::before {
+  position: static !important;
+
+  grid-column: 1;
+  grid-row: 1 / 3;
+
+  transform: none !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 8px;
+
+  font-size: 19px;
+  font-weight: 600;
+
+  margin: 0 !important;
+}
+
+
+/* Total Pihak */
+
+#page-pihak .master-pihak-summary-card:nth-child(1)::before {
+  content: "♙";
+
+  color: #b70c08;
+  background: #fff0f0;
+  border: 1px solid #f6dddd;
+}
+
+
+/* Pihak Aktif */
+
+#page-pihak .master-pihak-summary-card:nth-child(2)::before {
+  content: "✓";
+
+  color: #16854b;
+  background: #eaf8ef;
+  border: 1px solid #d5efdf;
+}
+
+
+/* Digunakan Untuk */
+
+#page-pihak .master-pihak-summary-card:nth-child(3)::before {
+  content: "▤";
+
+  color: #64748b;
+  background: #f1f3f5;
+  border: 1px solid #e4e7eb;
+}
+
+
+/* =========================================================
+   SUMMARY TEXT
+========================================================= */
+
+#page-pihak .master-pihak-summary-card > span {
+  grid-column: 2;
+  grid-row: 1;
+
+  position: static !important;
+
+  color: #778190;
+  font-size: 11px !important;
+  font-weight: 500;
+  text-align: left;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#page-pihak .master-pihak-summary-card > strong {
+  grid-column: 2;
+  grid-row: 2;
+
+  position: static !important;
+
+  color: #202938;
+  font-size: 23px !important;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: left;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#page-pihak .master-pihak-summary-card:nth-child(3) > strong {
+  font-size: 17px !important;
+}
+
+
+/* =========================================================
+   TABLE MAIN CARD
+========================================================= */
+
+#page-pihak .master-pihak-card {
+  background: #ffffff;
+
+  border: 1px solid #e0e4e8;
+  border-radius: 10px;
+
+  padding: 14px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,.025);
+}
+
+
+/* =========================================================
+   SEARCH & FILTER
+========================================================= */
+
+#page-pihak .master-pihak-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+#page-pihak .master-pihak-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 360px;
+  max-width: 100%;
+
+  padding: 0 12px;
+
+  background: #fafbfc;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+
+  transition: all .2s ease;
+}
+
+#page-pihak .master-pihak-search input {
+  width: 100%;
+  height: 35px;
+
+  background: transparent;
+
+  border: none;
+  outline: none;
+
+  font-size: 11px;
+}
+
+#page-pihak .master-pihak-search:focus-within {
+  border-color: #b70c08;
+
+  box-shadow: 0 0 0 3px rgba(183,12,8,.06);
+}
+
+#page-pihak #pihakStatusFilter {
+  height: 36px;
+  min-width: 170px;
+
+  padding: 0 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+
+  color: #374151;
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+#page-pihak .master-pihak-table-wrap {
+  width: 100%;
+  max-height: 65vh;
+
+  overflow: auto;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdd2 #f5f6f7;
+}
+
+
+/* =========================================================
+   TABLE STRUCTURE
+========================================================= */
+
+#page-pihak .master-pihak-table {
+  width: 100%;
+  min-width: 850px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+#page-pihak .master-pihak-table th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  padding: 12px 15px;
+
+  background: #f2f4f6;
+  color: #4b5563;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+
+  border-bottom: 1px solid #dce1e6;
+}
+
+
+/* Lebar kolom */
+
+#page-pihak .master-pihak-table th:nth-child(1) {
+  width: 30%;
+}
+
+#page-pihak .master-pihak-table th:nth-child(2) {
+  width: 26%;
+}
+
+#page-pihak .master-pihak-table th:nth-child(3) {
+  width: 18%;
+}
+
+#page-pihak .master-pihak-table th:nth-child(4) {
+  width: 10%;
+  text-align: center;
+}
+
+#page-pihak .master-pihak-table th:nth-child(5) {
+  width: 16%;
+  text-align: center;
+}
+
+
+/* =========================================================
+   TABLE BODY
+========================================================= */
+
+#page-pihak .master-pihak-table td {
+  padding: 8px 15px;
+
+  vertical-align: middle;
+
+  color: #526071;
+  font-size: 11px;
+
+  border-bottom: 1px solid #edf0f2;
+
+  overflow-wrap: anywhere;
+
+  transition: background .15s ease;
+}
+
+#page-pihak .master-pihak-table tbody tr:nth-child(odd) td {
+  background: #ffffff;
+}
+
+#page-pihak .master-pihak-table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+#page-pihak .master-pihak-table tbody tr:hover td {
+  background: #fff2f2 !important;
+}
+
+#page-pihak .master-pihak-table td:nth-child(4),
+#page-pihak .master-pihak-table td:nth-child(5) {
+  text-align: center;
+}
+
+
+/* =========================================================
+   PERSONNEL AVATAR
+========================================================= */
+
+#page-pihak .pihak-person {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+#page-pihak .pihak-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #fce8e8;
+  color: #b70c08;
+
+  border: 1px solid #f5d4d4;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  transition: all .2s ease;
+}
+
+#page-pihak .master-pihak-table tr:hover .pihak-avatar {
+  background: #b70c08;
+  color: #ffffff;
+}
+
+#page-pihak .pihak-person strong {
+  color: #273444;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   DEPARTMENT BADGE
+========================================================= */
+
+#page-pihak .pihak-department {
+  display: inline-block;
+
+  padding: 4px 8px;
+
+  background: #f1f3f5;
+  color: #64748b;
+
+  border: 1px solid #e4e7eb;
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+#page-pihak .pihak-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+  padding: 4px 9px;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+#page-pihak .pihak-status::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  background: currentColor;
+  border-radius: 50%;
+}
+
+#page-pihak .pihak-status.aktif {
+  background: #eaf8ef !important;
+  color: #16834b !important;
+
+  border: 1px solid #d1eedc;
+}
+
+#page-pihak .pihak-status.nonaktif {
+  background: #f1f3f5 !important;
+  color: #7b8490 !important;
+
+  border: 1px solid #e1e5e9;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+#page-pihak .pihak-action-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+}
+
+#page-pihak .pihak-edit-btn,
+#page-pihak .pihak-delete-btn {
+  padding: 6px 10px;
+
+  min-height: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: all .15s ease;
+}
+
+#page-pihak .pihak-edit-btn {
+  color: #475569;
+}
+
+#page-pihak .pihak-delete-btn {
+  color: #b70c08;
+  border-color: #f0d2d2;
+}
+
+#page-pihak .pihak-edit-btn:not(:disabled):hover {
+  color: #334155;
+  background: #f0f3f7;
+
+  transform: translateY(-1px);
+}
+
+#page-pihak .pihak-delete-btn:not(:disabled):hover {
+  background: #b70c08;
+  border-color: #b70c08;
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+#page-pihak .pihak-edit-btn:disabled,
+#page-pihak .pihak-delete-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+#page-pihak .master-pihak-empty {
+  padding: 45px 15px !important;
+
+  text-align: center;
+  color: #8993a0;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  #page-pihak .master-pihak-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 20px;
+  }
+
+  #page-pihak .master-pihak-summary {
+    grid-template-columns: 1fr;
+  }
+
+  #page-pihak .master-pihak-toolbar {
+    flex-wrap: wrap;
+  }
+
+  #page-pihak .master-pihak-search,
+  #page-pihak #pihakStatusFilter {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #page-pihak .master-pihak-summary-card,
+  #page-pihak .master-pihak-add-btn,
+  #page-pihak .pihak-avatar,
+  #page-pihak .pihak-edit-btn,
+  #page-pihak .pihak-delete-btn {
+    transition: none;
+    transform: none !important;
+  }
+
+}
+
+/* =========================================================
+   SIDEBAR - MODERN CORPORATE NAVIGATION
+========================================================= */
+
+#sidebar .sidebar-navigation {
+  padding-top: 20px;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+#sidebar:not(.collapsed) .sidebar-section-title {
+  padding: 8px 20px !important;
+
+  color: #ffffff !important;
+
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+
+  margin-bottom: 10px;
+
+  text-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+
+#sidebar .sidebar-master-title {
+  margin-top: 26px !important;
+}
+
+
+/* =========================================================
+   MENU CONTAINER
+========================================================= */
+
+#sidebar:not(.collapsed) .sidebar-menu {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+
+  padding: 0 10px !important;
+}
+
+
+/* =========================================================
+   MENU ITEM
+========================================================= */
+
+#sidebar:not(.collapsed) .sidebar-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 46px;
+
+  padding: 7px 11px !important;
+  margin: 0 !important;
+
+  box-sizing: border-box;
+
+  color: #ffffff !important;
+
+  background: rgba(65,0,0,.14);
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+}
+
+
+/* =========================================================
+   MENU TEXT
+========================================================= */
+
+#sidebar:not(.collapsed) .sidebar-item > span {
+  color: inherit !important;
+
+  font-size: 13px !important;
+  font-weight: 500;
+  letter-spacing: .15px;
+
+  line-height: 1.4;
+
+  text-shadow: 0 1px 3px rgba(0,0,0,.3);
+
+  transition: color .2s ease;
+}
+
+
+/* =========================================================
+   ICON CONTAINER
+========================================================= */
+
+#sidebar .sidebar-item > i {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px !important;
+  height: 32px !important;
+
+  flex-shrink: 0;
+
+  margin: 0 !important;
+
+  border-radius: 7px;
+
+  background: rgba(255,255,255,.10);
+  color: inherit !important;
+
+  font-size: 19px !important;
+  font-style: normal;
+
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+
+/* Ukuran icon modern */
+
+#sidebar .sidebar-item > i svg {
+  width: 19px;
+  height: 19px;
+
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  fill: none;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   HOVER EFFECT
+========================================================= */
+
+#sidebar .sidebar-item:not(.active):hover {
+  background: rgba(255,255,255,.16) !important;
+
+  border-color: rgba(255,255,255,.16);
+
+  color: #ffffff !important;
+
+  box-shadow: 0 3px 10px rgba(0,0,0,.10);
+}
+
+#sidebar .sidebar-item:not(.active):hover > i {
+  background: rgba(255,255,255,.22);
+
+  transform: scale(1.06);
+}
+
+
+/* =========================================================
+   ACTIVE MENU
+========================================================= */
+
+#sidebar .sidebar-item.active {
+  background: #fff5f4 !important;
+  color: #b30905 !important;
+
+  border-color: rgba(255,255,255,.8);
+
+  border-radius: 7px;
+
+  box-shadow:
+    inset 3px 0 0 #f04839,
+    0 4px 12px rgba(60,0,0,.15);
+}
+
+#sidebar .sidebar-item.active > span {
+  color: #b30905 !important;
+
+  font-weight: 600;
+  text-shadow: none;
+}
+
+#sidebar .sidebar-item.active > i {
+  background: #fce1dd;
+
+  color: #b30905 !important;
+}
+
+
+/* =========================================================
+   COLLAPSED SIDEBAR
+========================================================= */
+
+#sidebar.collapsed .sidebar-item {
+  justify-content: center;
+}
+
+#sidebar.collapsed .sidebar-item > i {
+  margin: 0 auto !important;
+}
+
+#sidebar.collapsed .sidebar-item > span {
+  display: none;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #sidebar .sidebar-item,
+  #sidebar .sidebar-item > i,
+  #sidebar .sidebar-item > span {
+    transition: none;
+    transform: none !important;
+  }
+
+}
+
+/* =========================================================
+   MASTER USER - RED CORPORATE TECHNOLOGY
+========================================================= */
+
+#page-user .master-user-page {
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   HERO BANNER
+========================================================= */
+
+#page-user .master-user-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  min-height: 120px;
+  padding: 25px 30px;
+  margin-bottom: 18px;
+
+  border: none;
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      110deg,
+      #690300 0%,
+      #940500 35%,
+      #c20d05 75%,
+      #780200 100%
+    );
+
+  background-size:
+    30px 30px,
+    30px 30px,
+    100% 100%;
+
+  box-shadow: 0 5px 18px rgba(120,0,0,.10);
+}
+
+#page-user .master-user-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at 75% 35%,
+    rgba(255,125,85,.20),
+    transparent 60%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HERO TEXT
+========================================================= */
+
+#page-user .master-user-header h1 {
+  color: #ffffff !important;
+
+  font-size: 21px !important;
+  font-weight: 700;
+
+  margin: 0 0 7px;
+}
+
+#page-user .master-user-header p {
+  color: rgba(255,255,255,.85) !important;
+
+  font-size: 11px !important;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+
+/* =========================================================
+   TAMBAH USER BUTTON
+========================================================= */
+
+#page-user .master-user-add-btn {
+  background: rgba(255,255,255,.12);
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 7px;
+
+  padding: 11px 16px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+#page-user .master-user-add-btn:hover {
+  background: #ffffff;
+  color: #990500 !important;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+#page-user .master-user-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#page-user .master-user-summary-card {
+  position: relative !important;
+
+  display: grid !important;
+
+  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+
+  align-content: center;
+  align-items: center;
+
+  column-gap: 14px;
+  row-gap: 4px;
+
+  min-height: 85px;
+
+  padding: 16px 20px !important;
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #e3e6ea;
+  border-radius: 9px;
+
+  box-shadow: 0 2px 5px rgba(0,0,0,.02);
+
+  transition: all .2s ease;
+}
+
+#page-user .master-user-summary-card:hover {
+  border-color: #e4a9a9;
+
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(150,0,0,.07);
+}
+
+
+/* =========================================================
+   SUMMARY ICONS
+========================================================= */
+
+#page-user .master-user-summary-card::before {
+  position: static !important;
+
+  grid-column: 1;
+  grid-row: 1 / 3;
+
+  transform: none !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  font-size: 19px;
+  font-weight: 600;
+
+  border-radius: 8px;
+
+  margin: 0 !important;
+}
+
+#page-user .master-user-summary-card:nth-child(1)::before {
+  content: "♙";
+
+  background: #fff0f0;
+  color: #b70c08;
+
+  border: 1px solid #f6dddd;
+}
+
+#page-user .master-user-summary-card:nth-child(2)::before {
+  content: "✓";
+
+  background: #eaf8ef;
+  color: #16854b;
+
+  border: 1px solid #d5efdf;
+}
+
+#page-user .master-user-summary-card:nth-child(3)::before {
+  content: "▦";
+
+  background: #f1f3f5;
+  color: #64748b;
+
+  border: 1px solid #e4e7eb;
+}
+
+
+/* =========================================================
+   SUMMARY TYPOGRAPHY
+========================================================= */
+
+#page-user .master-user-summary-card > span {
+  grid-column: 2;
+  grid-row: 1;
+
+  position: static !important;
+
+  color: #778190;
+  font-size: 11px !important;
+  font-weight: 500;
+  text-align: left;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#page-user .master-user-summary-card > strong {
+  grid-column: 2;
+  grid-row: 2;
+
+  position: static !important;
+
+  color: #202938;
+  font-size: 23px !important;
+  font-weight: 700;
+
+  line-height: 1.1;
+  text-align: left;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#page-user .master-user-summary-card:nth-child(3) > strong {
+  font-size: 17px !important;
+}
+
+
+/* =========================================================
+   TABLE MAIN CARD
+========================================================= */
+
+#page-user .master-user-card {
+  background: #ffffff;
+
+  border: 1px solid #e0e4e8;
+  border-radius: 10px;
+
+  padding: 14px;
+
+  box-shadow: 0 2px 8px rgba(0,0,0,.025);
+}
+
+
+/* =========================================================
+   SEARCH & FILTER
+========================================================= */
+
+#page-user .master-user-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+#page-user .master-user-search {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  width: 360px;
+  max-width: 100%;
+
+  padding: 0 12px;
+
+  background: #fafbfc;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+
+  transition: all .2s ease;
+}
+
+#page-user .master-user-search input {
+  width: 100%;
+  height: 35px;
+
+  background: transparent;
+
+  border: none;
+  outline: none;
+
+  font-size: 11px;
+}
+
+#page-user .master-user-search:focus-within {
+  border-color: #b70c08;
+
+  box-shadow: 0 0 0 3px rgba(183,12,8,.06);
+}
+
+#page-user #userStatusFilter {
+  height: 36px;
+  min-width: 170px;
+
+  padding: 0 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+
+  color: #374151;
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+#page-user .master-user-table-wrap {
+  width: 100%;
+  max-height: 65vh;
+
+  overflow: auto;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c9cdd2 #f5f6f7;
+}
+
+
+/* =========================================================
+   TABLE STRUCTURE
+========================================================= */
+
+#page-user .master-user-table {
+  width: 100%;
+  min-width: 950px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+
+  font-size: 11px;
+}
+
+#page-user .master-user-table th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+
+  padding: 12px 15px;
+
+  background: #f2f4f6;
+  color: #4b5563;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+
+  border-bottom: 1px solid #dce1e6;
+}
+
+
+/* Ukuran masing-masing kolom */
+
+#page-user .master-user-table th:nth-child(1) {
+  width: 15%;
+}
+
+#page-user .master-user-table th:nth-child(2) {
+  width: 28%;
+}
+
+#page-user .master-user-table th:nth-child(3) {
+  width: 16%;
+}
+
+#page-user .master-user-table th:nth-child(4) {
+  width: 15%;
+}
+
+#page-user .master-user-table th:nth-child(5) {
+  width: 10%;
+  text-align: center;
+}
+
+#page-user .master-user-table th:nth-child(6) {
+  width: 16%;
+  text-align: center;
+}
+
+
+/* =========================================================
+   TABLE BODY
+========================================================= */
+
+#page-user .master-user-table td {
+  padding: 9px 15px;
+
+  vertical-align: middle;
+
+  color: #526071;
+  font-size: 11px;
+
+  border-bottom: 1px solid #edf0f2;
+
+  overflow-wrap: anywhere;
+
+  transition: background .15s ease;
+}
+
+#page-user .master-user-table tbody tr:nth-child(odd) td {
+  background: #ffffff;
+}
+
+#page-user .master-user-table tbody tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+#page-user .master-user-table tbody tr:hover td {
+  background: #fff2f2 !important;
+}
+
+#page-user .master-user-table td:nth-child(5),
+#page-user .master-user-table td:nth-child(6) {
+  text-align: center;
+}
+
+#page-user .master-user-table td:first-child strong {
+  color: #344154;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   USER AVATAR
+========================================================= */
+
+#page-user .mu-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#page-user .mu-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  background: #fce8e8;
+  color: #b70c08;
+
+  border: 1px solid #f5d4d4;
+  border-radius: 50%;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+#page-user .mu-person-name {
+  color: #273444;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+
+/* Avatar khusus administrator */
+
+#page-user .mu-admin-row .mu-avatar {
+  color: #ffffff;
+  background: #b70c08;
+
+  border-color: #b70c08;
+}
+
+
+/* =========================================================
+   USER ACCESS BADGE
+========================================================= */
+
+#page-user .mu-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 5px 9px;
+
+  background: #f1f3f5;
+  color: #64748b;
+
+  border: 1px solid #e4e7eb;
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#page-user .mu-role-badge.is-admin {
+  background: #fff0f0;
+  color: #b70c08;
+
+  border-color: #f2d0d0;
+}
+
+#page-user .mu-role-badge.is-admin::before {
+  content: "◆";
+  font-size: 9px;
+}
+
+
+/* =========================================================
+   STATUS BADGE
+========================================================= */
+
+#page-user .user-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+  padding: 4px 9px;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+#page-user .user-status::before {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#page-user .user-status.aktif {
+  background: #eaf8ef !important;
+  color: #16834b !important;
+
+  border: 1px solid #d1eedc;
+}
+
+#page-user .user-status.nonaktif {
+  background: #f1f3f5 !important;
+  color: #7b8490 !important;
+
+  border: 1px solid #e1e5e9;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+========================================================= */
+
+#page-user .user-action {
+  padding: 6px 10px;
+  margin: 0 2px;
+
+  min-height: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  transition: all .15s ease;
+}
+
+#page-user .user-action.edit {
+  color: #475569;
+}
+
+#page-user .user-action.delete {
+  color: #b70c08;
+  border-color: #f0d2d2;
+}
+
+#page-user .user-action.edit:not(:disabled):hover {
+  background: #f0f3f7;
+  color: #334155;
+
+  transform: translateY(-1px);
+}
+
+#page-user .user-action.delete:not(:disabled):hover {
+  background: #b70c08;
+  border-color: #b70c08;
+  color: #ffffff;
+
+  transform: translateY(-1px);
+}
+
+#page-user .user-action:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+#page-user .master-user-empty {
+  padding: 45px 15px !important;
+
+  text-align: center;
+  color: #8993a0;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  #page-user .master-user-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 20px;
+  }
+
+  #page-user .master-user-summary {
+    grid-template-columns: 1fr;
+  }
+
+  #page-user .master-user-toolbar {
+    flex-wrap: wrap;
+  }
+
+  #page-user .master-user-search,
+  #page-user #userStatusFilter {
+    width: 100%;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #page-user .master-user-summary-card,
+  #page-user .master-user-add-btn,
+  #page-user .user-action {
+    transition: none;
+    transform: none !important;
+  }
+
+}
+
+/* =========================================================
+   DRAFT SAYA - RED CORPORATE TECHNOLOGY
+========================================================= */
+
+#page-draft .draft-page {
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   HERO BANNER
+========================================================= */
+
+#page-draft .draft-page-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  min-height: 120px;
+  padding: 25px 30px;
+  margin-bottom: 18px;
+
+  border: none;
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.065) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      110deg,
+      #690300 0%,
+      #940500 35%,
+      #c20d05 75%,
+      #780200 100%
+    );
+
+  background-size:
+    30px 30px,
+    30px 30px,
+    100% 100%;
+
+  box-shadow: 0 5px 18px rgba(120,0,0,.10);
+}
+
+#page-draft .draft-page-header::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at 75% 35%,
+    rgba(255,125,85,.20),
+    transparent 60%
+  );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   HEADER TYPOGRAPHY
+========================================================= */
+
+#page-draft .draft-page-label {
+  display: block;
+
+  color: #ffd1cc !important;
+
+  font-size: 9px !important;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+
+  margin-bottom: 6px;
+}
+
+#page-draft .draft-page-header h1 {
+  color: #ffffff !important;
+
+  font-size: 21px !important;
+  font-weight: 700;
+
+  margin: 0 0 7px;
+}
+
+#page-draft .draft-page-header p {
+  color: rgba(255,255,255,.85) !important;
+
+  font-size: 11px !important;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+
+/* =========================================================
+   CREATE BA BUTTON
+========================================================= */
+
+#page-draft .draft-create-btn {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  background: rgba(255,255,255,.12);
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 7px;
+
+  padding: 11px 16px;
+
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  backdrop-filter: blur(8px);
+
+  box-shadow: none;
+
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+#page-draft .draft-create-btn:hover {
+  background: #ffffff;
+  color: #990500 !important;
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   SUMMARY CONTAINER
+========================================================= */
+
+#page-draft .draft-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  background: #ffffff;
+
+  border: 1px solid #e3e6ea;
+  border-radius: 9px;
+
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   TOTAL DRAFT CARD
+========================================================= */
+
+#page-draft .draft-summary-card {
+  display: flex !important;
+  align-items: center;
+
+  gap: 12px;
+
+  width: auto;
+  min-width: 0;
+  min-height: 50px;
+
+  padding: 0 !important;
+
+  background: transparent;
+
+  border: none;
+  box-shadow: none;
+}
+
+#page-draft .draft-summary-icon {
+  position: static !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  background: #fff0f0;
+  color: #b70c08;
+
+  border: 1px solid #f6dddd;
+  border-radius: 8px;
+
+  font-size: 19px;
+
+  transition: all .2s ease;
+}
+
+#page-draft .draft-summary-card:hover .draft-summary-icon {
+  background: #b70c08;
+  color: #ffffff;
+}
+
+#page-draft .draft-summary-card span {
+  display: block;
+
+  color: #778190;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  margin-bottom: 4px;
+}
+
+#page-draft #draftTotal {
+  display: block;
+
+  font-size: 24px;
+  font-weight: 700;
+  color: #202938;
+
+  line-height: 1.1;
+}
+
+
+/* =========================================================
+   DATABASE INFORMATION
+========================================================= */
+
+#page-draft .draft-summary-info {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  background: #f5f6f8;
+
+  border: 1px solid #e6e8eb;
+  border-radius: 6px;
+
+  padding: 8px 12px;
+}
+
+#page-draft .draft-summary-info::before {
+  content: "▤";
+
+  color: #64748b;
+  font-size: 14px;
+}
+
+#page-draft .draft-summary-info span {
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   SEARCH & FILTER
+========================================================= */
+
+#page-draft .draft-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 12px;
+  margin-bottom: 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #e3e6ea;
+  border-radius: 9px;
+}
+
+#page-draft .draft-search {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  width: 360px;
+  max-width: 100%;
+
+  padding: 0 12px;
+
+  background: #fafbfc;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+}
+
+#page-draft .draft-search input {
+  width: 100%;
+  height: 35px;
+
+  background: transparent;
+
+  border: none;
+  outline: none;
+
+  font-size: 11px;
+}
+
+#page-draft .draft-search:focus-within {
+  border-color: #b70c08;
+
+  box-shadow: 0 0 0 3px rgba(183,12,8,.06);
+}
+
+#page-draft #draftFilterJenis {
+  height: 36px;
+  min-width: 200px;
+
+  padding: 0 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+
+  color: #374151;
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   DRAFT LIST
+========================================================= */
+
+#page-draft .draft-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 0;
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+#page-draft .draft-empty {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 230px;
+
+  padding: 30px 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(183,12,8,.035),
+      transparent 65%
+    ),
+    #ffffff;
+
+  border: 1px dashed #dfe3e8;
+  border-radius: 10px;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   EMPTY STATE ICON
+========================================================= */
+
+#page-draft .draft-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  margin-bottom: 12px;
+
+  background: #fff0f0;
+  color: #b70c08;
+
+  border: 1px solid #f4dada;
+  border-radius: 14px;
+
+  font-size: 25px;
+
+  animation: draftIconFloat 3s ease-in-out infinite;
+}
+
+@keyframes draftIconFloat {
+
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+}
+
+
+/* =========================================================
+   EMPTY STATE TYPOGRAPHY
+========================================================= */
+
+#page-draft .draft-empty h3 {
+  color: #273444;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  margin: 0 0 7px;
+}
+
+#page-draft .draft-empty p {
+  color: #8a94a0;
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  margin: 0 0 15px;
+}
+
+
+/* =========================================================
+   EMPTY STATE BUTTON
+========================================================= */
+
+#page-draft .draft-empty button {
+  background: linear-gradient(
+    120deg,
+    #940500,
+    #c20d05
+  );
+
+  color: #ffffff;
+
+  border: none;
+  border-radius: 6px;
+
+  padding: 10px 15px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all .2s ease;
+}
+
+#page-draft .draft-empty button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 4px 12px rgba(183,12,8,.20);
+}
+
+
+/* =========================================================
+   DRAFT ITEM CARD
+========================================================= */
+
+#page-draft .draft-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  background: #ffffff;
+
+  border: 1px solid #e3e6ea;
+  border-left: 3px solid #b70c08;
+
+  border-radius: 8px;
+
+  padding: 14px 16px;
+
+  box-shadow: 0 2px 5px rgba(0,0,0,.02);
+
+  transition: all .2s ease;
+}
+
+#page-draft .draft-card:hover {
+  border-color: #e8b8b8;
+  border-left-color: #b70c08;
+
+  background: #fffafa;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 15px rgba(120,0,0,.05);
+}
+
+#page-draft .draft-card-main {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 13px;
+}
+
+#page-draft .draft-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  background: #fff0f0;
+  color: #b70c08;
+
+  border: 1px solid #f4dada;
+  border-radius: 8px;
+
+  font-size: 20px;
+}
+
+#page-draft .draft-card-info {
+  min-width: 0;
+}
+
+#page-draft .draft-card-top {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   DRAFT BADGES
+========================================================= */
+
+#page-draft .draft-badge {
+  background: #fff5dc;
+  color: #a66a0a;
+
+  border: 1px solid #f1e0b9;
+  border-radius: 4px;
+
+  padding: 3px 7px;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+#page-draft .draft-type {
+  color: #84909e;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+#page-draft .draft-card-info h3 {
+  color: #273444;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+
+  margin: 0 0 5px;
+}
+
+#page-draft .draft-card-info p {
+  color: #8a94a0;
+
+  font-size: 10px;
+
+  margin: 0;
+}
+
+
+/* =========================================================
+   DRAFT ACTION BUTTONS
+========================================================= */
+
+#page-draft .draft-card-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  flex-shrink: 0;
+}
+
+#page-draft .draft-action-primary {
+  background: #b70c08;
+  color: #ffffff;
+
+  border: 1px solid #b70c08;
+  border-radius: 6px;
+
+  padding: 8px 12px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+#page-draft .draft-action-primary:hover {
+  background: #8f0500;
+
+  border-color: #8f0500;
+}
+
+#page-draft .draft-action-delete {
+  background: #ffffff;
+  color: #b70c08;
+
+  border: 1px solid #f0d2d2;
+  border-radius: 6px;
+
+  padding: 8px 12px;
+
+  font-size: 10px;
+
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+#page-draft .draft-action-delete:hover {
+  background: #b70c08;
+  border-color: #b70c08;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  #page-draft .draft-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 20px;
+  }
+
+  #page-draft .draft-summary,
+  #page-draft .draft-toolbar {
+    flex-wrap: wrap;
+  }
+
+  #page-draft .draft-search,
+  #page-draft #draftFilterJenis {
+    width: 100%;
+  }
+
+  #page-draft .draft-card {
+    flex-wrap: wrap;
+  }
+
+  #page-draft .draft-card-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #page-draft .draft-empty-icon {
+    animation: none;
+  }
+
+  #page-draft .draft-card,
+  #page-draft button {
+    transition: none;
+    transform: none !important;
+  }
+
+}
+
+/* =========================================================
+   FIX DRAFT SUMMARY & SEARCH
+========================================================= */
+
+/* Summary container */
+
+#page-draft .draft-summary {
+  padding: 14px 16px !important;
+  min-height: 76px;
+}
+
+
+/* Hilangkan kotak ganda Total Draft */
+
+#page-draft .draft-summary-card {
+  display: flex !important;
+  align-items: center !important;
+
+  gap: 12px !important;
+
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: unset !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+
+  transform: none !important;
+}
+
+
+/* Rapikan ikon statistik */
+
+#page-draft .draft-summary-icon {
+  position: static !important;
+
+  width: 42px !important;
+  height: 42px !important;
+
+  flex-shrink: 0;
+
+  margin: 0 !important;
+
+  border: 1px solid #f6dddd;
+  border-radius: 8px;
+}
+
+
+/* Rapikan teks statistik */
+
+#page-draft .draft-summary-card span {
+  font-size: 11px !important;
+  margin: 0 0 4px !important;
+}
+
+#page-draft #draftTotal {
+  font-size: 23px !important;
+  line-height: 1.1 !important;
+}
+
+
+/* =========================================================
+   FIX SEARCH INPUT
+========================================================= */
+
+#page-draft .draft-search {
+  position: relative !important;
+
+  display: flex !important;
+  align-items: center !important;
+
+  gap: 9px !important;
+
+  width: 380px !important;
+  max-width: 100%;
+
+  height: 36px !important;
+
+  box-sizing: border-box;
+
+  padding: 0 11px !important;
+
+  background: #fafbfc !important;
+
+  border: 1px solid #dfe3e8 !important;
+  border-radius: 6px !important;
+
+  box-shadow: none !important;
+}
+
+
+/* Posisi ikon search */
+
+#page-draft .draft-search > span {
+  position: static !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transform: none !important;
+
+  width: 15px;
+  flex-shrink: 0;
+
+  color: #84909e;
+
+  font-size: 14px;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+
+/* Hilangkan border input bagian dalam */
+
+#page-draft .draft-search > input {
+  position: static !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+
+  height: 100% !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+
+  outline: none !important;
+  box-shadow: none !important;
+
+  font-size: 11px !important;
+}
+
+
+/* Search focus */
+
+#page-draft .draft-search:focus-within {
+  border-color: #b70c08 !important;
+
+  box-shadow: 0 0 0 3px rgba(183,12,8,.06) !important;
+}
+
+/* =========================================================
+   GLOBAL PAGE LAYOUT
+   ACUAN: DRAFT SAYA
+========================================================= */
+
+@media screen {
+
+  /* Standar jarak horizontal */
+
+  :root {
+    --ba-page-spacing: 20px;
+  }
+
+
+  /* =====================================================
+     MAIN CONTENT AREA
+  ===================================================== */
+
+  #mainPage .app-content {
+
+    width: 100% !important;
+    max-width: none !important;
+
+    padding-left: var(--ba-page-spacing) !important;
+    padding-right: var(--ba-page-spacing) !important;
+
+    box-sizing: border-box !important;
+
+  }
+
+
+  /* =====================================================
+     RESET SELURUH HALAMAN
+  ===================================================== */
+
+  #mainPage .app-content > .app-page {
+
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+
+    box-sizing: border-box !important;
+
+  }
+
+
+  /* =====================================================
+     RESET CONTAINER MASING-MASING MENU
+  ===================================================== */
+
+  #mainPage .db3-dashboard,
+  #mainPage .draft-page,
+  #mainPage .riwayat-page,
+  #mainPage .laporan-page,
+  #mainPage .master-project-page,
+  #mainPage .master-user-page,
+  #mainPage .master-pihak-page,
+  #mainPage .settings-container {
+
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+
+    box-sizing: border-box !important;
+
+  }
+
+
+  /* =====================================================
+     STANDAR LEBAR BANNER
+  ===================================================== */
+
+  #mainPage .dashboard-hero,
+  #mainPage .draft-page-header,
+  #mainPage .riwayat-header,
+  #mainPage .laporan-header,
+  #mainPage .master-project-header,
+  #mainPage .master-user-header,
+  #mainPage .master-pihak-header,
+  #page-pengaturan .ba-page-header {
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+
+    box-sizing: border-box !important;
+
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE GLOBAL SPACING
+========================================================= */
+
+@media screen and (max-width: 768px) {
+
+  :root {
+    --ba-page-spacing: 12px;
+  }
+
+}
+
+/* =========================================================
+   GLOBAL HERO BANNER STANDARDIZATION
+========================================================= */
+
+#page-dashboard .dashboard-hero,
+#page-draft .draft-page-header,
+#page-riwayat .riwayat-header,
+#page-laporan .laporan-header,
+#page-project .master-project-header,
+#page-user .master-user-header,
+#page-pihak .master-pihak-header {
+
+  min-height: 120px !important;
+  height: auto !important;
+
+  padding: 25px 30px !important;
+
+  margin-bottom: 18px !important;
+
+  border-radius: 12px !important;
+
+  box-sizing: border-box !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+/* Responsive banner */
+
+@media screen and (max-width: 768px) {
+
+  #page-dashboard .dashboard-hero,
+  #page-draft .draft-page-header,
+  #page-riwayat .riwayat-header,
+  #page-laporan .laporan-header,
+  #page-project .master-project-header,
+  #page-user .master-user-header,
+  #page-pihak .master-pihak-header {
+
+    height: auto !important;
+    min-height: 120px !important;
+
+    padding: 20px !important;
+
+  }
+
+}
+
+/* =========================================================
+   SIDEBAR ACTIVE MENU - CLEAR GLASS
+========================================================= */
+
+#sidebar .sidebar-item.active {
+
+  background: transparent !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+
+  box-shadow:
+    inset 3px 0 0 #ff453a,
+    0 3px 12px rgba(0,0,0,.12) !important;
+
+  transition: all .2s ease;
+
+}
+
+
+/* Teks menu aktif */
+
+#sidebar .sidebar-item.active > span {
+
+  color: #ffffff !important;
+
+  font-weight: 600 !important;
+
+  text-shadow:
+    0 1px 4px rgba(0,0,0,.4) !important;
+
+}
+
+
+/* Ikon transparan */
+
+#sidebar .sidebar-item.active > i {
+
+  background: transparent !important;
+
+  color: #ffffff !important;
+
+  border: none !important;
+  box-shadow: none !important;
+
+}
+
+
+/* Hover menu aktif */
+
+#sidebar .sidebar-item.active:hover {
+
+  background: rgba(0,0,0,.08) !important;
+
+  border-color: transparent !important;
+
+}
+
+/* =========================================================
+   TOPBAR - MINIMAL CORPORATE ACTION BAR
+========================================================= */
+
+#mainPage .topbar-right {
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+}
+
+
+/* =========================================================
+   ACTION GROUP
+========================================================= */
+
+#mainPage .topbar-ba-actions {
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+}
+
+
+/* =========================================================
+   STATUS SISTEM
+========================================================= */
+
+#mainPage .topbar-ba-actions .topbar-draft-status {
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  min-height: 30px;
+
+  padding: 5px 9px;
+
+  background: #edf9f2;
+  color: #16834b !important;
+
+  border: 1px solid #d5eedf;
+  border-radius: 6px;
+
+  font-size: 10px !important;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+}
+
+#mainPage .topbar-ba-actions .draft-status-icon {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  background: #20a468;
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 0;
+
+  margin: 0;
+
+}
+
+
+/* =========================================================
+   GLOBAL BUTTON STYLE
+========================================================= */
+
+#mainPage .topbar-ba-actions .topbar-draft-btn,
+#mainPage .topbar-ba-actions .topbar-generate-btn,
+#mainPage .topbar-ba-actions .btn-final-ba {
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  height: 36px !important;
+  min-height: 36px !important;
+
+  padding: 0 12px !important;
+
+  border-radius: 6px !important;
+
+  box-sizing: border-box;
+
+  font-size: 11px !important;
+  font-weight: 600;
+
+  line-height: 1;
+  white-space: nowrap;
+
+  box-shadow: none;
+
+  cursor: pointer;
+
+  transition:
+    background .18s ease,
+    color .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease;
+
+}
+
+
+/* =========================================================
+   SVG ICON STANDARD
+========================================================= */
+
+#mainPage .topbar-ba-actions button svg,
+#mainPage .topbar-icon-button svg {
+
+  width: 15px;
+  height: 15px;
+
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  fill: none;
+
+  flex-shrink: 0;
+
+}
+
+
+/* =========================================================
+   RESET FORM BUTTON
+========================================================= */
+
+#mainPage .topbar-ba-actions .topbar-reset-btn {
+
+  background: transparent !important;
+
+  color: #64748b !important;
+
+  border: 1px solid transparent !important;
+
+}
+
+#mainPage .topbar-ba-actions .topbar-reset-btn:not(:disabled):hover {
+
+  background: #f0f3f6 !important;
+  color: #334155 !important;
+
+}
+
+
+/* =========================================================
+   SIMPAN DRAFT BUTTON
+========================================================= */
+
+#mainPage .topbar-ba-actions .topbar-save-btn {
+
+  background: #ffffff !important;
+
+  color: #475569 !important;
+
+  border: 1px solid #dce1e7 !important;
+
+}
+
+#mainPage .topbar-ba-actions .topbar-save-btn:not(:disabled):hover {
+
+  background: #f5f7f9 !important;
+
+  border-color: #b7c0cc !important;
+
+  color: #273444 !important;
+
+}
+
+
+/* =========================================================
+   GENERATE - RED OUTLINE
+========================================================= */
+
+#mainPage .topbar-ba-actions .topbar-generate-btn {
+
+  background: #ffffff !important;
+
+  color: #b70c08 !important;
+
+  border: 1px solid #c5221d !important;
+
+}
+
+#mainPage .topbar-ba-actions .topbar-generate-btn:not(:disabled):hover {
+
+  background: #b70c08 !important;
+
+  color: #ffffff !important;
+
+  box-shadow:
+    0 3px 10px rgba(183,12,8,.12);
+
+}
+
+
+/* =========================================================
+   FINALISASI - PRIMARY ACTION
+========================================================= */
+
+#mainPage .topbar-ba-actions .btn-final-ba {
+
+  background: #147a48 !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid #147a48 !important;
+
+}
+
+#mainPage .topbar-ba-actions .btn-final-ba > span {
+
+  color: inherit;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  margin: 0;
+
+}
+
+#mainPage .topbar-ba-actions .btn-final-ba:not(:disabled):hover {
+
+  background: #0e6339 !important;
+
+  border-color: #0e6339 !important;
+
+  box-shadow:
+    0 3px 10px rgba(20,122,72,.18);
+
+}
+
+
+/* =========================================================
+   DISABLED BUTTON
+========================================================= */
+
+#mainPage .topbar-ba-actions button:disabled,
+
+#mainPage .topbar-ba-actions .ba-final-disabled {
+
+  background: #eef0f2 !important;
+
+  color: #9ca3af !important;
+
+  border-color: #e0e3e7 !important;
+
+  box-shadow: none !important;
+
+  opacity: .8;
+
+  cursor: not-allowed !important;
+
+}
+
+
+/* =========================================================
+   NOTIFICATION BUTTON
+========================================================= */
+
+#mainPage .topbar-icon-button {
+
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  flex-shrink: 0;
+
+  background: transparent;
+
+  color: #64748b;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  padding: 0;
+
+  transition: all .18s ease;
+
+}
+
+#mainPage .topbar-icon-button svg {
+
+  width: 19px;
+  height: 19px;
+
+}
+
+#mainPage .topbar-icon-button:hover {
+
+  background: #fff0f0;
+
+  color: #b70c08;
+
+  border-color: #f5dada;
+
+}
+
+#mainPage .notification-dot {
+
+  position: absolute;
+
+  top: 5px;
+  right: 6px;
+
+  width: 7px;
+  height: 7px;
+
+  background: #dc2626;
+
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+
+}
+
+
+/* =========================================================
+   TOPBAR DIVIDER
+========================================================= */
+
+#mainPage .topbar-divider {
+
+  width: 1px;
+  height: 26px;
+
+  background: #e5e7eb;
+
+}
+
+
+/* =========================================================
+   USER PROFILE
+========================================================= */
+
+#mainPage .topbar-user {
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 4px 6px;
+
+  border-radius: 8px;
+
+  transition: background .18s ease;
+
+}
+
+#mainPage .topbar-user:hover {
+
+  background: #f4f5f7;
+
+}
+
+
+/* Avatar */
+
+#mainPage .topbar-avatar {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px !important;
+  height: 34px !important;
+
+  flex-shrink: 0;
+
+  background: linear-gradient(
+    145deg,
+    #334155,
+    #17212d
+  ) !important;
+
+  color: #ffffff !important;
+
+  border-radius: 50%;
+
+  font-size: 12px !important;
+  font-weight: 600;
+
+}
+
+
+/* User information */
+
+#mainPage .topbar-user-text {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+}
+
+#mainPage .topbar-user-text strong {
+
+  color: #273444;
+
+  font-size: 11px !important;
+  font-weight: 600;
+
+  line-height: 1.1;
+
+}
+
+#mainPage .topbar-user-text span {
+
+  color: #8a94a0;
+
+  font-size: 9px !important;
+
+  line-height: 1.2;
+
+}
+
+#mainPage .topbar-user-arrow {
+
+  color: #94a3b8;
+
+  font-size: 10px;
+
+  margin-left: 4px;
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #mainPage .topbar-ba-actions button,
+  #mainPage .topbar-icon-button,
+  #mainPage .topbar-user {
+
+    transition: none;
+
+  }
+
+}
+
+/* =========================================================
+   SIDEBAR BOTTOM - GLASS USER PROFILE
+========================================================= */
+
+#sidebar .sidebar-bottom {
+
+  padding: 14px 12px 18px !important;
+
+  background: transparent !important;
+
+  border-top: 1px solid rgba(255,255,255,.12);
+
+}
+
+
+/* =========================================================
+   USER PROFILE CARD
+========================================================= */
+
+#sidebar .sidebar-user {
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 12px 10px !important;
+  margin-bottom: 10px;
+
+  background: rgba(0,0,0,.10) !important;
+
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 9px;
+
+  backdrop-filter: blur(5px);
+
+  transition: all .2s ease;
+
+}
+
+#sidebar .sidebar-user:hover {
+
+  background: rgba(0,0,0,.18) !important;
+
+  border-color: rgba(255,255,255,.20);
+
+}
+
+
+/* =========================================================
+   USER AVATAR
+========================================================= */
+
+#sidebar .sidebar-avatar {
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px !important;
+  height: 40px !important;
+
+  flex-shrink: 0;
+
+  margin: 0 !important;
+
+  background: linear-gradient(
+    145deg,
+    #334155,
+    #17212d
+  ) !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+
+  font-size: 14px !important;
+  font-weight: 600;
+
+}
+
+
+/* =========================================================
+   LOGIN INDICATOR
+========================================================= */
+
+#sidebar .sidebar-avatar::after {
+
+  content: "";
+
+  position: absolute;
+
+  bottom: 0;
+  right: 0;
+
+  width: 10px;
+  height: 10px;
+
+  background: #22c55e;
+
+  border: 2px solid #790500;
+  border-radius: 50%;
+
+}
+
+
+/* =========================================================
+   USER TYPOGRAPHY
+========================================================= */
+
+#sidebar .sidebar-user-info {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+
+}
+
+#sidebar .sidebar-user-info strong {
+
+  color: #ffffff !important;
+
+  font-size: 13px !important;
+  font-weight: 600;
+
+  line-height: 1.3;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+}
+
+#sidebar .sidebar-user-info span {
+
+  color: rgba(255,255,255,.75) !important;
+
+  font-size: 10px !important;
+  font-weight: 400;
+
+  line-height: 1.3;
+
+}
+
+
+/* =========================================================
+   LOGOUT BUTTON
+========================================================= */
+
+#sidebar .sidebar-logout {
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-height: 43px;
+
+  padding: 8px 11px !important;
+
+  background: transparent !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid transparent;
+  border-radius: 7px;
+
+  font-size: 12px !important;
+  font-weight: 500;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: all .2s ease;
+
+}
+
+
+/* Logout icon */
+
+#sidebar .sidebar-logout-icon {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+
+  flex-shrink: 0;
+
+  background: transparent;
+
+}
+
+#sidebar .sidebar-logout-icon svg {
+
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+
+  stroke: currentColor;
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+}
+
+
+/* Chevron kanan */
+
+#sidebar .sidebar-logout::after {
+
+  content: "›";
+
+  position: absolute;
+
+  right: 12px;
+
+  color: rgba(255,255,255,.65);
+  font-size: 19px;
+
+}
+
+
+/* Logout hover */
+
+#sidebar .sidebar-logout:hover {
+
+  background: rgba(0,0,0,.18) !important;
+
+  color: #ffffff !important;
+
+  border-color: rgba(255,255,255,.15);
+
+}
+
+#sidebar .sidebar-logout:hover .sidebar-logout-icon {
+
+  transform: translateX(-2px);
+
+}
+
+
+/* =========================================================
+   COLLAPSED SIDEBAR
+========================================================= */
+
+#sidebar.collapsed .sidebar-bottom {
+
+  padding: 10px 5px !important;
+
+}
+
+#sidebar.collapsed .sidebar-user {
+
+  justify-content: center;
+
+  padding: 10px 0 !important;
+
+  background: transparent !important;
+  border-color: transparent;
+
+}
+
+#sidebar.collapsed .sidebar-user-info,
+
+#sidebar.collapsed .sidebar-logout-text,
+
+#sidebar.collapsed .sidebar-logout::after {
+
+  display: none !important;
+
+}
+
+#sidebar.collapsed .sidebar-logout {
+
+  justify-content: center;
+
+  padding: 8px 0 !important;
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #sidebar .sidebar-user,
+  #sidebar .sidebar-logout,
+  #sidebar .sidebar-logout-icon {
+
+    transition: none;
+    transform: none !important;
+
+  }
+
+}
+
+/* =========================================================
+   SIDEBAR USER PROFILE - FULL TRANSPARENT
+========================================================= */
+
+#sidebar .sidebar-user {
+
+  background: transparent !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border-color: transparent !important;
+  box-shadow: none !important;
+
+}
+
+#sidebar .sidebar-user:hover {
+
+  background: transparent !important;
+
+  border-color: transparent !important;
+  box-shadow: none !important;
+
+}
+
+#sidebar .sidebar-bottom {
+
+  background: transparent !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  box-shadow: none !important;
+
+}
+
+#sidebar .sidebar-user::before,
+#sidebar .sidebar-user::after {
+
+  content: none !important;
+
 }

@@ -2929,37 +2929,6 @@ let masterUsers = [];
 let loginUser = null;
 
 
-/*
-   ADMIN UTAMA
-*/
-
-if (
-  user === "admin" &&
-  pass === "admin123"
-) {
-
-  loginUser = {
-
-    id: "ADMIN",
-
-    nama:
-      "Administrator",
-
-    username:
-      "admin",
-
-    department:
-      "Purchasing",
-
-    role:
-      "full_access",
-
-    status:
-      "aktif"
-
-  };
-
-}
 
 
 /* =========================================================
@@ -6155,6 +6124,25 @@ function escapePihakHTML(value) {
    RENDER MASTER PIHAK
 ========================================================= */
 
+/* =========================================================
+   HELPER AVATAR MASTER PIHAK
+========================================================= */
+
+function getPihakInitial(nama) {
+
+  const words = String(nama || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  return words
+    .slice(0, 2)
+    .map(word => word.charAt(0))
+    .join("")
+    .toUpperCase() || "?";
+
+}
+
 function renderMasterPihak() {
 
   initializeMasterPihak();
@@ -6304,11 +6292,19 @@ function renderMasterPihak() {
 
         <td>
 
-          <strong>
-            ${escapePihakHTML(
-              item.nama
-            )}
-          </strong>
+          <div class="pihak-person">
+
+            <span class="pihak-avatar" aria-hidden="true">
+              ${escapePihakHTML(
+                getPihakInitial(item.nama)
+              )}
+            </span>
+
+            <strong>
+              ${escapePihakHTML(item.nama)}
+            </strong>
+
+          </div>
 
         </td>
 
@@ -6324,15 +6320,13 @@ function renderMasterPihak() {
 
         <td>
 
-          ${
-            item.department
+          <span class="pihak-department">
 
-              ? escapePihakHTML(
-                  item.department
-                )
+            ${escapePihakHTML(
+              item.department || "-"
+            )}
 
-              : `<span style="color:#9ca3af;">-</span>`
-          }
+          </span>
 
         </td>
 
@@ -11907,10 +11901,6 @@ function renderRiwayat() {
                 ${id}
               </span>
 
-              <span class="table-secondary">
-                Dokumen Final
-              </span>
-
             </td>
 
 
@@ -11918,13 +11908,19 @@ function renderRiwayat() {
 
             <td>
 
-              <span class="table-primary">
-                ${judul}
-              </span>
+          <span class="table-primary">
+            ${judul}
+          </span>
 
-              <span class="table-secondary">
-                ${namaJenis}
-              </span>
+          ${
+            judul !== namaJenis
+              ? `
+                <span class="table-secondary">
+                  ${namaJenis}
+                </span>
+              `
+              : ""
+          }
 
             </td>
 
@@ -12481,33 +12477,33 @@ function getLaporanRecords() {
 
 function getLaporanJenisName(jenis) {
 
-  const jenisMap = {
+  const names = {
 
-    material:
-      "BA Material",
+    material: "BA Material",
 
-    keterangan:
-      "BA Keterangan",
+    keterangan: "BA Keterangan",
 
-    adendum:
-      "BA Adendum",
+    adendum: "BA Adendum",
 
-    biaya:
-      "BA Pengajuan Biaya",
+    biaya: "BA Pengajuan Biaya",
 
-    urugan:
-      "BA Urugan",
+    urugan: "BA Urugan",
 
-    opname:
-      "BA Opname"
+    opname: "BA Opname Lapangan",
+
+    form_opname: "Form Opname",
+
+    form_retensi: "Form Retensi Opname",
+
+    form_infra: "Form Infra",
+
+    lainnya: "Lainnya"
 
   };
 
-  return (
-    jenisMap[jenis] ||
-    jenis ||
-    "-"
-  );
+  return Object.prototype.hasOwnProperty.call(names, jenis)
+    ? names[jenis]
+    : String(jenis || "-");
 
 }
 
@@ -12609,449 +12605,162 @@ function getLaporanFilteredRecords() {
 }
 
 
+/* =========================================================
+   REPORT ANALYTICS ENGINE
+========================================================= */
+
 function renderLaporan() {
 
-  const allRecords =
-    getLaporanRecords();
+  const allRecords = getLaporanRecords();
+
+  const records = getLaporanFilteredRecords();
+
+  const el = id => document.getElementById(id);
+
+  const esc = escapeRiwayatHTML;
+
+  const selectedJenis =
+    el("laporanFilterJenis")?.value || "";
+
+  const selectedMonth =
+    el("laporanFilterBulan")?.value || "";
+
+  const currentMonth =
+    laporanMonthKey(new Date());
 
 
-  const records =
-    getLaporanFilteredRecords();
+  /* =====================================================
+     SUMMARY - SELURUH DATA
+  ====================================================== */
 
+  const allJenis = countLaporanBy(
+    allRecords,
+    r => r.jenis || "lainnya"
+  ).sort((a, b) => b[1] - a[1]);
 
-  /* =========================
-     SUMMARY
-  ========================= */
+  const monthTotal = allRecords.filter(
 
-  const totalEl =
-    document.getElementById(
-      "laporanTotalBA"
-    );
+    r => laporanMonthKey(
+      r.tanggal || r.createdAt
+    ) === currentMonth
 
-  if (totalEl) {
-    totalEl.textContent =
-      allRecords.length;
-  }
+  ).length;
 
+  function setText(id, value) {
 
-  const now =
-    new Date();
+    const target = el(id);
 
-
-  const bulanIni =
-    allRecords.filter(
-      record => {
-
-        const date =
-          new Date(
-            record.tanggal ||
-            record.createdAt
-          );
-
-        return (
-          !isNaN(date.getTime()) &&
-          date.getMonth() ===
-            now.getMonth() &&
-          date.getFullYear() ===
-            now.getFullYear()
-        );
-
-      }
-    ).length;
-
-
-  const bulanEl =
-    document.getElementById(
-      "laporanBulanIni"
-    );
-
-  if (bulanEl) {
-    bulanEl.textContent =
-      bulanIni;
-  }
-
-
-  /* =========================
-     HITUNG JENIS
-  ========================= */
-
-  const jenisCount = {};
-
-  allRecords.forEach(
-    record => {
-
-      const jenis =
-        record.jenis || "lainnya";
-
-      jenisCount[jenis] =
-        (jenisCount[jenis] || 0) + 1;
-
+    if (target) {
+      target.textContent = value;
     }
+
+  }
+
+  setText(
+    "laporanTotalBA",
+    allRecords.length
+  );
+
+  setText(
+    "laporanBulanIni",
+    monthTotal
+  );
+
+  setText(
+    "laporanTotalJenis",
+    allJenis.length
+  );
+
+  setText(
+    "laporanJenisTerbanyak",
+    allJenis.length
+      ? getLaporanJenisName(allJenis[0][0])
+      : "-"
   );
 
 
-  const jenisEntries =
-    Object.entries(jenisCount)
-      .sort(
-        (a, b) =>
-          b[1] - a[1]
-      );
+ /* RENDER INTERACTIVE CHART */
 
+renderLaporanChartsBA(
 
-  const terbanyakEl =
-    document.getElementById(
-      "laporanJenisTerbanyak"
-    );
+  allRecords,
 
+  selectedJenis,
 
-  if (terbanyakEl) {
+  selectedMonth
 
-    terbanyakEl.textContent =
-      jenisEntries.length
-        ? getLaporanJenisName(
-            jenisEntries[0][0]
-          )
-        : "-";
+);
 
-  }
 
-
-  const totalJenisEl =
-    document.getElementById(
-      "laporanTotalJenis"
-    );
-
-
-  if (totalJenisEl) {
-    totalJenisEl.textContent =
-      jenisEntries.length;
-  }
-
-
-  /* =========================
-     STATISTIK JENIS
-  ========================= */
-
-  const jenisList =
-    document.getElementById(
-      "laporanJenisList"
-    );
-
-
-  if (jenisList) {
-
-    const filterJenisCount = {};
-
-    records.forEach(
-      record => {
-
-        const jenis =
-          record.jenis || "lainnya";
-
-        filterJenisCount[jenis] =
-          (filterJenisCount[jenis] || 0)
-          + 1;
-
-      }
-    );
-
-
-    const entries =
-      Object.entries(
-        filterJenisCount
-      ).sort(
-        (a, b) =>
-          b[1] - a[1]
-      );
-
-
-    const max =
-      entries.length
-        ? entries[0][1]
-        : 0;
-
-
-    if (!entries.length) {
-
-      jenisList.innerHTML = `
-        <div class="laporan-empty">
-          Belum ada data pada filter ini.
-        </div>
-      `;
-
-    } else {
-
-      jenisList.innerHTML =
-        entries.map(
-          ([jenis, jumlah]) => {
-
-            const persen =
-              max > 0
-                ? (jumlah / max) * 100
-                : 0;
-
-
-            return `
-
-              <div class="laporan-stat-row">
-
-                <div class="laporan-stat-info">
-
-                  <span>
-                    ${getLaporanJenisName(jenis)}
-                  </span>
-
-                  <strong>
-                    ${jumlah}
-                  </strong>
-
-                </div>
-
-                <div class="laporan-stat-track">
-
-                  <div
-                    class="laporan-stat-bar"
-                    style="width:${persen}%"
-                  ></div>
-
-                </div>
-
-              </div>
-
-            `;
-
-          }
-        ).join("");
-
-    }
-
-  }
-
-
-  /* =========================
-     REKAP BULANAN
-  ========================= */
-
-  const monthly = {};
-
-  records.forEach(
-    record => {
-
-      const date =
-        new Date(
-          record.tanggal ||
-          record.createdAt
-        );
-
-      if (
-        isNaN(date.getTime())
-      ) {
-        return;
-      }
-
-
-      const key =
-        date.getFullYear() +
-        "-" +
-        String(
-          date.getMonth() + 1
-        ).padStart(2, "0");
-
-
-      monthly[key] =
-        (monthly[key] || 0) + 1;
-
-    }
-  );
-
-
-  const monthList =
-    document.getElementById(
-      "laporanBulananList"
-    );
-
-
-  if (monthList) {
-
-    const monthEntries =
-      Object.entries(monthly)
-        .sort(
-          (a, b) =>
-            b[0].localeCompare(a[0])
-        );
-
-
-    if (!monthEntries.length) {
-
-      monthList.innerHTML = `
-        <div class="laporan-empty">
-          Belum ada data bulanan.
-        </div>
-      `;
-
-    } else {
-
-      monthList.innerHTML =
-        monthEntries.map(
-          ([key, jumlah]) => {
-
-            const [
-              year,
-              month
-            ] = key.split("-");
-
-
-            const label =
-              new Date(
-                Number(year),
-                Number(month) - 1,
-                1
-              ).toLocaleDateString(
-                "id-ID",
-                {
-                  month: "long",
-                  year: "numeric"
-                }
-              );
-
-
-            return `
-
-              <div class="laporan-month-row">
-
-                <span>
-                  ${label}
-                </span>
-
-                <strong>
-                  ${jumlah} BA
-                </strong>
-
-              </div>
-
-            `;
-
-          }
-        ).join("");
-
-    }
-
-  }
-
-
-  /* =========================
+  /* =====================================================
      DETAIL TABLE
-  ========================= */
+  ====================================================== */
 
-  const tbody =
-    document.getElementById(
-      "laporanTableBody"
-    );
+  setText(
+    "laporanFilteredCount",
+    records.length + " Dokumen"
+  );
 
-
-  const count =
-    document.getElementById(
-      "laporanFilteredCount"
-    );
-
-
-  if (count) {
-    count.textContent =
-      `${records.length} Dokumen`;
-  }
-
+  const tbody = el("laporanTableBody");
 
   if (!tbody) return;
 
+  const sorted = [...records].sort(
 
-  if (!records.length) {
+    (a, b) =>
 
-    tbody.innerHTML = `
+      (Date.parse(b.tanggal || b.createdAt) || 0) -
 
-      <tr>
+      (Date.parse(a.tanggal || a.createdAt) || 0)
 
-        <td
-          colspan="4"
-          class="laporan-empty"
-        >
-          Belum ada dokumen
-          pada filter ini.
-        </td>
+  );
 
-      </tr>
+  tbody.innerHTML = sorted.length
 
-    `;
-
-    return;
-
-  }
-
-
-  const sorted =
-    [...records].sort(
-      (a, b) =>
-        new Date(
-          b.tanggal ||
-          b.createdAt
-        ) -
-        new Date(
-          a.tanggal ||
-          a.createdAt
-        )
-    );
-
-
-  tbody.innerHTML =
-    sorted.map(
-      record => `
+    ? sorted.map(record => `
 
         <tr>
 
           <td>
 
             <strong>
-              ${
+              ${esc(
                 record.judul ||
-                getLaporanJenisName(
-                  record.jenis
-                )
-              }
+                getLaporanJenisName(record.jenis)
+              )}
             </strong>
 
             <small>
-              ${record.id || "-"}
+              ${esc(record.id || "-")}
             </small>
 
           </td>
 
-
           <td>
-            ${getLaporanJenisName(
-              record.jenis
-            )}
+            ${esc(getLaporanJenisName(record.jenis))}
           </td>
 
-
           <td>
-            ${formatLaporanDate(
-              record.tanggal ||
-              record.createdAt
-            )}
+            ${esc(formatLaporanDate(
+              record.tanggal || record.createdAt
+            ))}
           </td>
 
-
           <td>
-
             <span class="laporan-status">
               Selesai
             </span>
-
           </td>
 
         </tr>
 
-      `
-    ).join("");
+      `).join("")
+
+    : `<tr>
+         <td colspan="4" class="laporan-empty">
+           Belum ada dokumen pada filter ini.
+         </td>
+       </tr>`;
 
 }
 
@@ -15347,6 +15056,17 @@ async function deleteMasterUser(id) {
     return;
   }
 
+  if (isBAAdminUsername(user.username)) {
+
+  showToast(
+    "Akun Administrator utama tidak dapat dihapus.",
+    "warning"
+  );
+
+  return;
+
+}
+
 
   /* =========================
      KONFIRMASI
@@ -15464,6 +15184,92 @@ async function deleteMasterUser(id) {
 /* =========================================================
    RENDER
 ========================================================= */
+
+/* =========================================================
+   MASTER USER - VISUAL DECORATION
+========================================================= */
+
+function decorateMasterUserTable() {
+
+  const rows = document.querySelectorAll(
+    "#masterUserList tr"
+  );
+
+  rows.forEach(row => {
+
+    if (row.cells.length !== 6) return;
+
+    const nameCell = row.cells[1];
+    const roleCell = row.cells[3];
+
+    // Mencegah dekorasi ganda
+    if (nameCell.querySelector(".mu-person")) return;
+
+    const nama = nameCell.textContent.trim();
+    const role = roleCell.textContent.trim();
+
+    const isAdmin =
+      role.toLowerCase() === "administrator";
+
+
+    /* =========================
+       AVATAR INITIAL
+    ========================= */
+
+    const initial = nama
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(word => word.charAt(0))
+      .join("")
+      .toUpperCase() || "?";
+
+
+    /* =========================
+       PERSON CONTAINER
+    ========================= */
+
+    const person = document.createElement("div");
+
+    person.className = "mu-person";
+
+    const avatar = document.createElement("span");
+
+    avatar.className = "mu-avatar";
+    avatar.textContent = initial;
+    avatar.setAttribute("aria-hidden", "true");
+
+    const name = document.createElement("span");
+
+    name.className = "mu-person-name";
+    name.textContent = nama;
+
+    person.append(avatar, name);
+
+    nameCell.replaceChildren(person);
+
+
+    /* =========================
+       ROLE BADGE
+    ========================= */
+
+    const badge = document.createElement("span");
+
+    badge.className = "mu-role-badge";
+    badge.textContent = role;
+
+    if (isAdmin) {
+
+      badge.classList.add("is-admin");
+      row.classList.add("mu-admin-row");
+
+    }
+
+    roleCell.replaceChildren(badge);
+
+  });
+
+}
 
 function renderMasterUser() {
 
@@ -15617,7 +15423,11 @@ function renderMasterUser() {
 
 
           <td>
-            Full Access
+            ${
+              isBAAdminUsername(user.username)
+                ? "Administrator"
+                : "User"
+            }
           </td>
 
 
@@ -15663,6 +15473,8 @@ function renderMasterUser() {
 
       `
     ).join("");
+
+  decorateMasterUserTable();
 
 }
 
@@ -15776,10 +15588,10 @@ function updateLoggedInUserUI() {
      LABEL / DEPARTMENT
   ========================= */
 
-  const userLabel =
-    username === "admin"
-      ? "Administrator"
-      : (user.department || "Purchasing");
+const userLabel =
+  isAdministratorBA()
+    ? "Administrator"
+    : (user.department || "Purchasing");
 
 
   /* =========================
@@ -25542,6 +25354,15 @@ window.addEventListener("load", function () {
    ADMINISTRATOR ACCESS CONTROL
 ========================================================= */
 
+function isBAAdminUsername(username) {
+
+  return String(username || "")
+    .trim()
+    .toLowerCase() === "medi704";
+
+}
+
+
 function isAdministratorBA() {
 
   try {
@@ -25550,11 +25371,9 @@ function isAdministratorBA() {
       sessionStorage.getItem(CURRENT_USER_KEY)
     );
 
-    if (!user) return false;
+    if (!user || !user.id) return false;
 
-    return String(user.username || "")
-      .trim()
-      .toLowerCase() === "admin";
+    return isBAAdminUsername(user.username);
 
   } catch (error) {
 
@@ -29113,5 +28932,626 @@ async function refreshDriveStatusBA(panel, user) {
     clearTimeout(timeout);
 
   }
+
+}
+
+/* =========================================================
+   BA ANALYTICS HELPERS
+========================================================= */
+
+function laporanMonthKey(value) {
+
+  if (!value) return "";
+
+  const date = new Date(value);
+
+  if (!Number.isFinite(date.getTime())) return "";
+
+  return date.getFullYear() +
+    "-" +
+    String(date.getMonth() + 1).padStart(2, "0");
+
+}
+
+
+function countLaporanBy(rows, keyFn) {
+
+  const counts = new Map();
+
+  for (const row of rows) {
+
+    const key = keyFn(row);
+
+    if (!key) continue;
+
+    counts.set(
+      key,
+      (counts.get(key) || 0) + 1
+    );
+
+  }
+
+  return [...counts];
+
+}
+
+
+function setLaporanFilterBA(type, value) {
+
+  const id = type === "bulan"
+
+    ? "laporanFilterBulan"
+
+    : "laporanFilterJenis";
+
+  const field = document.getElementById(id);
+
+  if (!field) return;
+
+  if (
+
+    type === "jenis" &&
+
+    !Array.from(field.options).some(
+      option => option.value === value
+    )
+
+  ) return;
+
+  field.value = field.value === value
+    ? ""
+    : value;
+
+  renderLaporan();
+
+}
+
+/* =========================================================
+   BA ANALYTICS - CHART.JS ENGINE
+========================================================= */
+
+let laporanDonutChart = null;
+let laporanTrendChart = null;
+
+
+function renderLaporanChartsBA(
+  allRecords,
+  selectedJenis,
+  selectedMonth
+) {
+
+  const jenisList =
+    document.getElementById("laporanJenisList");
+
+  const monthList =
+    document.getElementById("laporanBulananList");
+
+  if (!jenisList || !monthList) return;
+
+
+  /* HAPUS INSTANCE GRAFIK LAMA */
+
+  if (laporanDonutChart) {
+
+    laporanDonutChart.destroy();
+
+    laporanDonutChart = null;
+
+  }
+
+  if (laporanTrendChart) {
+
+    laporanTrendChart.destroy();
+
+    laporanTrendChart = null;
+
+  }
+
+
+  /* PALET WARNA */
+
+  const colors = [
+
+    "#850603",
+    "#d71920",
+    "#ed756b",
+    "#ca9a65",
+    "#8693a7",
+    "#edb3aa",
+    "#a67d8b",
+    "#b44b3d",
+    "#678d87"
+
+  ];
+
+
+  /* =====================================================
+     DISTRIBUSI JENIS BA
+     MENGIKUTI FILTER BULAN
+  ====================================================== */
+
+  const donutRecords = allRecords.filter(record =>
+
+    !selectedMonth ||
+
+    laporanMonthKey(
+      record.tanggal || record.createdAt
+    ) === selectedMonth
+
+  );
+
+  const entries = countLaporanBy(
+
+    donutRecords,
+
+    r => r.jenis || "lainnya"
+
+  ).sort((a, b) => b[1] - a[1]);
+
+
+  const total = donutRecords.length;
+
+  const escape = escapeRiwayatHTML;
+
+
+  /* HTML DONUT */
+
+  jenisList.innerHTML = `
+
+    <div class="ba-donut-layout">
+
+      <div class="ba-donut-chart">
+
+        <canvas id="laporanDonutCanvas"
+          role="img"
+          aria-label="Distribusi jenis berita acara"
+        ></canvas>
+
+        <div class="ba-donut-center">
+
+          <strong>${total}</strong>
+
+          <small>Dokumen</small>
+
+        </div>
+
+      </div>
+
+      <div class="ba-chart-legend">
+
+        ${entries.map(([jenis, jumlah], i) => {
+
+          const persen =
+            total ? jumlah / total * 100 : 0;
+
+          const allowed = Array.from(
+
+            document.getElementById(
+              "laporanFilterJenis"
+            )?.options || []
+
+          ).some(option => option.value === jenis);
+
+          return `
+
+            <button
+              type="button"
+              class="ba-legend-item"
+              data-value="${escape(jenis)}"
+              aria-pressed="${jenis === selectedJenis}"
+              ${allowed ? "" : "disabled"}
+              onclick="setLaporanFilterBA(
+                'jenis', this.dataset.value
+              )"
+            >
+
+              <i class="ba-legend-dot"
+                style="background:${colors[i % colors.length]}"
+              ></i>
+
+              <span class="ba-legend-name">
+                ${escape(getLaporanJenisName(jenis))}
+              </span>
+
+              <strong>
+                ${jumlah} · ${persen.toFixed(1)}%
+              </strong>
+
+            </button>
+
+          `;
+
+        }).join("")}
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  /* =====================================================
+     DATA TREN BULANAN
+  ====================================================== */
+
+  const trendRecords = allRecords.filter(record =>
+
+    !selectedJenis ||
+
+    record.jenis === selectedJenis
+
+  );
+
+  const months = countLaporanBy(
+
+    trendRecords,
+
+    r => laporanMonthKey(
+      r.tanggal || r.createdAt
+    )
+
+  ).sort((a, b) => a[0].localeCompare(b[0]));
+
+
+  monthList.innerHTML = `
+
+    <div class="ba-trend-chart">
+
+      <canvas
+        id="laporanTrendCanvas"
+        role="img"
+        aria-label="Tren berita acara per bulan"
+      ></canvas>
+
+    </div>
+
+    <div class="ba-chart-note">
+      Arahkan kursor untuk melihat jumlah.
+      Klik titik grafik untuk memfilter bulan tercatat.
+    </div>
+
+  `;
+
+
+  /* FALLBACK JIKA LIBRARY TIDAK TERSEDIA */
+
+  if (typeof Chart === "undefined") {
+
+    jenisList.querySelector(
+      ".ba-donut-chart"
+    )?.remove();
+
+    monthList.innerHTML = months.map(([key, jumlah]) => `
+
+      <button
+        type="button"
+        class="ba-legend-item"
+        data-value="${escape(key)}"
+        onclick="setLaporanFilterBA(
+          'bulan', this.dataset.value
+        )"
+      >
+
+        <span class="ba-legend-name">
+          ${escape(key)}
+        </span>
+
+        <strong>${jumlah} BA</strong>
+
+      </button>
+
+    `).join("") || "Belum ada data bulanan.";
+
+    return;
+
+  }
+
+
+  /* AKSESIBILITAS ANIMASI */
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+
+  /* =====================================================
+     DONUT CHART
+  ====================================================== */
+
+  if (entries.length) {
+
+    laporanDonutChart = new Chart(
+
+      document.getElementById("laporanDonutCanvas"),
+
+      {
+
+        type: "doughnut",
+
+        data: {
+
+          labels: entries.map(item =>
+            getLaporanJenisName(item[0])
+          ),
+
+          datasets: [{
+
+            data: entries.map(item => item[1]),
+
+            backgroundColor: entries.map(
+              (_, i) => colors[i % colors.length]
+            ),
+
+            borderColor: "#ffffff",
+
+            borderWidth: 3,
+
+            hoverOffset: 9
+
+          }]
+
+        },
+
+        options: {
+
+          responsive: true,
+
+          maintainAspectRatio: false,
+
+          cutout: "73%",
+
+          animation: reducedMotion
+            ? false
+            : { duration: 650 },
+
+          plugins: {
+
+            legend: {
+              display: false
+            },
+
+            tooltip: {
+
+              backgroundColor: "#202938",
+
+              padding: 11,
+
+              callbacks: {
+
+                label(context) {
+
+                  const jumlah = Number(context.raw);
+
+                  const persen =
+                    total ? jumlah / total * 100 : 0;
+
+                  return `${jumlah} BA (${persen.toFixed(1)}%)`;
+
+                }
+
+              }
+
+            }
+
+          },
+
+          onHover(event, elements, chart) {
+
+            chart.canvas.style.cursor =
+              elements.length ? "pointer" : "default";
+
+          },
+
+          onClick(event, elements) {
+
+            if (!elements.length) return;
+
+            const key = entries[elements[0].index][0];
+
+            setTimeout(() => {
+
+              setLaporanFilterBA("jenis", key);
+
+            }, 0);
+
+          }
+
+        }
+
+      }
+
+    );
+
+  } else {
+
+    jenisList.innerHTML =
+      '<div class="laporan-empty">Belum ada data.</div>';
+
+  }
+
+
+  /* =====================================================
+     LINE CHART
+  ====================================================== */
+
+  if (!months.length) {
+
+    monthList.innerHTML =
+      '<div class="laporan-empty">Belum ada data bulanan.</div>';
+
+    return;
+
+  }
+
+  const labels = months.map(([key]) =>
+
+    new Date(key + "-01T00:00:00").toLocaleDateString(
+
+      "id-ID",
+
+      {
+
+        month: "short",
+
+        year: "2-digit"
+
+      }
+
+    )
+
+  );
+
+
+  laporanTrendChart = new Chart(
+
+    document.getElementById("laporanTrendCanvas"),
+
+    {
+
+      type: "line",
+
+      data: {
+
+        labels: labels,
+
+        datasets: [{
+
+          label: "Jumlah BA",
+
+          data: months.map(item => item[1]),
+
+          borderColor: "#b90805",
+
+          borderWidth: 2.5,
+
+          backgroundColor: "rgba(215,25,32,.08)",
+
+          fill: true,
+
+          tension: 0,
+
+          pointRadius: months.map(
+            item => item[0] === selectedMonth ? 7 : 4
+          ),
+
+          pointHoverRadius: 7,
+
+          pointHoverBorderWidth: 3,
+
+          pointBackgroundColor: "#c81019",
+
+          pointBorderColor: "#ffffff",
+
+          pointBorderWidth: 2
+
+        }]
+
+      },
+
+      options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        animation: reducedMotion
+          ? false
+          : { duration: 650 },
+
+        interaction: {
+
+          mode: "nearest",
+
+          intersect: false
+
+        },
+
+        plugins: {
+
+          legend: { display: false },
+
+          tooltip: {
+
+            backgroundColor: "#202938",
+
+            padding: 11,
+
+            callbacks: {
+
+              label: context =>
+                `${context.parsed.y} Berita Acara`
+
+            }
+
+          }
+
+        },
+
+        scales: {
+
+          x: {
+
+            grid: { display: false },
+
+            ticks: {
+
+              color: "#87909e",
+
+              font: { size: 10 }
+
+            }
+
+          },
+
+          y: {
+
+            beginAtZero: true,
+
+            grid: {
+
+              color: "#eceff2"
+
+            },
+
+            ticks: {
+
+              precision: 0,
+
+              color: "#87909e",
+
+              font: { size: 10 }
+
+            }
+
+          }
+
+        },
+
+        onHover(event, elements, chart) {
+
+          chart.canvas.style.cursor =
+            elements.length ? "pointer" : "default";
+
+        },
+
+        onClick(event, elements) {
+
+          if (!elements.length) return;
+
+          const key = months[elements[0].index][0];
+
+          setTimeout(() => {
+
+            setLaporanFilterBA("bulan", key);
+
+          }, 0);
+
+        }
+
+      }
+
+    }
+
+  );
 
 }
