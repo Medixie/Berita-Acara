@@ -49416,3 +49416,259 @@ html.ba-session-restoring.ba-silent-form-navigation
   }
 
 }
+
+/* =====================================================
+   SISTEM & DUKUNGAN
+===================================================== */
+
+.support-page-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 135px;
+  box-sizing: border-box;
+
+  margin-bottom: 18px;
+  padding: 28px 34px;
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255,255,255,.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      rgba(255,255,255,.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      110deg,
+      #750000,
+      #d41116,
+      #810000
+    );
+
+  background-size:
+    34px 34px,
+    34px 34px,
+    100% 100%;
+
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(150,0,0,.08);
+}
+
+.support-page-header span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffd5d5;
+}
+
+.support-page-header h1 {
+  margin: 5px 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.support-page-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #ffe4e4;
+}
+
+/* CONTENT */
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.support-card {
+  background: #ffffff;
+  border: 1px solid #e0e4e8;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.support-card h2 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* PANDUAN */
+
+.support-steps {
+  padding-left: 22px;
+  margin: 0;
+}
+
+.support-steps li {
+  padding: 10px 4px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.support-steps li::marker {
+  color: #c41420;
+  font-weight: 700;
+}
+
+/* FAQ */
+
+.support-faq {
+  padding: 15px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.support-faq summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+}
+
+.support-faq p {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+/* FORM SUPPORT */
+
+.support-field {
+  margin-bottom: 18px;
+}
+
+.support-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.support-field input,
+.support-field select,
+.support-field textarea,
+#supportReport {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dce1e7;
+  border-radius: 7px;
+  background: #f9fafb;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.support-field input:focus,
+.support-field select:focus,
+.support-field textarea:focus {
+  border-color: #d71920;
+  box-shadow: 0 0 0 3px rgba(215,25,32,.08);
+}
+
+.support-field textarea {
+  resize: vertical;
+}
+
+.support-button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #d71920;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.support-button:hover {
+  background: #ae1016;
+}
+
+.support-info {
+  padding: 17px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.support-info strong {
+  font-size: 13px;
+  color: #334155;
+}
+
+.support-info p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+#supportStatus {
+  font-size: 12px;
+  color: #475569;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 768px) {
+
+  .support-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .support-page-header {
+    padding: 22px;
+    min-height: 120px;
+  }
+
+  .support-page-header h1 {
+    font-size: 21px;
+  }
+
+  .support-card {
+    padding: 17px;
+  }
+
+}
+
+/* =====================================================
+   DMS LOGIN BRANDING
+===================================================== */
+
+#loginPage .login-brand-center {
+  flex-direction: column !important;
+  gap: 15px;
+}
+
+.dms-login-brand {
+  text-align: center;
+}
+
+.dms-login-brand h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #b80e17;
+}
+
+.dms-login-brand span {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: #64748b;
+}

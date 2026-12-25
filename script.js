@@ -25798,7 +25798,7 @@ const BA_MENU_ACCESS_KEY = "BA_MENU_ACCESS_V1";
 
 const BA_MENU_ACCESS_CONFIG = [
 
-  { key: "dashboard", label: "Dashboard", fixed: "all" },
+  { key: "dashboard", label: "Beranda", fixed: "all" },
 
   { key: "buatBA", label: "Buat Berita Acara", fixed: "all" },
 
@@ -25815,6 +25815,10 @@ const BA_MENU_ACCESS_CONFIG = [
   { key: "pihak", label: "Master Pihak" },
 
   { key: "pengaturan", label: "Pengaturan", fixed: "all" },
+
+  { key: "panduan", label: "Panduan Pengguna", fixed: "all" },
+
+  { key: "bantuan", label: "Bantuan & Feedback", fixed: "all" },
 
   {
     key: "security",
@@ -27627,9 +27631,9 @@ function resetActivityFilterBA() {
 
 const BA_SYSTEM_INFO = {
 
-  name: "BA Generator",
+  name: "DMS",
 
-  subtitle: "Berita Acara Automation System",
+  subtitle: "Document Management System",
 
   version: "1.0",
 
@@ -27647,7 +27651,7 @@ const BA_SYSTEM_INFO = {
 
   logo: "Asset/kop.png",
 
-  lastUpdate: "23 Desember 2026",
+  lastUpdate: "25 Desember 2026",
 
   copyright: "2026 Raja Sukses Propertindo"
 
@@ -27820,11 +27824,10 @@ function renderAboutSettingsBA() {
 
           <div class="about-system-description">
 
-            BA Generator merupakan sistem digital
-            untuk mendukung proses pembuatan,
-            pengelolaan, penyimpanan dan finalisasi
-            dokumen Berita Acara di lingkungan
-            PT Raja Sukses Propertindo.
+            DMS merupakan sistem digital terintegrasi
+            untuk mendukung pembuatan, pengelolaan,
+            penyimpanan, dan finalisasi dokumen operasional
+            di lingkungan PT Raja Sukses Propertindo.
 
           </div>
 
@@ -30986,5 +30989,70 @@ if (document.readyState === "loading") {
 } else {
 
   initContextualTopbar();
+
+}
+
+/* =====================================================
+   SUPPORT & FEEDBACK
+===================================================== */
+
+async function prepareSupportFeedback(event) {
+
+  event.preventDefault();
+
+  const user = getCurrentBAUser();
+
+  const category =
+    document.getElementById("supportCategory").value;
+
+  const subject =
+    document.getElementById("supportSubject").value.trim();
+
+  const message =
+    document.getElementById("supportMessage").value.trim();
+
+  const status =
+    document.getElementById("supportStatus");
+
+  const report =
+    document.getElementById("supportReport");
+
+  if (!category || !subject || !message) {
+    status.textContent = "Lengkapi seluruh data laporan.";
+    return;
+  }
+
+  const text = [
+    "LAPORAN BA GENERATOR",
+    "",
+    "Tanggal: " + new Date().toLocaleString("id-ID"),
+    "Username: " + user.username,
+    "Departemen: " + user.department,
+    "Kategori: " + category,
+    "Judul: " + subject,
+    "",
+    "Deskripsi:",
+    message
+  ].join("\n");
+
+  report.value = text;
+  report.hidden = false;
+
+  try {
+
+    await navigator.clipboard.writeText(text);
+
+    status.textContent =
+      "Laporan berhasil disalin. Silakan teruskan kepada administrator.";
+
+  } catch (error) {
+
+    report.focus();
+    report.select();
+
+    status.textContent =
+      "Laporan siap. Silakan salin teks secara manual.";
+
+  }
 
 }

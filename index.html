@@ -10,7 +10,7 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>BA Generator | Admin Project</title>
+  <title>DMS | Document Management System</title>
 
   <!-- =====================================================
      EARLY SESSION LOADING
@@ -234,12 +234,22 @@
     <div class="login-modern-card">
 
           <!-- LOGO -->
-          <div class="login-brand-center">
+            <div class="login-brand-center">
+
               <img
-                  src="Asset/kop.png"
-                  alt="Rumah Ningrat"
+                src="Asset/kop.png"
+                alt="Logo Raja Sukses Propertindo"
               >
-          </div>
+
+              <div class="dms-login-brand">
+
+                <span>
+                  DOCUMENT MANAGEMENT SYSTEM
+                </span>
+
+              </div>
+
+            </div>
 
 
         <!-- FORM -->
@@ -398,7 +408,7 @@
     </div>
 
     <div class="login-footer">
-      © 2026 BA Generator System — Raja Sukses Propertindo. All rights reserved.
+      © 2026 DMS — Raja Sukses Propertindo. All rights reserved.
     </div>
 
 </div>
@@ -439,16 +449,16 @@
             onclick="openPage('dashboard')">
 
           <i>⌂</i>
-          <span>Dashboard</span>
+          <span>Beranda</span>
 
         </li>
 
       </ul>
 
 
-      <!-- MODUL BERITA ACARA -->
+      <!-- DOKUMEN OPERASIONAL -->
       <div class="sidebar-section-title">
-        BERITA ACARA
+        DOKUMEN OPERASIONAL
       </div>
 
       <ul class="sidebar-menu sidebar-module-menu">
@@ -488,7 +498,7 @@
                         onclick="openSidebarBA('keterangan')">
 
                   <i>▤</i>
-                  <span>BA Keterangan Pekerjaan</span>
+                  <span>BA Pekerjaan</span>
 
                 </button>
               </li>
@@ -583,7 +593,7 @@
                         onclick="openSidebarBA('form_retensi')">
 
                   <i>▤</i>
-                  <span>Form Retensi Opname Housing</span>
+                  <span>Form Retensi Housing</span>
 
                 </button>
               </li>
@@ -714,16 +724,85 @@
 
         </li>
 
-        <li class="sidebar-item"
-            data-page="pengaturan"
-            onclick="openPage('pengaturan')">
+       </ul>
 
-          <i>⚙</i>
-          <span>Pengaturan</span>
+          <!-- SISTEM & DUKUNGAN -->
 
-        </li>
+          <div class="sidebar-section-title">
+            SISTEM &amp; DUKUNGAN
+          </div>
 
-      </ul>
+          <ul class="sidebar-menu">
+
+            <!-- PENGATURAN -->
+
+            <li class="sidebar-item"
+                data-page="pengaturan"
+                onclick="openPage('pengaturan')">
+
+              <i>⚙</i>
+              <span>Pengaturan</span>
+
+            </li>
+
+
+            <!-- PANDUAN PENGGUNA -->
+
+            <li class="sidebar-item"
+                data-page="panduan"
+                onclick="openPage('panduan')">
+
+              <i>
+                <svg viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round">
+
+                  <path d="M12 7C8 4 4 5 2 6v14
+                          c4-2 7-1 10 1
+                          c3-2 6-3 10-1V6
+                          c-2-1-6-2-10 1z"/>
+                  <path d="M12 7v14"/>
+
+                </svg>
+              </i>
+
+              <span>Panduan Pengguna</span>
+
+            </li>
+
+
+            <!-- BANTUAN & FEEDBACK -->
+
+            <li class="sidebar-item"
+                data-page="bantuan"
+                onclick="openPage('bantuan')">
+
+              <i>
+                <svg viewBox="0 0 24 24"
+                    width="19"
+                    height="19"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round">
+
+                  <path d="M21 11.5a9 9 0 0 1-9 9
+                          c-1.5 0-3-.4-4.2-1
+                          L3 21l1.5-4.8
+                          A9 9 0 1 1 21 11.5z"/>
+
+                </svg>
+              </i>
+
+              <span>Bantuan &amp; Feedback</span>
+
+            </li>
+
+          </ul>
 
     </nav>
 
@@ -735,7 +814,6 @@
   <!-- ====================================================
        MAIN
   ===================================================== -->
-
   <main class="app-main">
 
 
@@ -1026,9 +1104,9 @@
 
       <div class="dashboard-hero-content">
 
-        <span class="dashboard-hero-label">
-          DASHBOARD BERITA ACARA
-        </span>
+      <span class="dashboard-hero-label">
+        DOCUMENT MANAGEMENT SYSTEM
+      </span>
 
         <h1>
           Selamat Datang,
@@ -1036,8 +1114,8 @@
         </h1>
 
         <p>
-          Kelola seluruh Berita Acara anda dengan
-          lebih mudah dan terorganisir.
+          Kelola seluruh dokumen operasional Anda
+          dengan lebih mudah, efisien, dan terorganisir.
         </p>
 
       </div>
@@ -1070,7 +1148,7 @@
             SYSTEM WORKFLOW
           </span>
 
-          <h2>Alur Proses Berita Acara</h2>
+          <h2>Alur Pengelolaan Dokumen</h2>
 
           <p>
             Proses terintegrasi pembuatan, validasi,
@@ -1569,8 +1647,8 @@
                 <rect x="14" y="14" width="7" height="7"/>
               </svg>
 
-              <strong>Dashboard</strong>
-              <small>Monitoring sistem</small>
+              <strong>Beranda</strong>
+              <small>Halaman utama</small>
 
             </button>
 
@@ -1624,7 +1702,7 @@
 
           <div>
             <span>QUICK ACCESS</span>
-            <strong>Pilih Jenis Berita Acara</strong>
+            <strong>Pilih Jenis Dokumen</strong>
             <small>
               Pilih jenis dokumen untuk langsung memulai
             </small>
@@ -4624,7 +4702,7 @@
           <div class="laporan-header">
 
             <div>
-              <h1>Laporan Berita Acara</h1>
+              <h1>Laporan Dokumen</h1>
 
               <p>
                 Rekapitulasi dan statistik dokumen
@@ -4654,7 +4732,7 @@
               </div>
 
               <div>
-                <span>Total Berita Acara</span>
+                <span>Total Dokumen</span>
                 <strong id="laporanTotalBA">0</strong>
               </div>
 
@@ -5264,7 +5342,7 @@
 
             <div>
               <h1>Master User</h1>
-              <p>Kelola pengguna yang dapat mengakses BA Generator.</p>
+              <p>Kelola pengguna yang dapat mengakses DMS.</p>
             </div>
 
             <button
@@ -5801,7 +5879,7 @@
         </h1>
 
         <p class="ba-page-description">
-          Kelola konfigurasi dan informasi BA Generator.
+          Kelola konfigurasi dan informasi DMS.
         </p>
 
       </div>
@@ -6058,6 +6136,196 @@
      END PENGATURAN SISTEM
 ================================================== -->
 
+<!-- =================================================
+     PANDUAN PENGGUNA
+================================================== -->
+
+<section id="page-panduan" class="app-page">
+
+  <div class="support-page-header">
+    <div>
+      <span>SISTEM &amp; DUKUNGAN</span>
+      <h1>Panduan Pengguna</h1>
+      <p>Pelajari cara menggunakan DMS.</p>
+    </div>
+  </div>
+
+  <div class="support-grid">
+
+    <div class="support-card">
+
+      <h2>Pembuatan Berita Acara</h2>
+
+      <ol class="support-steps">
+        <li>Pilih departemen Project atau Purchasing.</li>
+        <li>Pilih jenis Berita Acara.</li>
+        <li>Lengkapi seluruh data yang diperlukan.</li>
+        <li>Klik Generate untuk membuat dokumen.</li>
+        <li>Periksa hasil pada Preview Dokumen.</li>
+        <li>Klik Finalisasi untuk menyimpan dokumen.</li>
+      </ol>
+
+    </div>
+
+    <div class="support-card">
+
+      <h2>Pertanyaan Umum</h2>
+
+      <details class="support-faq">
+        <summary>Bagaimana cara menyimpan draft?</summary>
+        <p>
+          Klik Simpan Draft pada form.
+          Dokumen dapat dilanjutkan melalui menu Draft Saya.
+        </p>
+      </details>
+
+      <details class="support-faq">
+        <summary>Bagaimana cara mencetak dokumen?</summary>
+        <p>
+          Generate dokumen, periksa preview,
+          kemudian klik tombol Cetak.
+        </p>
+      </details>
+
+      <details class="support-faq">
+        <summary>Di mana dokumen final disimpan?</summary>
+        <p>
+          Dokumen yang berhasil difinalisasi
+          dapat diakses melalui menu Riwayat.
+        </p>
+      </details>
+
+      <details class="support-faq">
+        <summary>Bagaimana jika terjadi kendala?</summary>
+        <p>
+          Buka menu Bantuan &amp; Feedback
+          dan siapkan laporan kendala.
+        </p>
+      </details>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =================================================
+     BANTUAN & FEEDBACK
+================================================== -->
+
+<section id="page-bantuan" class="app-page">
+
+  <div class="support-page-header">
+    <div>
+      <span>SISTEM &amp; DUKUNGAN</span>
+      <h1>Bantuan &amp; Feedback</h1>
+      <p>Sampaikan kendala dan usulan pengembangan sistem.</p>
+    </div>
+  </div>
+
+  <div class="support-grid">
+
+    <div class="support-card">
+
+      <h2>Buat Laporan</h2>
+
+      <form id="supportFeedbackForm"
+            onsubmit="prepareSupportFeedback(event)">
+
+        <div class="support-field">
+
+          <label for="supportCategory">
+            Kategori Laporan
+          </label>
+
+          <select id="supportCategory" required>
+            <option value="">Pilih kategori</option>
+            <option>Bug / Error Sistem</option>
+            <option>Kendala Dokumen</option>
+            <option>Kendala Akses</option>
+            <option>Usulan Fitur</option>
+            <option>Feedback Tampilan</option>
+            <option>Lainnya</option>
+          </select>
+
+        </div>
+
+        <div class="support-field">
+
+          <label for="supportSubject">
+            Judul Laporan
+          </label>
+
+          <input id="supportSubject"
+                 type="text"
+                 placeholder="Ringkasan kendala..."
+                 maxlength="150"
+                 required>
+
+        </div>
+
+        <div class="support-field">
+
+          <label for="supportMessage">
+            Deskripsi
+          </label>
+
+          <textarea id="supportMessage"
+                    rows="5"
+                    maxlength="3000"
+                    placeholder="Jelaskan kendala atau saran Anda..."
+                    required></textarea>
+
+        </div>
+
+        <button type="submit" class="support-button">
+          Buat &amp; Salin Laporan
+        </button>
+
+        <p id="supportStatus" role="status"></p>
+
+        <textarea id="supportReport"
+                  rows="7"
+                  readonly
+                  hidden
+                  aria-label="Hasil laporan"></textarea>
+
+      </form>
+
+    </div>
+
+    <div class="support-card">
+
+      <h2>Pusat Bantuan</h2>
+
+      <div class="support-info">
+        <strong>Kendala Teknis</strong>
+        <p>Laporkan error, bug, atau fungsi yang tidak berjalan.</p>
+      </div>
+
+      <div class="support-info">
+        <strong>Pengembangan Sistem</strong>
+        <p>Ajukan fitur baru atau saran peningkatan tampilan.</p>
+      </div>
+
+      <div class="support-info">
+        <strong>Panduan Penggunaan</strong>
+        <p>Pelajari alur pembuatan dokumen dan penggunaan sistem.</p>
+
+        <button type="button"
+                class="support-button"
+                onclick="openPage('panduan')">
+          Buka Panduan
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
 
     </div>
 
@@ -6067,7 +6335,7 @@
     =================================================== -->
 
     <footer class="workspace-footer">
-      © 2026 BA Generator — Raja Sukses Propertindo. All rights reserved.
+      © 2026 DMS — Raja Sukses Propertindo. All rights reserved.
     </footer>
 
 
