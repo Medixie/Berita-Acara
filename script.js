@@ -7828,130 +7828,191 @@ function initJenisWatcher() {
 
 }
 
-
-/* =========================================================
-   13. PREVIEW ZOOM
-========================================================= */
+/* =====================================================
+   RESPONSIVE PREVIEW ZOOM ENGINE
+===================================================== */
 
 function applyPreviewZoom() {
 
-  const output =
-    document.getElementById("output");
+  const output = document.getElementById("output");
+  const panel = output?.closest(".preview-modern-body");
 
-  if (!output) return;
+  if (!output || !panel) return;
 
+  const mobile = window.matchMedia(
+    "screen and (max-width: 992px)"
+  ).matches;
 
-  /*
-    Zoom hanya untuk tampilan layar.
-    Ukuran dokumen tetap A4 210 x 297 mm.
-  */
+  const page = output.querySelector(".page");
 
-  output.style.transform =
-    `scale(${previewZoom})`;
+  /* MOBILE AUTO FIT */
 
-  output.style.transformOrigin =
-    "top center";
+  if (mobile && page) {
 
+    let frame = output.parentElement;
 
-  /*
-    Kompensasi ruang kosong yang muncul
-    akibat penggunaan transform scale.
-  */
+    if (frame.id !== "previewFitFrame") {
 
-  requestAnimationFrame(() => {
+      frame = document.createElement("div");
+      frame.id = "previewFitFrame";
 
-    const naturalHeight =
-      output.scrollHeight;
-
-
-    if (!naturalHeight) {
-
-      output.style.marginBottom =
-        "0px";
-
-      return;
+      output.before(frame);
+      frame.appendChild(output);
 
     }
 
+    const style = getComputedStyle(panel);
 
-    const visualHeight =
-      naturalHeight * previewZoom;
+    const availableWidth =
+      panel.clientWidth
+      - parseFloat(style.paddingLeft)
+      - parseFloat(style.paddingRight);
 
+    const width = output.offsetWidth;
+    const height = output.offsetHeight;
 
-    output.style.marginBottom =
-      `${visualHeight - naturalHeight}px`;
+    if (availableWidth <= 0 || !width || !height) return;
 
-  });
+    if (!previewManualZoom) {
+
+      previewZoom = Math.min(
+        1,
+        availableWidth / width
+      );
+
+    }
+
+    output.style.transformOrigin = "top left";
+    output.style.transform = `scale(${previewZoom})`;
+    output.style.marginBottom = "0";
+
+    frame.style.setProperty(
+      "--preview-width",
+      `${width * previewZoom}px`
+    );
+
+    frame.style.setProperty(
+      "--preview-height",
+      `${height * previewZoom}px`
+    );
+
+    return;
+
+  }
+
+  /* EMPTY PREVIEW */
+
+  if (mobile && !page) {
+
+    output.style.transform = "none";
+    output.style.marginBottom = "0";
+
+    return;
+
+  }
+
+  /* DESKTOP PREVIEW */
+
+  output.style.transformOrigin = "top center";
+  output.style.transform = `scale(${previewZoom})`;
+
+  const height = output.scrollHeight;
+
+  output.style.marginBottom =
+    `${height * previewZoom - height}px`;
 
 }
 
 
-/* =========================================================
-   14. ZOOM IN
-========================================================= */
+/* ZOOM IN */
 
 function previewZoomIn() {
 
-  previewZoom += 0.1;
+  previewManualZoom = true;
 
-
-  if (previewZoom > 1.4) {
-
-    previewZoom = 1.4;
-
-  }
-
-
-  previewZoom =
-    Math.round(
-      previewZoom * 10
-    ) / 10;
-
+  previewZoom = Math.min(
+    1.4,
+    previewZoom + 0.1
+  );
 
   applyPreviewZoom();
 
 }
 
 
-/* =========================================================
-   15. ZOOM OUT
-========================================================= */
+/* ZOOM OUT */
 
 function previewZoomOut() {
 
-  previewZoom -= 0.1;
+  previewManualZoom = true;
 
-
-  if (previewZoom < 0.5) {
-
-    previewZoom = 0.5;
-
-  }
-
-
-  previewZoom =
-    Math.round(
-      previewZoom * 10
-    ) / 10;
-
+  previewZoom = Math.max(
+    0.15,
+    previewZoom - 0.1
+  );
 
   applyPreviewZoom();
 
 }
 
 
-/* =========================================================
-   16. RESET ZOOM
-========================================================= */
+/* RESET — AUTO FIT */
 
 function previewZoomReset() {
 
+  previewManualZoom = false;
   previewZoom = 1;
 
   applyPreviewZoom();
 
 }
 
+
+/* AUTOMATIC MOBILE PREVIEW REFRESH */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const output = document.getElementById("output");
+  const panel = output?.closest(".preview-modern-body");
+
+  if (!output || !panel) return;
+
+  let pending = 0;
+
+  function refreshMobilePreview() {
+
+    if (!matchMedia(
+      "screen and (max-width: 992px)"
+    ).matches) return;
+
+    cancelAnimationFrame(pending);
+
+    pending = requestAnimationFrame(
+      applyPreviewZoom
+    );
+
+  }
+
+  new MutationObserver(refreshMobilePreview)
+    .observe(output, {
+      childList: true
+    });
+
+  let lastWidth = -1;
+
+  new ResizeObserver(() => {
+
+    if (panel.clientWidth === lastWidth) return;
+
+    lastWidth = panel.clientWidth;
+
+    refreshMobilePreview();
+
+  }).observe(panel);
+
+  refreshMobilePreview();
+
+});
 
 /* =========================================================
    17. SCROLL PREVIEW

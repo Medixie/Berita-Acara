@@ -4140,48 +4140,73 @@
 
                 <div class="preview-toolbar">
 
+                  <!-- ZOOM CONTROL -->
+                  <div class="preview-zoom-group">
 
-                  <button
-                    type="button"
-                    onclick="previewZoomOut()"
-                    title="Zoom Out"
-                  >
-                    −
-                  </button>
+                    <button type="button"
+                      onclick="previewZoomOut()"
+                      title="Perkecil"
+                      aria-label="Perkecil">
 
+                      <svg viewBox="0 0 24 24">
+                        <path d="M5 12h14"/>
+                      </svg>
 
-                  <button
-                    type="button"
-                    onclick="previewZoomIn()"
-                    title="Zoom In"
-                  >
-                    +
-                  </button>
+                    </button>
 
+                    <button type="button"
+                      onclick="previewZoomIn()"
+                      title="Perbesar"
+                      aria-label="Perbesar">
 
-                  <button
-                    type="button"
+                      <svg viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14"/>
+                      </svg>
+
+                    </button>
+
+                  </div>
+
+                  <!-- FIT DOCUMENT -->
+                  <button type="button"
+                    class="preview-fit-btn"
                     onclick="previewZoomReset()"
-                    title="Reset Zoom"
-                  >
-                    ⟳
+                    title="Sesuaikan ukuran dokumen"
+                    aria-label="Sesuaikan ukuran dokumen">
+
+                    <svg viewBox="0 0 24 24">
+                      <path d="M8 3H5a2 2 0 0 0-2 2v3
+                              M16 3h3a2 2 0 0 1 2 2v3
+                              M21 16v3a2 2 0 0 1-2 2h-3
+                              M8 21H5a2 2 0 0 1-2-2v-3"/>
+                    </svg>
+
                   </button>
 
-
-                  <button
-                    type="button"
+                  <!-- PRINT DOCUMENT -->
+                  <button type="button"
+                    class="preview-print-btn"
                     onclick="printBA()"
-                    title="Print"
-                  >
-                    ⎙
-                  </button>
+                    title="Cetak dokumen"
+                    aria-label="Cetak dokumen">
 
+                    <svg viewBox="0 0 24 24">
+                      <path d="M6 9V3h12v6
+                              M6 18H4a2 2 0 0 1-2-2v-5
+                              a2 2 0 0 1 2-2h16
+                              a2 2 0 0 1 2 2v5
+                              a2 2 0 0 1-2 2h-2"/>
+                      <rect x="6" y="14" width="12" height="8" rx="1"/>
+                      <path d="M17 11h1"/>
+                    </svg>
+
+                    <span>Cetak</span>
+
+                  </button>
 
                 </div>
 
-              </div>
-
-
+                </div> <!-- PENUTUP PREVIEW MODERN HEADER -->
 
               <div class="preview-modern-body">
 

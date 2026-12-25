@@ -49236,3 +49236,183 @@ html.ba-session-restoring.ba-silent-form-navigation
 #loadingOverlay {
   display: none !important;
 }
+
+/* =====================================================
+   MOBILE PREVIEW — AUTO FIT DOCUMENT
+===================================================== */
+
+#previewFitFrame {
+  display: contents;
+}
+
+@media screen and (max-width: 992px) {
+
+  .workspace-preview,
+  .preview-workspace-card,
+  .preview-modern-body {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .preview-modern-body {
+    padding: 12px;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+  }
+
+  #previewFitFrame:has(.page) {
+    display: block;
+    position: relative;
+    width: var(--preview-width, 100%);
+    height: var(--preview-height, 0px);
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  #previewFitFrame:has(.page) > #output.preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    min-width: 0;
+    max-width: none;
+    margin: 0 !important;
+    transition: none !important;
+  }
+
+}
+
+@media print {
+
+  #previewFitFrame {
+    display: contents !important;
+  }
+
+}
+
+/* =====================================================
+   PROFESSIONAL PREVIEW TOOLBAR
+===================================================== */
+
+.preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ZOOM GROUP */
+
+.preview-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  background: #f5f6f8;
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* BUTTON BASE */
+
+.preview-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: 36px;
+  height: 36px;
+  padding: 0;
+
+  border: 1px solid #dfe3e8;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #475569;
+
+  cursor: pointer;
+  transition: all .18s ease;
+}
+
+/* GROUP BUTTON */
+
+.preview-zoom-group button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.preview-zoom-group button + button {
+  border-left: 1px solid #dfe3e8;
+}
+
+/* ICON */
+
+.preview-toolbar svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* HOVER */
+
+.preview-toolbar button:hover {
+  background: #fceced;
+  color: #c41420;
+}
+
+/* PRINT BUTTON */
+
+.preview-toolbar .preview-print-btn {
+  width: auto;
+  padding: 0 12px;
+
+  background: #fff3f3;
+  border: 1px solid #edc5c7;
+  color: #c41420;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.preview-toolbar .preview-print-btn:hover {
+  background: #c41420;
+  color: #ffffff;
+}
+
+/* CLICK EFFECT */
+
+.preview-toolbar button:active {
+  transform: scale(.95);
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 768px) {
+
+  .preview-toolbar {
+    gap: 5px;
+  }
+
+  .preview-toolbar button {
+    width: 34px;
+    height: 34px;
+  }
+
+  .preview-toolbar .preview-print-btn {
+    width: 34px;
+    padding: 0;
+  }
+
+  .preview-print-btn span {
+    display: none;
+  }
+
+}
