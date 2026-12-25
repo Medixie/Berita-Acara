@@ -34,6 +34,12 @@
         "ba-session-restoring"
       );
 
+      if (sessionStorage.getItem("BA_PENDING_SIDEBAR_TYPE")) {
+        document.documentElement.classList.add(
+          "ba-silent-form-navigation"
+        );
+      }
+
     }
 
   } catch (error) {
@@ -421,223 +427,299 @@
 
     <nav class="sidebar-navigation">
 
-
+      <!-- MENU UTAMA -->
       <div class="sidebar-section-title">
         MENU UTAMA
       </div>
 
-
       <ul class="sidebar-menu">
 
+        <li class="sidebar-item"
+            data-page="dashboard"
+            onclick="openPage('dashboard')">
 
-        <!-- DASHBOARD -->
-
-        <li
-          class="sidebar-item"
-          data-page="dashboard"
-          onclick="openPage('dashboard')"
-        >
-
-          <i aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="9" rx="1.5"/>
-              <rect x="14" y="3" width="7" height="5" rx="1.5"/>
-              <rect x="14" y="12" width="7" height="9" rx="1.5"/>
-              <rect x="3" y="16" width="7" height="5" rx="1.5"/>
-            </svg>
-          </i>
-
-          <span>
-            Dashboard
-          </span>
-
-        </li>
-
-
-
-        <!-- BUAT BA -->
-
-        <li
-          class="sidebar-item active"
-          data-page="buatBA"
-          onclick="createNewBADraft()"
-        >
-
-          <i aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <path d="M14 2v6h6"/>
-              <path d="M12 11v7M8.5 14.5h7"/>
-            </svg>
-          </i>
-
-          <span>
-            Buat Berita Acara
-          </span>
-
-        </li>
-
-
-
-        <!-- DRAFT -->
-
-        <li
-          class="sidebar-item"
-          data-page="draft"
-          onclick="openPage('draft')"
-        >
-
-          <i aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v11H3z"/>
-              <path d="M3 11h18"/>
-            </svg>
-          </i>
-
-          <span>
-            Draft Saya
-          </span>
-
-        </li>
-
-
-
-        <!-- RIWAYAT -->
-
-        <li
-          class="sidebar-item"
-          data-page="riwayat"
-          onclick="openPage('riwayat')"
-        >
-
-          <i aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 1 9 9 9 9 0 0 1-6.4-2.6"/>
-              <path d="M3 5v7h7"/>
-              <path d="M12 7v5l4 2"/>
-            </svg>
-          </i>
-
-          <span>
-            Riwayat
-          </span>
-
-        </li>
-
-
-
-        <!-- LAPORAN -->
-
-        <li
-          class="sidebar-item"
-          data-page="laporan"
-          onclick="openPage('laporan')"
-        >
-
-          <i aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 3v18h18"/>
-              <path d="M8 16v-5M13 16V6M18 16v-8"/>
-            </svg>
-          </i>
-
-          <span>
-            Laporan
-          </span>
+          <i>⌂</i>
+          <span>Dashboard</span>
 
         </li>
 
       </ul>
 
 
+      <!-- MODUL BERITA ACARA -->
+      <div class="sidebar-section-title">
+        BERITA ACARA
+      </div>
+
+      <ul class="sidebar-menu sidebar-module-menu">
+
+        <!-- PROJECT -->
+        <li class="sidebar-module">
+
+          <details class="sidebar-group"
+                  id="sidebarProject">
+
+            <summary class="sidebar-item sidebar-group-toggle">
+
+              <i>▦</i>
+              <span>Project</span>
+              <small class="sidebar-chevron">⌄</small>
+
+            </summary>
+
+            <ul class="sidebar-submenu">
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="material"
+                        onclick="openSidebarBA('material')">
+
+                  <i>◇</i>
+                  <span>BA Pengajuan Material</span>
+
+                </button>
+              </li>
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="keterangan"
+                        onclick="openSidebarBA('keterangan')">
+
+                  <i>▤</i>
+                  <span>BA Keterangan Pekerjaan</span>
+
+                </button>
+              </li>
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="adendum"
+                        onclick="openSidebarBA('adendum')">
+
+                  <i>△</i>
+                  <span>BA Adendum</span>
+
+                </button>
+              </li>
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="biaya"
+                        onclick="openSidebarBA('biaya')">
+
+                  <i>▣</i>
+                  <span>BA Pengajuan Biaya</span>
+
+                </button>
+              </li>
+
+            </ul>
+
+          </details>
+
+        </li>
+
+
+        <!-- PURCHASING -->
+        <li class="sidebar-module">
+
+          <details class="sidebar-group"
+                  id="sidebarPurchasing">
+
+            <summary class="sidebar-item sidebar-group-toggle">
+
+              <i>▣</i>
+              <span>Purchasing</span>
+              <small class="sidebar-chevron">⌄</small>
+
+            </summary>
+
+            <ul class="sidebar-submenu">
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="urugan"
+                        onclick="openSidebarBA('urugan')">
+
+                  <i>△</i>
+                  <span>BA Urugan</span>
+
+                </button>
+              </li>
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="opname"
+                        onclick="openSidebarBA('opname')">
+
+                  <i>◎</i>
+                  <span>BA Opname Lapangan</span>
+
+                </button>
+              </li>
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="form_opname"
+                        onclick="openSidebarBA('form_opname')">
+
+                  <i>▤</i>
+                  <span>Form Opname Housing</span>
+
+                </button>
+              </li>
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="form_retensi"
+                        onclick="openSidebarBA('form_retensi')">
+
+                  <i>▤</i>
+                  <span>Form Retensi Opname Housing</span>
+
+                </button>
+              </li>
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="form_infra"
+                        onclick="openSidebarBA('form_infra')">
+
+                  <i>▦</i>
+                  <span>Form Opname Infra</span>
+
+                </button>
+              </li>
+
+            </ul>
+
+          </details>
+
+        </li>
+
+
+        <!-- AFTER SALES -->
+        <li class="sidebar-module">
+
+          <details class="sidebar-group"
+                  id="sidebarAfterSales">
+
+            <summary class="sidebar-item sidebar-group-toggle">
+
+              <i>⚒</i>
+              <span>After Sales</span>
+              <small class="sidebar-chevron">⌄</small>
+
+            </summary>
+
+            <ul class="sidebar-submenu">
+
+              <li class="sidebar-development">
+
+                <i>⚙</i>
+
+                <div>
+                  <strong>Dalam Pengembangan</strong>
+                  <small>Belum tersedia</small>
+                </div>
+
+              </li>
+
+            </ul>
+
+          </details>
+
+        </li>
+
+      </ul>
+
+
+      <!-- MANAJEMEN DOKUMEN -->
+      <div class="sidebar-section-title">
+        MANAJEMEN DOKUMEN
+      </div>
+
+      <ul class="sidebar-menu">
+
+        <li class="sidebar-item"
+            data-page="draft"
+            onclick="openPage('draft')">
+
+          <i>▤</i>
+          <span>Draft Saya</span>
+
+        </li>
+
+        <li class="sidebar-item"
+            data-page="riwayat"
+            onclick="openPage('riwayat')">
+
+          <i>◷</i>
+          <span>Riwayat</span>
+
+        </li>
+
+        <li class="sidebar-item"
+            data-page="laporan"
+            onclick="openPage('laporan')">
+
+          <i>▥</i>
+          <span>Laporan</span>
+
+        </li>
+
+      </ul>
+
 
       <!-- MASTER DATA -->
-
       <div class="sidebar-section-title sidebar-master-title">
         MASTER DATA
       </div>
 
-
       <ul class="sidebar-menu">
 
+        <li class="sidebar-item"
+            data-page="project"
+            onclick="openPage('project')">
 
-        <li
-          class="sidebar-item"
-          data-page="project"
-          onclick="openPage('project')"
-        >
-
-          <i aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="12" height="18" rx="1.5"/>
-              <path d="M15 9h6v12h-6M7 7h4M7 11h4M7 15h4M17 13h2M17 17h2"/>
-            </svg>
-          </i>
-
-          <span>
-            Project
-          </span>
+          <i>▦</i>
+          <span>Project</span>
 
         </li>
 
+        <li class="sidebar-item"
+            data-page="user"
+            onclick="openPage('user')">
 
-        <li
-          class="sidebar-item"
-          data-page="user"
-          onclick="openPage('user')"
-        >
-
-          <i aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="10" cy="7" r="4"/>
-              <path d="M2 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/>
-              <path d="M17 3a4 4 0 0 1 0 8M22 21v-2a6 6 0 0 0-3-5"/>
-            </svg>
-          </i>
-
-          <span>
-            User
-          </span>
+          <i>♙</i>
+          <span>User</span>
 
         </li>
 
-        <li
-          class="sidebar-item"
-          data-page="pihak"
-          onclick="openPage('pihak')"
-        >
+        <li class="sidebar-item"
+            data-page="pihak"
+            onclick="openPage('pihak')">
 
-          <i aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <circle cx="12" cy="9" r="3"/>
-              <path d="M6 18a6 6 0 0 1 12 0"/>
-            </svg>
-          </i>
-
-          <span>
-            Pihak
-          </span>
+          <i>♟</i>
+          <span>Pihak</span>
 
         </li>
 
+        <li class="sidebar-item"
+            data-page="pengaturan"
+            onclick="openPage('pengaturan')">
 
-        <li
-          class="sidebar-item"
-          data-page="pengaturan"
-          onclick="openPage('pengaturan')"
-        >
-
-          <i aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 3h4l1 3 3-1 2 3-2 3v2l2 3-2 3-3-1-1 3h-4l-1-3-3 1-2-3 2-3v-2L4 8l2-3 3 1z"/>
-              <circle cx="12" cy="12" r="3"/>
-            </svg>
-          </i>
-
-          <span>
-            Pengaturan
-          </span>
+          <i>⚙</i>
+          <span>Pengaturan</span>
 
         </li>
 
@@ -645,64 +727,6 @@
 
     </nav>
 
-
-
-    <!-- SIDEBAR BOTTOM -->
-
-    <div class="sidebar-bottom">
-
-
-      <div class="sidebar-user">
-
-        <div class="sidebar-avatar">
-          A
-        </div>
-
-
-        <div class="sidebar-user-info">
-
-          <strong>
-            Admin Project
-          </strong>
-
-          <span>
-            Administrator
-          </span>
-
-        </div>
-
-      </div>
-
-
-        <button
-          type="button"
-          class="sidebar-logout"
-          onclick="logout()"
-          title="Keluar dari sistem"
-        >
-
-          <span class="sidebar-logout-icon">
-
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path d="M10 17l5-5-5-5"/>
-              <path d="M15 12H3"/>
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-            </svg>
-
-          </span>
-
-          <span class="sidebar-logout-text">
-            Keluar
-          </span>
-
-        </button>
-
-      </button>
-
-    </div>
 
   </aside>
 
@@ -785,15 +809,7 @@
         <!-- BA ACTIONS -->
           <div class="topbar-ba-actions">
 
-            <!-- STATUS SISTEM -->
-
-            <div
-              id="draftStatus"
-              class="draft-status topbar-draft-status"
-            >
-              <span class="draft-status-icon">✓</span>
-              <span>Siap digunakan</span>
-            </div>
+     
 
 
             <!-- RESET FORM -->
@@ -896,34 +912,92 @@
         <div class="topbar-divider"></div>
 
 
-        <div class="topbar-user">
+        <!-- TOPBAR USER PROFILE -->
 
+        <div class="topbar-profile">
 
-          <div class="topbar-avatar">
-            A
-          </div>
+          <button
+            type="button"
+            class="topbar-user"
+            id="topbarProfileButton"
+            aria-label="Menu profil"
+            aria-controls="topbarProfileDropdown"
+            aria-expanded="false"
+          >
 
-
-          <div class="topbar-user-text">
-
-            <strong>
-              Admin Project
-            </strong>
-
-            <span>
-              Administrator
+            <span class="topbar-avatar">
+              A
             </span>
 
+            <span class="topbar-user-text">
+
+              <strong>Admin Project</strong>
+
+              <span>Administrator</span>
+
+            </span>
+
+            <span class="topbar-user-arrow">
+
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+
+                <path d="m6 9 6 6 6-6"/>
+
+              </svg>
+
+            </span>
+
+          </button>
+
+
+          <!-- PROFILE DROPDOWN -->
+
+          <div
+            id="topbarProfileDropdown"
+            class="topbar-profile-dropdown"
+            hidden
+          >
+
+            <button
+              type="button"
+              class="profile-logout-btn"
+              onclick="closeTopbarProfile(); logout();"
+            >
+
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+
+                <path d="M10 17l5-5-5-5"/>
+
+                <path d="M15 12H3"/>
+
+                <path d="M13 3h6a2 2 0 0 1 2 2v14
+                        a2 2 0 0 1-2 2h-6"/>
+
+              </svg>
+
+              <span>Keluar</span>
+
+            </button>
+
           </div>
 
-
-          <span class="topbar-user-arrow">
-            ▾
-          </span>
-
         </div>
-
-      </div>
 
     </header>
 
@@ -1892,6 +1966,24 @@
                     >
                       Jenis Berita Acara
                     </label>
+
+                    <!-- SELECTED DOCUMENT TYPE -->
+
+                      <div id="sidebarSelectedJenis" class="selected-ba-type">
+
+                        <div class="selected-ba-icon">✓</div>
+
+                        <div class="selected-ba-info">
+
+                          <small>Jenis Dokumen</small>
+
+                          <strong id="sidebarSelectedJenisName">
+                            Berita Acara
+                          </strong>
+
+                        </div>
+
+                      </div>
 
 
                     <select
@@ -5979,8 +6071,6 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
-
-<script src="script.js"></script>
 
 <!-- SCRIPT UTAMA -->
 

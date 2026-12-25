@@ -1104,38 +1104,29 @@ function getNamaJenisBA(jenis) {
 
   const nama = {
 
-    material:
-      "BA Material",
+    material: "BA Pengajuan Material",
 
-    keterangan:
-      "BA Keterangan",
+    keterangan: "BA Keterangan Pekerjaan",
 
-    adendum:
-      "BA Adendum",
+    adendum: "BA Adendum",
 
-    biaya:
-      "BA Pengajuan Biaya",
+    biaya: "BA Pengajuan Biaya",
 
-    urugan:
-      "BA Urugan",
+    urugan: "BA Urugan",
 
-    opname:
-      "BA Opname Lapangan",
+    opname: "BA Opname Lapangan",
 
-    form_opname:
-      "Form Opname",
+    form_opname: "Form Opname Housing",
 
-    form_retensi:
-      "Form Retensi Opname",
-    
-     form_infra:
-      "Form Infra"
+    form_retensi: "Form Retensi Opname Housing",
 
-    
+    form_infra: "Form Opname Infra"
 
   };
 
-  return nama[jenis] || "Berita Acara";
+  return Object.prototype.hasOwnProperty.call(nama, jenis)
+    ? nama[jenis]
+    : "Berita Acara";
 
 }
 
@@ -1989,7 +1980,7 @@ function escapeDraftValue(value) {
 
 }
 
-function loadDraft(id) {
+function loadDraft(id) { baFormDirty = true;
 
   const drafts = getAllDrafts();
 
@@ -2031,6 +2022,12 @@ function loadDraft(id) {
   if (typeof setJenisDropdown === "function") {
     setJenisDropdown(jenis);
   }
+
+  if (isValidSidebarBAType(jenis)) {
+
+  lockSidebarBAType(jenis);
+
+}
 
   if (typeof toggleJenis === "function") {
     toggleJenis();
@@ -2919,8 +2916,22 @@ function showToast(msg, type="danger"){
   const loginPage = document.getElementById("loginPage");
   const mainPage = document.getElementById("mainPage");
 
-  loginForm.addEventListener("submit", async function(e){
-    e.preventDefault();
+loginForm.addEventListener("submit", async function(e){
+
+  e.preventDefault();
+
+  const loginButton =
+    loginForm.querySelector(".login-submit");
+
+  if (loginButton?.disabled) return;
+
+  if (loginButton) {
+    loginButton.disabled = true;
+  }
+
+  showGlobalLoading("Memverifikasi akun...");
+
+  try {
 
     const user = document.getElementById("username").value;
     const pass = document.getElementById("password").value;
@@ -3055,52 +3066,68 @@ if (!loginUser) {
 }
 
 
-if (loginUser) {
+    if (loginUser) {
 
-  setCurrentBAUser(
-    loginUser
-  );
-
-  updateLoggedInUserUI();
-
-  let loading = document.getElementById("loadingOverlay");
-  loading.style.display = "flex";
-
-   setTimeout(() => {
+      setCurrentBAUser(loginUser);
 
       loginPage.style.display = "none";
       mainPage.style.display = "block";
 
-      // tampilkan sidebar
-      document.getElementById("sidebar").style.display = "block";
+      document.getElementById("sidebar")
+        .style.display = "block";
 
-      // update identitas user
       updateLoggedInUserUI();
 
-      // tampilkan draft panel
       showDraft();
 
-      // tutup loading terlebih dahulu
-      loading.style.display = "none";
-
-      // buka halaman dashboard
       openPage("dashboard");
+
+          document.querySelectorAll("#sidebar .sidebar-group")
+      .forEach(group => {
+
+        group.open = false;
+
+      });
 
       logActivityBA(
         "LOGIN",
         "Pengguna berhasil login."
       );
 
-      showToast("Login berhasil!", "success");
+      showToast(
+        "Login berhasil!",
+        "success"
+      );
 
-    }, 1000);
+    } else {
 
+      showToast(
+        "Username / Password salah!",
+        "#dc3545"
+      );
 
+    }
 
-} else {
-  showToast("Username / Password salah!", "#dc3545");
-}
-  });
+  } catch (error) {
+
+    console.error("LOGIN ERROR:", error);
+
+    showToast(
+      "Login tidak dapat diproses. Silakan coba kembali.",
+      "warning"
+    );
+
+  } finally {
+
+    hideGlobalLoading();
+
+    if (loginButton) {
+      loginButton.disabled = false;
+    }
+
+  }
+
+});
 
 const jenisSelect = document.getElementById("jenisSelect");
 if (jenisSelect) {
@@ -3119,6 +3146,7 @@ function logout(){
   sessionStorage.removeItem(CURRENT_USER_KEY);
   sessionStorage.removeItem("BA_REFRESH_MODE");
   sessionStorage.removeItem("BA_ACTIVE_PAGE");
+  sessionStorage.removeItem("BA_PENDING_SIDEBAR_TYPE");
 
   let loading = document.getElementById("loadingOverlay");
   loading.style.display = "flex";
@@ -6609,6 +6637,14 @@ if (!canAccessBAMenu(pageName)) {
 
   sessionStorage.setItem("BA_ACTIVE_PAGE", pageName);
 
+  /* TRACK BA FORM USAGE */
+
+if (pageName === "buatBA") {
+
+  window.baFormVisited = true;
+
+}
+
   /* RESET HALAMAN PENGATURAN */
 
   if (pageName === "pengaturan") {
@@ -6684,14 +6720,10 @@ if (!canAccessBAMenu(pageName)) {
      Scroll page ke atas
   ----------------------------------------- */
 
-  window.scrollTo({
-
-    top: 0,
-
-    behavior: "smooth"
-
-  });
-
+window.scrollTo({
+  top: 0,
+  behavior: "instant"
+});
 
   /* -----------------------------------------
      Tutup sidebar mobile
@@ -6928,64 +6960,82 @@ function getBAStepsAktif() {
 
   const jenis = getBAJenisStepper();
 
-  /*
-    STANDARD
-    1 Informasi
-    2 Isi BA
-    3 Pihak Terkait
-    4 Lampiran
-  */
+  const page =
+    document.getElementById("page-buatBA");
+
+  const jenisDipilih =
+    page?.classList.contains("sidebar-type-locked");
+
+
+  /* FORM HOUSING & INFRA */
+
   if (
-    jenis === "material" ||
-    jenis === "keterangan" ||
-    jenis === "adendum" ||
-    jenis === "biaya"
-  ) {
-    return [1, 2, 3, 4];
-  }
 
+    isJenisFormOpname(jenis) ||
 
-  /*
-    BA URUGAN
-    Hanya:
-    1 Informasi
-    2 Isi BA
-
-    Tidak ada:
-    - Pihak Terkait
-    - Lampiran
-  */
-  if (jenis === "urugan") {
-    return [1, 2];
-  }
-
-
-  /*
-    BA OPNAME LAPANGAN
-    1 Informasi
-    2 Isi BA
-    4 Lampiran khusus opname
-
-    Step 3 dilewati.
-  */
-  if (jenis === "opname") {
-    return [1, 2, 4];
-  }
-
-
-  /*
-    FORM OPNAME
-    Standalone
-  */
-  if (
-    jenis === "form_opname" ||
     isJenisFormInfra(jenis)
+
   ) {
+
     return [1];
+
   }
 
 
-  return [1, 2, 3, 4];
+  /* BA STANDARD */
+
+  if (
+
+    jenis === "material" ||
+
+    jenis === "keterangan" ||
+
+    jenis === "adendum" ||
+
+    jenis === "biaya"
+
+  ) {
+
+    return jenisDipilih
+
+      ? [2, 3, 4]
+
+      : [1, 2, 3, 4];
+
+  }
+
+
+  /* BA URUGAN */
+
+  if (jenis === "urugan") {
+
+    return jenisDipilih
+
+      ? [2]
+
+      : [1, 2];
+
+  }
+
+
+  /* BA OPNAME LAPANGAN */
+
+  if (jenis === "opname") {
+
+    return jenisDipilih
+
+      ? [2, 4]
+
+      : [1, 2, 4];
+
+  }
+
+
+  return jenisDipilih
+
+    ? [2, 3, 4]
+
+    : [1, 2, 3, 4];
 
 }
 
@@ -7001,6 +7051,20 @@ function showBAStep(stepNumber) {
 
   const activeSteps =
     getBAStepsAktif();
+
+/* SKIP INFORMATION STEP */
+
+if (
+
+  stepNumber === 1 &&
+
+  !activeSteps.includes(1)
+
+) {
+
+  stepNumber = activeSteps[0];
+
+}
 
     /* =====================================================
      FORM INFRA - SINGLE PROCESS
@@ -7131,6 +7195,18 @@ function showBAStep(stepNumber) {
       */
       step.style.display = "";
 
+      /* RENUMBER VISIBLE STEPPER */
+
+        const numberBadge =
+          step.querySelector(".ba-step-number");
+
+        if (numberBadge) {
+
+          numberBadge.textContent =
+            activeSteps.indexOf(number) + 1;
+
+        }
+
 
       step.classList.remove(
         "active",
@@ -7238,11 +7314,8 @@ function showBAStep(stepNumber) {
 
 
       window.scrollTo({
-
         top: top,
-
-        behavior: "smooth"
-
+        behavior: "instant"
       });
 
     }
@@ -9817,6 +9890,10 @@ function escapeDraftHTML(value) {
 
 function createNewBADraft() {
 
+  unlockSidebarBAType();
+
+sessionStorage.removeItem("BA_PENDING_SIDEBAR_TYPE");
+
   /* Lepaskan draft yang sedang diedit */
   activeDraftId = null;
 
@@ -10159,9 +10236,9 @@ function renderDraftList() {
 
         const judul =
           escapeDraftHTML(
-            draft.judul ||
-            getNamaJenisBA(
-              draft.jenis
+            getBADisplayTitle(
+              draft.jenis,
+              draft.judul
             )
           );
 
@@ -10202,7 +10279,7 @@ function renderDraftList() {
                   </span>
 
                   <span class="draft-type">
-                    ${jenis.toUpperCase()}
+                    ${escapeDraftHTML(getNamaJenisBA(draft.jenis))}
                   </span>
 
                 </div>
@@ -11845,9 +11922,9 @@ function renderRiwayat() {
 
         const judul =
           escapeRiwayatHTML(
-            record.judul ||
-            getRiwayatJenisName(
-              record.jenis
+            getBADisplayTitle(
+              record.jenis,
+              record.judul
             )
           );
 
@@ -12053,7 +12130,7 @@ function renderRiwayat() {
    LIHAT DOKUMEN DARI RIWAYAT
 ========================================================= */
 
-function viewBARecord(id) {
+function viewBARecord(id) { baFormDirty = true;
 
   /* =========================
      CARI RECORD
@@ -12477,33 +12554,17 @@ function getLaporanRecords() {
 
 function getLaporanJenisName(jenis) {
 
-  const names = {
+  if (jenis === "lainnya") {
 
-    material: "BA Material",
+    return "Lainnya";
 
-    keterangan: "BA Keterangan",
+  }
 
-    adendum: "BA Adendum",
+  const nama = getNamaJenisBA(jenis);
 
-    biaya: "BA Pengajuan Biaya",
-
-    urugan: "BA Urugan",
-
-    opname: "BA Opname Lapangan",
-
-    form_opname: "Form Opname",
-
-    form_retensi: "Form Retensi Opname",
-
-    form_infra: "Form Infra",
-
-    lainnya: "Lainnya"
-
-  };
-
-  return Object.prototype.hasOwnProperty.call(names, jenis)
-    ? names[jenis]
-    : String(jenis || "-");
+  return nama === "Berita Acara"
+    ? String(jenis || "-")
+    : nama;
 
 }
 
@@ -12725,8 +12786,10 @@ renderLaporanChartsBA(
 
             <strong>
               ${esc(
-                record.judul ||
-                getLaporanJenisName(record.jenis)
+                getBADisplayTitle(
+                  record.jenis,
+                  record.judul
+                )
               )}
             </strong>
 
@@ -16163,7 +16226,7 @@ function syncFormOpnameVisibility() {
   }
 
   box.style.display =
-    jenis === "form_opname"
+    isJenisFormOpname(jenis)
       ? "block"
       : "none";
 
@@ -19601,147 +19664,7 @@ if (document.readyState === "loading") {
 
 function openBAFromDashboard(jenis) {
 
-  const allowedJenis = [
-    "material",
-    "keterangan",
-    "adendum",
-    "biaya",
-    "urugan",
-    "opname",
-    "form_opname"
-  ];
-
-
-  if (!allowedJenis.includes(jenis)) {
-    return;
-  }
-
-
-  /* buka halaman Buat BA */
-  if (typeof openPage === "function") {
-
-    openPage("buatBA");
-
-  } else {
-
-    document
-      .querySelectorAll(".app-page")
-      .forEach(page => {
-        page.classList.remove("active");
-      });
-
-
-    document
-      .getElementById("page-buatBA")
-      ?.classList.add("active");
-
-  }
-
-
-  /* pilih jenis BA */
-  setTimeout(function () {
-
-    const jenisSelect =
-      document.getElementById(
-        "jenisSelect"
-      );
-
-
-    const jenisHidden =
-      document.getElementById(
-        "jenis"
-      );
-
-
-    if (jenisSelect) {
-
-      jenisSelect.value = jenis;
-
-
-      jenisSelect.dispatchEvent(
-        new Event(
-          "change",
-          {
-            bubbles: true
-          }
-        )
-      );
-
-
-      /* Select2 jika aktif */
-      if (
-        window.jQuery &&
-        window.jQuery.fn &&
-        window.jQuery.fn.select2
-      ) {
-
-        try {
-
-          window
-            .jQuery(jenisSelect)
-            .val(jenis)
-            .trigger("change");
-
-        } catch (error) {
-
-          console.warn(
-            "Dashboard Select2 sync:",
-            error
-          );
-
-        }
-
-      }
-
-    }
-
-
-    if (jenisHidden) {
-      jenisHidden.value = jenis;
-    }
-
-
-    /* ===============================================
-       FORM OPNAME
-    =============================================== */
-
-    if (
-      jenis === "form_opname" &&
-      typeof setupFormOpnameSingleProcess ===
-        "function"
-    ) {
-
-      setupFormOpnameSingleProcess();
-
-      return;
-
-    }
-
-
-    /* ===============================================
-       BA NORMAL
-    =============================================== */
-
-    if (
-      typeof showBAStep ===
-        "function"
-    ) {
-
-      showBAStep(1);
-
-    }
-
-
-    if (
-      typeof syncStepByJenis ===
-        "function"
-    ) {
-
-      syncStepByJenis();
-
-    }
-
-  }, 80);
+  return openSidebarBA(jenis);
 
 }
 
@@ -25223,11 +25146,6 @@ async function refreshFormBA() {
 
   if (!yakin) return;
 
-  // Tampilkan spinner sebelum halaman direfresh
-document.documentElement.classList.add(
-  "ba-session-restoring"
-);
-
   // Tandai refresh dari tombol BA
   sessionStorage.setItem("BA_REFRESH_MODE", "true");
 
@@ -25245,7 +25163,7 @@ document.documentElement.classList.add(
    REFRESH BROWSER TANPA LOGIN ULANG
 ========================================================= */
 
-window.addEventListener("load", function () {
+document.addEventListener("DOMContentLoaded", function () {
 
   let user;
 
@@ -25306,9 +25224,34 @@ window.addEventListener("load", function () {
 
 }
 
-  if (activePage === "buatBA") {
-    showBAStep(1);
-  }
+/* RESTORE SELECTED SIDEBAR FORM */
+
+const pendingSidebarType =
+  sessionStorage.getItem("BA_PENDING_SIDEBAR_TYPE");
+
+sessionStorage.removeItem("BA_PENDING_SIDEBAR_TYPE");
+
+
+if (
+
+  pendingSidebarType &&
+
+  isValidSidebarBAType(pendingSidebarType) &&
+
+  document.getElementById("page-buatBA")
+    ?.classList.contains("active") &&
+
+  canAccessBAMenu("buatBA")
+
+) {
+
+  applySidebarBAType(pendingSidebarType);
+
+} else if (activePage === "buatBA") {
+
+  showBAStep(1);
+
+}
 
   updateDraftStatus();
 
@@ -25344,11 +25287,18 @@ window.addEventListener("load", function () {
 
 window.addEventListener("load", function () {
 
+  sessionStorage.removeItem("BA_FORM_LOADING_START");
+
   document.documentElement.classList.remove(
-    "ba-session-restoring"
+
+    "ba-session-restoring",
+
+    "ba-silent-form-navigation"
+
   );
 
 }, { once: true });
+
 
 /* =========================================================
    ADMINISTRATOR ACCESS CONTROL
@@ -29553,5 +29503,1427 @@ function renderLaporanChartsBA(
     }
 
   );
+
+}
+
+/* =========================================================
+   SIDEBAR - DOCUMENT NAVIGATION ENGINE V2
+========================================================= */
+
+const SIDEBAR_BA_TYPES = {
+
+  material: "BA Pengajuan Material",
+
+  keterangan: "BA Keterangan Pekerjaan",
+
+  adendum: "BA Adendum",
+
+  biaya: "BA Pengajuan Biaya",
+
+  urugan: "BA Urugan",
+
+  opname: "BA Opname Lapangan",
+
+  form_opname: "Form Opname Housing",
+
+  form_retensi: "Form Retensi Opname Housing",
+
+  form_infra: "Form Opname Infra"
+
+};
+
+
+/* VALIDASI JENIS */
+
+function isValidSidebarBAType(jenis) {
+
+  return Object.prototype.hasOwnProperty.call(
+    SIDEBAR_BA_TYPES,
+    jenis
+  );
+
+}
+
+
+/* LOCK DOCUMENT TYPE */
+
+function lockSidebarBAType(jenis) {
+
+  if (!isValidSidebarBAType(jenis)) return;
+
+  const page =
+    document.getElementById("page-buatBA");
+
+  const title =
+    document.getElementById("sidebarSelectedJenisName");
+
+  page?.classList.add("sidebar-type-locked");
+
+  if (title) {
+
+    title.textContent = SIDEBAR_BA_TYPES[jenis];
+
+  }
+
+  document.dispatchEvent(
+    new Event("ba:jenis-changed")
+  );
+
+}
+
+
+/* UNLOCK DOCUMENT TYPE */
+
+function unlockSidebarBAType() {
+
+  document.getElementById("page-buatBA")
+    ?.classList.remove("sidebar-type-locked");
+
+}
+
+
+/* APPLY DOCUMENT TYPE */
+
+function applySidebarBAType(jenis) {
+
+  if (!isValidSidebarBAType(jenis)) return false;
+
+  const select =
+    document.getElementById("jenisSelect");
+
+  const hidden =
+    document.getElementById("jenis");
+
+  if (!select || !hidden) return false;
+
+  select.value = jenis;
+  hidden.value = jenis;
+
+  lockSidebarBAType(jenis);
+
+  select.dispatchEvent(
+    new Event("change", {
+      bubbles: true
+    })
+  );
+
+  if (window.jQuery && window.jQuery.fn.select2) {
+
+    window.jQuery(select)
+      .val(jenis)
+      .trigger("change.select2");
+
+  }
+
+  if (typeof showBAStep === "function") {
+    showBAStep(1);
+  }
+
+  return true;
+
+}
+
+
+/* =========================================================
+   MAIN NAVIGATION
+========================================================= */
+
+let sidebarBANavigating = false;
+let baFormDirty = false;
+
+const baEmptyPreviewHTML =
+  document.getElementById("output")?.innerHTML || "";
+
+function markBAFormDirty(event) {
+
+  if (!event.isTrusted ||
+      !(event.target instanceof Element)) return;
+
+  if (!document.getElementById("page-buatBA")
+      ?.classList.contains("active")) return;
+
+  if (
+    event.target.closest("#page-buatBA .workspace-form") ||
+    event.target.closest(
+      ".topbar-save-btn, .topbar-generate-btn, .btn-final-ba"
+    )
+  ) {
+    baFormDirty = true;
+  }
+
+}
+
+["input", "change", "click", "paste", "drop"]
+  .forEach(type => {
+    document.addEventListener(
+      type,
+      markBAFormDirty,
+      true
+    );
+  });
+
+function needsBAFullReset() {
+  return Boolean(
+    baFormDirty ||
+    activeDraftId ||
+    window.isViewingBARecord ||
+    window.activeBARecordId ||
+    filesArray.length ||
+    opnameFiles.length ||
+    uruganNotaFiles.length ||
+    uruganRitFiles.some(
+      files => Array.isArray(files) && files.length
+    )
+  );
+}
+
+async function openSidebarBA(jenis) {
+
+  if (!isValidSidebarBAType(jenis)) return;
+
+  if (sidebarBANavigating) return;
+
+
+  /* VALIDASI SESSION */
+
+  if (!sessionStorage.getItem(CURRENT_USER_KEY)) {
+
+    showToast("Sesi login tidak ditemukan.", "warning");
+    return;
+
+  }
+
+
+  /* VALIDASI ACCESS */
+
+  if (!canAccessBAMenu("buatBA")) {
+
+    showToast("Anda tidak memiliki akses.", "danger");
+    return;
+
+  }
+
+
+  const page =
+    document.getElementById("page-buatBA");
+
+  const currentJenis =
+    document.getElementById("jenis")?.value;
+
+
+  /* JIKA FORM YANG SAMA SEDANG DIBUKA */
+
+  if (
+
+    page?.classList.contains("active") &&
+
+    page?.classList.contains("sidebar-type-locked") &&
+
+    currentJenis === jenis
+
+  ) {
+
+    return;
+
+  }
+
+
+  sidebarBANavigating = true;
+
+  try {
+
+
+    /* FORM SEBELUMNYA SUDAH PERNAH DIBUKA */
+
+    if (window.baFormVisited && needsBAFullReset()) {
+
+      const yakin = await showConfirm({
+
+        title: "Buka Form Baru?",
+
+        message:
+          "Pastikan pekerjaan sebelumnya sudah disimpan. " +
+          "Isian yang belum disimpan akan dikosongkan.",
+
+        confirmText: "Buka Form",
+
+        type: "warning"
+
+      });
+
+      if (!yakin) return;
+
+
+      /* GUNAKAN RESET ENGINE YANG SUDAH ADA */
+
+      sessionStorage.setItem(
+        "BA_PENDING_SIDEBAR_TYPE",
+        jenis
+      );
+
+      sessionStorage.setItem(
+        "BA_REFRESH_MODE",
+        "true"
+      );
+
+
+      document.documentElement.classList.add(
+        "ba-session-restoring"
+      );
+
+      if (sessionStorage.getItem("BA_PENDING_SIDEBAR_TYPE")) {
+
+        document.documentElement.classList.add(
+          "ba-silent-form-navigation"
+        );
+
+      }
+
+
+      const url = new URL(window.location.href);
+
+      url.searchParams.set(
+        "_resetBA",
+        Date.now()
+      );
+
+      window.location.replace(url.toString());
+
+      return;
+
+    }
+
+
+    /* DIRECT FORM NAVIGATION */
+
+    const output = document.getElementById("output");
+
+    if (output) {
+      output.innerHTML = baEmptyPreviewHTML;
+    }
+
+    if (openPage("buatBA") === false) return;
+
+    applySidebarBAType(jenis);
+
+
+  } finally {
+
+    sidebarBANavigating = false;
+
+  }
+
+}
+
+/* =========================================================
+   PREMIUM SIDEBAR ICON SYSTEM
+========================================================= */
+
+function initPremiumSidebarIcons() {
+
+  const icons = {
+
+    dashboard: `
+      <rect x="3" y="3" width="7" height="7" rx="1"/>
+      <rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/>
+      <rect x="14" y="14" width="7" height="7" rx="1"/>
+    `,
+
+    project: `
+      <rect x="4" y="3" width="16" height="18" rx="2"/>
+      <path d="M9 21v-5h6v5"/>
+      <path d="M9 7h1M14 7h1M9 11h1M14 11h1"/>
+    `,
+
+    purchasing: `
+      <circle cx="9" cy="20" r="1"/>
+      <circle cx="18" cy="20" r="1"/>
+      <path d="M2 3h3l3 13h11l3-10H6"/>
+    `,
+
+    aftersales: `
+      <path d="M3 13v-2a9 9 0 0 1 18 0v2"/>
+      <rect x="3" y="12" width="4" height="6" rx="2"/>
+      <rect x="17" y="12" width="4" height="6" rx="2"/>
+      <path d="M19 18v2a2 2 0 0 1-2 2h-5"/>
+    `,
+
+    material: `
+      <path d="m12 3 9 5-9 5-9-5z"/>
+      <path d="M3 8v8l9 5 9-5V8"/>
+      <path d="M12 13v8"/>
+    `,
+
+    file: `
+      <path d="M14 2H6a2 2 0 0 0-2 2v16
+               a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <path d="M14 2v6h6"/>
+      <path d="M8 13h8M8 17h8"/>
+    `,
+
+    warning: `
+      <path d="M12 3 2 21h20L12 3z"/>
+      <path d="M12 9v5M12 17v1"/>
+    `,
+
+    wallet: `
+      <rect x="3" y="5" width="18" height="14" rx="2"/>
+      <path d="M3 10h18M15 15h3"/>
+    `,
+
+    truck: `
+      <rect x="2" y="5" width="13" height="12" rx="1"/>
+      <path d="M15 9h4l3 4v4h-7"/>
+      <circle cx="6" cy="18" r="2"/>
+      <circle cx="18" cy="18" r="2"/>
+    `,
+
+    clipboard: `
+      <rect x="5" y="4" width="14" height="18" rx="2"/>
+      <rect x="9" y="2" width="6" height="4" rx="1"/>
+      <path d="m9 14 2 2 4-5"/>
+    `,
+
+    spreadsheet: `
+      <rect x="4" y="3" width="16" height="18" rx="2"/>
+      <path d="M4 9h16M4 14h16M10 9v12"/>
+    `,
+
+    checkfile: `
+      <path d="M14 2H6a2 2 0 0 0-2 2v16
+               a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <path d="M14 2v6h6"/>
+      <path d="m8 15 3 3 5-6"/>
+    `,
+
+    construction: `
+      <path d="M4 18h16M7 18l3-14h4l3 14"/>
+      <path d="M9 10h6M8 14h8"/>
+    `,
+
+    history: `
+      <path d="M3 12a9 9 0 1 0 3-7"/>
+      <path d="M3 3v6h6M12 7v5l3 2"/>
+    `,
+
+    chart: `
+      <path d="M3 3v18h18M8 17v-5M13 17V7M18 17V4"/>
+    `,
+
+    user: `
+      <circle cx="12" cy="7" r="4"/>
+      <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+    `,
+
+    contact: `
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <circle cx="9" cy="10" r="2"/>
+      <path d="M5 16c1-3 7-3 8 0M15 9h3M15 13h3"/>
+    `,
+
+    settings: `
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3
+               M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+      <circle cx="12" cy="12" r="7"/>
+    `,
+
+    chevron: `
+      <path d="m6 9 6 6 6-6"/>
+    `
+
+  };
+
+
+  function setIcon(selector, iconName) {
+
+    document.querySelectorAll(selector).forEach(el => {
+
+      el.innerHTML = `
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          width="19"
+          height="19"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+
+          ${icons[iconName] || icons.file}
+
+        </svg>
+
+      `;
+
+    });
+
+  }
+
+
+  /* MENU UTAMA */
+
+  setIcon('#sidebar [data-page="dashboard"] > i', "dashboard");
+  setIcon('#sidebar [data-page="draft"] > i', "file");
+  setIcon('#sidebar [data-page="riwayat"] > i', "history");
+  setIcon('#sidebar [data-page="laporan"] > i', "chart");
+
+
+  /* DEPARTEMEN */
+
+  setIcon("#sidebarProject > summary > i", "project");
+  setIcon("#sidebarPurchasing > summary > i", "purchasing");
+  setIcon("#sidebarAfterSales > summary > i", "aftersales");
+
+
+  /* SUBMENU */
+
+  const jenisIcons = {
+
+    material: "material",
+    keterangan: "file",
+    adendum: "warning",
+    biaya: "wallet",
+    urugan: "truck",
+    opname: "clipboard",
+    form_opname: "spreadsheet",
+    form_retensi: "checkfile",
+    form_infra: "construction"
+
+  };
+
+  Object.entries(jenisIcons).forEach(([jenis, icon]) => {
+
+    setIcon(
+      '#sidebar [data-ba-type="' + jenis + '"] > i',
+      icon
+    );
+
+  });
+
+
+  /* MASTER DATA */
+
+  setIcon('#sidebar [data-page="project"] > i', "project");
+  setIcon('#sidebar [data-page="user"] > i', "user");
+  setIcon('#sidebar [data-page="pihak"] > i', "contact");
+  setIcon('#sidebar [data-page="pengaturan"] > i', "settings");
+
+  setIcon("#sidebar .sidebar-chevron", "chevron");
+
+}
+
+/* =========================================================
+   PREMIUM SIDEBAR INTERACTION
+========================================================= */
+
+function initPremiumSidebar() {
+
+  const sidebar = document.getElementById("sidebar");
+
+  if (!sidebar || sidebar.dataset.premiumReady === "true") {
+    return;
+  }
+
+  sidebar.dataset.premiumReady = "true";
+
+  initPremiumSidebarIcons();
+
+  const groups = sidebar.querySelectorAll(".sidebar-group");
+
+  /* DEFAULT - ALL SUBMENU CLOSED */
+
+groups.forEach(group => {
+
+  group.open = false;
+
+});
+
+
+  /* Hanya satu departemen terbuka */
+
+  groups.forEach(group => {
+
+    group.setAttribute("name", "ba-sidebar-department");
+
+    const summary = group.querySelector("summary");
+
+    summary?.addEventListener("click", function(e) {
+
+      if (
+        window.innerWidth > 768 &&
+        sidebar.classList.contains("collapsed")
+      ) {
+
+        e.preventDefault();
+
+        toggleSidebar();
+
+        group.open = true;
+
+      }
+
+    });
+
+  });
+
+
+  /* Sinkronisasi submenu aktif */
+
+  function syncSidebarActive() {
+
+  const page =
+    document.getElementById("page-buatBA");
+
+  const jenis =
+    document.getElementById("jenis")?.value;
+
+  const activePage =
+    sessionStorage.getItem("BA_ACTIVE_PAGE");
+
+
+  /* Pastikan benar-benar berada di halaman BA */
+
+  const isBA =
+
+    activePage === "buatBA" &&
+
+    page?.classList.contains("active");
+
+
+  /* SINKRONISASI SUBMENU */
+
+  sidebar.querySelectorAll(".sidebar-sub-item")
+    .forEach(item => {
+
+      const active =
+        isBA && item.dataset.baType === jenis;
+
+      item.classList.toggle("active", active);
+
+      if (active) {
+
+        item.setAttribute("aria-current", "page");
+
+      } else {
+
+        item.removeAttribute("aria-current");
+
+      }
+
+    });
+
+
+  /* SINKRONISASI DEPARTEMEN */
+
+  groups.forEach(group => {
+
+    const activeItem =
+      group.querySelector(".sidebar-sub-item.active");
+
+    group.classList.toggle(
+      "has-active",
+      !!activeItem
+    );
+
+
+    /* Jika bukan halaman BA, tutup seluruh submenu */
+
+    if (!isBA) {
+
+      group.open = false;
+
+      return;
+
+    }
+
+
+
+
+  });
+
+}
+
+
+  /* Perubahan jenis BA */
+
+  document.getElementById("jenisSelect")
+    ?.addEventListener("change", syncSidebarActive);
+
+    document.addEventListener(
+  "ba:jenis-changed",
+  syncSidebarActive
+);
+
+
+  /* Perubahan halaman */
+
+  const baPage =
+    document.getElementById("page-buatBA");
+
+  if (baPage) {
+
+    const observer = new MutationObserver(
+      syncSidebarActive
+    );
+
+    observer.observe(baPage, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+
+  }
+
+  syncSidebarActive();
+
+}
+
+
+/* INITIALIZATION */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initPremiumSidebar
+  );
+
+} else {
+
+  initPremiumSidebar();
+
+}
+
+/* =========================================================
+   DASHBOARD - DEPARTMENT QUICK ACCESS
+========================================================= */
+
+const BA_QUICK_GROUPS = [
+
+  {
+    title: "Project",
+
+    icon: "▦",
+
+    types: [
+
+      "material",
+      "keterangan",
+      "adendum",
+      "biaya"
+
+    ]
+  },
+
+  {
+    title: "Purchasing",
+
+    icon: "▣",
+
+    types: [
+
+      "urugan",
+      "opname",
+      "form_opname",
+      "form_retensi",
+      "form_infra"
+
+    ]
+  }
+
+];
+
+
+function initDepartmentQuickAccess() {
+
+  const quick =
+    document.querySelector("#page-dashboard .db3-quick");
+
+  if (!quick) return;
+
+  if (quick.dataset.departmentReady === "true") return;
+
+
+  const oldGrid =
+    quick.querySelector(".db3-quick-grid");
+
+  if (!oldGrid) return;
+
+
+  /* SIMPAN CARD EXISTING */
+
+  const oldCards = {};
+
+  oldGrid.querySelectorAll(".db3-quick-item")
+    .forEach(card => {
+
+      const action =
+        card.getAttribute("onclick") || "";
+
+      const match =
+        action.match(/openBAFromDashboard\('([^']+)'\)/);
+
+      if (match) {
+
+        oldCards[match[1]] = card;
+
+      }
+
+    });
+
+
+  /* CONTAINER BARU */
+
+  const container =
+    document.createElement("div");
+
+  container.className =
+    "db3-department-container";
+
+
+  /* BUILD DEPARTMENTS */
+
+  BA_QUICK_GROUPS.forEach(dept => {
+
+    const group =
+      document.createElement("section");
+
+    group.className =
+      "db3-quick-group";
+
+
+    const header =
+      document.createElement("div");
+
+    header.className =
+      "db3-quick-group-head";
+
+    header.innerHTML = `
+
+      <div class="db3-group-title">
+
+        <i>${dept.icon}</i>
+
+        <strong>${dept.title}</strong>
+
+      </div>
+
+      <small>${dept.types.length} Dokumen</small>
+
+    `;
+
+
+    const grid =
+      document.createElement("div");
+
+    grid.className =
+      "db3-quick-grid";
+
+
+    dept.types.forEach(jenis => {
+
+      let card = oldCards[jenis];
+
+
+      /* JIKA CARD BELUM ADA */
+
+      if (!card) {
+
+        card = document.createElement("button");
+
+        card.type = "button";
+
+        card.className =
+          jenis === "form_retensi"
+            ? "db3-quick-item q-purple"
+            : "db3-quick-item q-cyan";
+
+        card.innerHTML = `
+
+          <i>
+
+            <svg viewBox="0 0 24 24">
+
+              <path d="M6 3h9l4 4v14H6z"/>
+
+              <path d="M15 3v5h4"/>
+
+              <path d="M9 12h7M9 16h7"/>
+
+            </svg>
+
+          </i>
+
+          <span><strong></strong></span>
+
+          <b>›</b>
+
+        `;
+
+      }
+
+
+      /* UPDATE NAMA */
+
+      const label = card.querySelector("span");
+
+      if (label) {
+
+        const title =
+          document.createElement("strong");
+
+        title.textContent = getNamaJenisBA(jenis);
+
+        label.replaceChildren(title);
+
+      }
+
+
+      /* NAVIGASI */
+
+      card.removeAttribute("onclick");
+
+      card.onclick = function() {
+
+        openSidebarBA(jenis);
+
+      };
+
+
+      grid.appendChild(card);
+
+    });
+
+
+    group.appendChild(header);
+    group.appendChild(grid);
+
+    container.appendChild(group);
+
+  });
+
+
+  /* REPLACE EXISTING GRID */
+
+  oldGrid.replaceWith(container);
+
+
+  /* UPDATE JUMLAH DOKUMEN */
+
+  const count =
+    quick.querySelector(".db3-quick-head > b");
+
+  if (count) {
+
+    count.textContent = "9 JENIS BA";
+
+  }
+
+  quick.dataset.departmentReady = "true";
+
+}
+
+/* =========================================================
+   SYNCHRONIZE ALL BA TYPE OPTIONS
+========================================================= */
+
+function syncAllBATypeOptions() {
+
+  const selectIds = [
+
+    "jenisSelect",
+
+    "draftFilterJenis",
+
+    "riwayatFilterJenis",
+
+    "laporanFilterJenis"
+
+  ];
+
+
+  const jenisBA =
+    BA_QUICK_GROUPS.flatMap(group => group.types);
+
+
+  selectIds.forEach(id => {
+
+    const select =
+      document.getElementById(id);
+
+    if (!select) return;
+
+
+    const oldValue = select.value;
+
+
+    jenisBA.forEach(jenis => {
+
+      let option =
+        Array.from(select.options).find(
+
+          item => item.value === jenis
+
+        );
+
+
+      /* TAMBAHKAN JENIS YANG BELUM ADA */
+
+      if (!option) {
+
+        option = document.createElement("option");
+
+        option.value = jenis;
+
+        select.appendChild(option);
+
+      }
+
+
+      /* UPDATE NAMA */
+
+      option.textContent =
+        getNamaJenisBA(jenis);
+
+    });
+
+
+    /* PERTAHANKAN PILIHAN SEBELUMNYA */
+
+    select.value = oldValue;
+
+
+    /* SELECT2 SYNC */
+
+    if (
+      window.jQuery &&
+      window.jQuery.fn.select2 &&
+      window.jQuery(select).data("select2")
+    ) {
+
+      window.jQuery(select)
+        .trigger("change.select2");
+
+    }
+
+  });
+
+}
+
+
+/* =========================================================
+   INITIALIZATION - TAHAP 4
+========================================================= */
+
+function initBAModuleV4() {
+
+  syncAllBATypeOptions();
+
+  initDepartmentQuickAccess();
+
+}
+
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initBAModuleV4
+  );
+
+} else {
+
+  initBAModuleV4();
+
+}
+
+/* =========================================================
+   LEGACY DOCUMENT DISPLAY NAME
+========================================================= */
+
+function getBADisplayTitle(jenis, judul) {
+
+  const oldNames = {
+
+    material: "BA Material",
+
+    keterangan: "BA Keterangan",
+
+    opname: "BA Opname",
+
+    form_opname: "Form Opname",
+
+    form_retensi: "Form Retensi Opname",
+
+    form_infra: "Form Infra"
+
+  };
+
+
+  const title =
+    String(judul || "").trim();
+
+
+  if (
+
+    !title ||
+
+    title.toLowerCase() ===
+      String(oldNames[jenis] || "").toLowerCase()
+
+  ) {
+
+    return getNamaJenisBA(jenis);
+
+  }
+
+
+  /* PERTAHANKAN JUDUL KHUSUS */
+
+  return title;
+
+}
+
+/* =========================================================
+   TOPBAR PROFILE DROPDOWN
+========================================================= */
+
+function closeTopbarProfile() {
+
+  const button =
+    document.getElementById("topbarProfileButton");
+
+  const dropdown =
+    document.getElementById("topbarProfileDropdown");
+
+  if (dropdown) {
+
+    dropdown.hidden = true;
+
+  }
+
+  button?.setAttribute("aria-expanded", "false");
+
+}
+
+
+function initTopbarProfile() {
+
+  const button =
+    document.getElementById("topbarProfileButton");
+
+  const dropdown =
+    document.getElementById("topbarProfileDropdown");
+
+  if (!button || !dropdown) return;
+
+  if (button.dataset.profileReady === "true") return;
+
+  button.dataset.profileReady = "true";
+
+
+  /* OPEN / CLOSE DROPDOWN */
+
+  button.addEventListener("click", function() {
+
+    dropdown.hidden = !dropdown.hidden;
+
+    button.setAttribute(
+      "aria-expanded",
+      String(!dropdown.hidden)
+    );
+
+  });
+
+
+  /* CLOSE WHEN CLICK OUTSIDE */
+
+  document.addEventListener("click", function(e) {
+
+    if (
+
+      !button.contains(e.target) &&
+
+      !dropdown.contains(e.target)
+
+    ) {
+
+      closeTopbarProfile();
+
+    }
+
+  });
+
+
+  /* CLOSE WITH ESCAPE */
+
+  document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape" && !dropdown.hidden) {
+
+      closeTopbarProfile();
+
+      button.focus();
+
+    }
+
+  });
+
+}
+
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initTopbarProfile
+  );
+
+} else {
+
+  initTopbarProfile();
+
+}
+
+/* =========================================================
+   CONTEXTUAL TOPBAR - SMART ACTION SYSTEM
+========================================================= */
+
+function initContextualTopbar() {
+
+  const topbar =
+    document.querySelector("#mainPage .topbar");
+
+  const left =
+    topbar?.querySelector(".topbar-left");
+
+  const actions =
+    topbar?.querySelector(".topbar-ba-actions");
+
+  const status =
+    document.getElementById("draftStatus");
+
+  const baPage =
+    document.getElementById("page-buatBA");
+
+
+  if (!topbar || !left || !actions || !baPage) return;
+
+  if (topbar.dataset.contextReady === "true") return;
+
+  topbar.dataset.contextReady = "true";
+
+
+  /* =====================================================
+     CREATE DOCUMENT CONTEXT
+  ===================================================== */
+
+  const context =
+    document.createElement("div");
+
+  context.className = "topbar-document-context";
+
+  context.innerHTML = `
+
+    <strong id="topbarDocumentTitle">
+      Berita Acara
+    </strong>
+
+  `;
+
+
+  /* PINDAHKAN STATUS DI BAWAH JUDUL */
+
+  if (status) {
+
+    context.appendChild(status);
+
+  }
+
+  left.appendChild(context);
+
+
+  /* =====================================================
+     COMPACT RESET BUTTON
+  ===================================================== */
+
+  const resetButton = actions.querySelector(
+
+    '.topbar-reset-btn, [onclick*="refreshFormBA"]'
+
+  );
+
+
+  if (resetButton) {
+
+    resetButton.classList.add("topbar-compact-reset");
+
+    resetButton.title = "Reset Form";
+
+    resetButton.setAttribute("aria-label", "Reset Form");
+
+    resetButton.innerHTML = `
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+        <path d="M3 12a9 9 0 1 1 3 7"/>
+
+        <path d="M3 5v7h7"/>
+
+      </svg>
+
+    `;
+
+  }
+
+
+  /* =====================================================
+     COMPACT SAVE DRAFT
+  ===================================================== */
+
+  const draftButton = actions.querySelector(
+
+    '.topbar-save-btn, [onclick*="saveDraft"]'
+
+  );
+
+
+  if (draftButton) {
+
+    draftButton.title = "Simpan Draft";
+
+    draftButton.setAttribute("aria-label", "Simpan Draft");
+
+    draftButton.innerHTML = `
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+        <path d="M5 3h12l4 4v14H3V3z"/>
+
+        <path d="M7 3v7h10V3"/>
+
+        <path d="M7 21v-7h10v7"/>
+
+      </svg>
+
+      <span>Draft</span>
+
+    `;
+
+  }
+
+
+  /* =====================================================
+     SYNC TOPBAR BY ACTIVE PAGE
+  ===================================================== */
+
+  function syncContextualTopbar() {
+
+    const isBA =
+      baPage.classList.contains("active");
+
+
+    topbar.classList.toggle(
+      "is-ba-context",
+      isBA
+    );
+
+
+    context.hidden = !isBA;
+
+    actions.hidden = !isBA;
+
+
+    if (isBA) {
+
+      const jenis =
+
+        document.getElementById("jenisSelect")?.value ||
+
+        document.getElementById("jenis")?.value;
+
+
+      const title =
+        document.getElementById("topbarDocumentTitle");
+
+
+      if (title) {
+
+        const nama =
+          getNamaJenisBA(jenis);
+
+        title.textContent = nama;
+
+        title.title = nama;
+
+      }
+
+    }
+
+  }
+
+
+  /* MONITOR PAGE NAVIGATION */
+
+  const observer = new MutationObserver(
+    syncContextualTopbar
+  );
+
+  observer.observe(baPage, {
+
+    attributes: true,
+
+    attributeFilter: ["class"]
+
+  });
+
+
+  /* MONITOR DOCUMENT TYPE */
+
+  document.getElementById("jenisSelect")
+    ?.addEventListener(
+      "change",
+      syncContextualTopbar
+    );
+
+
+  document.addEventListener(
+    "ba:jenis-changed",
+    syncContextualTopbar
+  );
+
+
+  syncContextualTopbar();
+
+}
+
+
+/* INITIALIZATION */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initContextualTopbar
+  );
+
+} else {
+
+  initContextualTopbar();
 
 }
