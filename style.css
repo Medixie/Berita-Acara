@@ -49672,3 +49672,941 @@ html.ba-session-restoring.ba-silent-form-navigation
   letter-spacing: 1px;
   color: #64748b;
 }
+
+/* =====================================================
+   BA LEMBUR PEKERJAAN
+===================================================== */
+
+.lembur-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.lembur-field {
+  min-width: 0;
+}
+
+.lembur-field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.lembur-field .form-control {
+  width: 100%;
+  min-height: 40px;
+  font-size: 13px;
+}
+
+/* DURASI OTOMATIS */
+
+.lembur-readonly {
+  background: #edf8f2 !important;
+  border-color: #c2e5d1 !important;
+  color: #16835d !important;
+  font-weight: 600;
+}
+
+/* PERSONEL */
+
+.lembur-personel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lembur-personel-badge {
+  background: #fdf0f1;
+  color: #b41520;
+  border: 1px solid #f1cdd0;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#lemburPersonelTable th {
+  background: #f3f5f7;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#lemburPersonelTable td {
+  vertical-align: middle;
+}
+
+#lemburPersonelTable input {
+  min-width: 110px;
+  font-size: 12px;
+}
+
+#lemburKeperluan {
+  resize: vertical;
+  min-height: 100px;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media screen and (max-width: 480px) {
+
+  .lembur-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+}
+
+/* =====================================================
+   BA LEMBUR — DOKUMENTASI
+===================================================== */
+
+.lembur-foto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.lembur-foto-card {
+  min-width: 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #dfe3e8;
+  border-radius: 10px;
+}
+
+.lembur-foto-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.lembur-foto-heading span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.lembur-foto-heading small {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #fdf0f1;
+  color: #b41520;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.lembur-foto-card:last-child
+.lembur-foto-heading small {
+  background: #eaf7ef;
+  color: #16835d;
+}
+
+.lembur-foto-preview {
+  aspect-ratio: 4 / 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f4f6f8;
+  border: 1px dashed #ccd3db;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.lembur-foto-preview span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.lembur-foto-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lembur-foto-preview [hidden] {
+  display: none !important;
+}
+
+.lembur-foto-remove {
+  width: 100%;
+  background: #fff5f5;
+  color: #b41520;
+  border: 1px solid #efcaca;
+  border-radius: 6px;
+  padding: 8px;
+  margin-top: 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 600px) {
+
+  .lembur-foto-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =========================================================
+   BA LEMBUR - DOCUMENT PREVIEW
+========================================================= */
+
+#output .page.ba-lembur-page {
+
+  padding: 12mm 12mm 22mm !important;
+
+  font-family: "Times New Roman", serif !important;
+
+  font-size: 11pt !important;
+
+  line-height: 1.35 !important;
+
+}
+
+
+/* ISI DOKUMEN */
+
+#output .lembur-document {
+
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  color: #222;
+
+}
+
+#output .lembur-document > * {
+
+  flex-shrink: 0;
+
+}
+
+#output .lembur-document h5 {
+
+  font-size: 11pt !important;
+  font-weight: bold !important;
+
+  margin: 4mm 0 2mm !important;
+
+}
+
+#output .lembur-paragraph {
+
+  font-size: 11pt !important;
+
+  line-height: 1.4 !important;
+
+  text-align: justify;
+
+  overflow-wrap: anywhere;
+
+  margin: 0 0 2mm !important;
+
+}
+
+
+/* RINCIAN - 2 KOLOM */
+
+#output .lembur-detail-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 8mm;
+
+}
+
+#output .lembur-detail-grid > div {
+
+  min-width: 0;
+
+}
+
+#output .lembur-detail-row {
+
+  display: grid;
+
+  grid-template-columns: 27mm 3mm minmax(0, 1fr);
+
+  align-items: start;
+
+  padding: 1.2mm 0;
+
+  font-size: 10.5pt !important;
+
+  border-bottom: 1px solid #eeeeee;
+
+}
+
+#output .lembur-detail-row span {
+
+  overflow-wrap: anywhere;
+
+}
+
+#output .lembur-detail-row span:first-child {
+
+  font-weight: 600;
+
+}
+
+
+/* TABEL PERSONEL */
+
+#output .lembur-personel-preview {
+
+  width: 100%;
+
+  border-collapse: collapse;
+
+  table-layout: fixed;
+
+  font-size: 10.5pt !important;
+
+  margin: 0 0 2mm !important;
+
+}
+
+#output .lembur-personel-preview th,
+#output .lembur-personel-preview td {
+
+  border: 1px solid #555 !important;
+
+  padding: 1.5mm 2.5mm !important;
+
+  vertical-align: middle;
+
+  overflow-wrap: anywhere;
+
+}
+
+#output .lembur-personel-preview th {
+
+  background: #f3f3f3 !important;
+
+  font-weight: bold;
+
+  text-align: center;
+
+}
+
+#output .lembur-personel-preview th:first-child,
+#output .lembur-personel-preview td:first-child {
+
+  width: 10%;
+
+  text-align: center;
+
+}
+
+#output .lembur-personel-preview th:nth-child(2) {
+
+  width: 50%;
+
+}
+
+
+/* PENUTUP */
+
+#output .lembur-penutup {
+
+  margin-top: 3mm !important;
+
+}
+
+
+/* TANDA TANGAN */
+
+#output .ba-lembur-page .ttd-container {
+
+  margin-top: auto !important;
+
+  margin-bottom: 2mm !important;
+
+  padding-top: 5mm !important;
+
+}
+
+
+/* =========================================================
+   HALAMAN 2 - LAMPIRAN FOTO
+========================================================= */
+
+#output .lembur-photo-grid {
+
+  flex: 1;
+
+  min-height: 0;
+
+  display: grid;
+
+  grid-template-columns: 1fr;
+
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+
+  gap: 6mm;
+
+}
+
+#output .lembur-photo-item {
+
+  display: grid;
+
+  grid-template-rows: minmax(0, 1fr) auto;
+
+  min-height: 0;
+
+  margin: 0;
+
+  padding: 2mm;
+
+  border: 1px solid #ddd;
+
+  box-sizing: border-box;
+
+}
+
+#output .lembur-photo-item img {
+
+  display: block;
+
+  width: 100% !important;
+
+  height: 100% !important;
+
+  min-height: 0;
+
+  max-height: 95mm;
+
+  object-fit: contain !important;
+
+  object-position: center;
+
+}
+
+#output .lembur-photo-item figcaption {
+
+  padding-top: 2mm;
+
+  text-align: center;
+
+  font-size: 10pt;
+
+}
+
+#output .lembur-photo-item figcaption span {
+
+  display: block;
+
+  margin-top: 1mm;
+
+}
+
+
+/* =========================================================
+   PRINT BA LEMBUR - A4
+========================================================= */
+
+@media print {
+
+  #output .page.ba-lembur-page {
+
+    width: 210mm !important;
+    height: 297mm !important;
+
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+
+    padding: 12mm 12mm 22mm !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    margin: 0 !important;
+
+    box-shadow: none !important;
+    border: none !important;
+
+    transform: none !important;
+
+    page-break-before: auto !important;
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+
+    break-before: auto !important;
+    break-after: page !important;
+    break-inside: avoid !important;
+
+  }
+
+  #output .page.ba-lembur-page:last-child {
+
+    page-break-after: auto !important;
+
+    break-after: auto !important;
+
+  }
+
+  #output .lembur-photo-item {
+
+    break-inside: avoid !important;
+
+    page-break-inside: avoid !important;
+
+  }
+
+}
+
+/* =========================================================
+   BA LEMBUR - LAMPIRAN PENDUKUNG UI
+========================================================= */
+
+#lemburLampiranTambahan {
+
+  margin-top: 22px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e5e7eb;
+
+}
+
+
+/* HEADER */
+
+.lembur-lampiran-header {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+
+}
+
+.lembur-lampiran-header strong {
+
+  display: block;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #253041;
+
+}
+
+.lembur-lampiran-header small {
+
+  display: block;
+
+  font-size: 11px;
+
+  color: #87909e;
+
+  margin-top: 3px;
+
+}
+
+.lembur-optional {
+
+  padding: 4px 9px;
+
+  background: #f3f4f6;
+
+  color: #697386;
+
+  border-radius: 5px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+}
+
+
+/* AREA UPLOAD */
+
+.lembur-upload-area {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 25px 16px;
+
+  background: #fafbfc;
+
+  border: 1px dashed #cbd1d9;
+
+  border-radius: 10px;
+
+  text-align: center;
+
+  transition: background .2s, border-color .2s;
+
+}
+
+.lembur-upload-area:hover {
+
+  background: #fffafa;
+
+  border-color: #d71920;
+
+}
+
+.lembur-upload-icon {
+
+  color: #d71920;
+
+  font-size: 30px;
+
+}
+
+.lembur-upload-area strong {
+
+  color: #374151;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+}
+
+.lembur-upload-area small {
+
+  color: #8a93a0;
+
+  font-size: 11px;
+
+}
+
+#lemburSistemFile {
+
+  display: none !important;
+
+}
+
+
+/* BUTTON */
+
+.lembur-upload-button {
+
+  margin-top: 5px;
+
+  padding: 9px 16px;
+
+  color: #ffffff;
+
+  background: #d71920;
+
+  border: none;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+}
+
+.lembur-upload-button:hover {
+
+  background: #b51218;
+
+}
+
+
+/* JUMLAH LAMPIRAN */
+
+.lembur-lampiran-count {
+
+  font-size: 11px;
+
+  color: #87909e;
+
+  margin-top: 12px;
+
+}
+
+
+/* PREVIEW GRID */
+
+.lembur-sistem-preview {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-top: 12px;
+
+}
+
+.lembur-sistem-card {
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #e1e4e8;
+
+  border-radius: 8px;
+
+  background: #ffffff;
+
+}
+
+.lembur-sistem-img {
+
+  height: 145px;
+
+  position: relative;
+
+  background: #f4f5f7;
+
+}
+
+.lembur-sistem-img img {
+
+  width: 100%;
+
+  height: 100%;
+
+  padding: 6px;
+
+  object-fit: contain;
+
+}
+
+.lembur-sistem-delete {
+
+  position: absolute;
+
+  top: 7px;
+
+  right: 7px;
+
+  width: 25px;
+
+  height: 25px;
+
+  background: #d71920;
+
+  color: #ffffff;
+
+  border: none;
+
+  border-radius: 6px;
+
+  font-size: 17px;
+
+  cursor: pointer;
+
+}
+
+.lembur-sistem-info {
+
+  padding: 10px;
+
+}
+
+.lembur-sistem-info strong {
+
+  display: block;
+
+  color: #374151;
+
+  font-size: 11px;
+
+}
+
+.lembur-sistem-info small {
+
+  display: block;
+
+  color: #8b95a1;
+
+  font-size: 10px;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+
+}
+
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 768px) {
+
+  .lembur-sistem-preview {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+  .lembur-sistem-img {
+
+    height: 120px;
+
+  }
+
+}
+
+
+/* =========================================================
+   PREVIEW & PRINT LAMPIRAN PENDUKUNG A4
+========================================================= */
+
+#output .lembur-photo-grid-sistem {
+
+  grid-template-rows: minmax(0, 1fr) !important;
+
+}
+
+#output .ba-lembur-sistem .lembur-photo-item img {
+
+  width: 100% !important;
+
+  height: 100% !important;
+
+  max-height: none !important;
+
+  object-fit: contain !important;
+
+}
+
+/* =========================================================
+   BA LEMBUR - ADAPTIVE PHOTO DOCUMENT
+========================================================= */
+
+#output .lembur-sistem-adaptif {
+
+  display: flex !important;
+
+  flex-direction: column !important;
+
+  gap: 5mm;
+
+  width: 100%;
+
+  min-height: 0;
+
+}
+
+
+/* BARIS FOTO */
+
+#output .lembur-adaptive-row {
+
+  display: flex !important;
+
+  flex-direction: row !important;
+
+  justify-content: center;
+
+  align-items: flex-start;
+
+  gap: 5mm;
+
+  flex-shrink: 0;
+
+  break-inside: avoid !important;
+
+  page-break-inside: avoid !important;
+
+}
+
+
+/* CARD FOTO */
+
+#output .lembur-adaptive-item {
+
+  width: var(--foto-width) !important;
+
+  max-width: 100% !important;
+
+  flex-shrink: 0;
+
+  margin: 0 !important;
+
+  padding: 0 !important;
+
+  text-align: center;
+
+  box-sizing: border-box;
+
+}
+
+
+/* GAMBAR */
+
+#output .lembur-adaptive-item img {
+
+  display: block !important;
+
+  width: 100% !important;
+
+  height: var(--foto-height) !important;
+
+  max-width: 100% !important;
+
+  max-height: none !important;
+
+  object-fit: contain !important;
+
+  object-position: center;
+
+}
+
+
+/* CAPTION */
+
+#output .lembur-adaptive-item figcaption {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  height: 8mm;
+
+  margin: 0 !important;
+
+  padding: 0 !important;
+
+  font-size: 10pt !important;
+
+  font-weight: bold;
+
+  text-align: center;
+
+}

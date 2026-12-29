@@ -1112,6 +1112,8 @@ function getNamaJenisBA(jenis) {
 
     biaya: "BA Pengajuan Biaya",
 
+    lembur: "BA Lembur Pekerjaan",
+
     urugan: "BA Urugan",
 
     opname: "BA Opname Lapangan",
@@ -1421,6 +1423,12 @@ const getSelectValue = (id) => {
 
   };
 
+  data.nomorBA = nomorBAAktif;
+
+  data.nomorBiaya = getValue("nomorBiaya");
+
+  data.nomorUrugan = getValue("nomorUrugan");
+
 
   return data;
 
@@ -1607,6 +1615,14 @@ function restoreOpnameDraft(opname) {
 ========================================================= */
 
 async function saveDraft() {
+
+  if (getValue("jenis") === "lembur") {
+
+  alert("Penyimpanan draft BA Lembur belum diaktifkan.");
+
+  return;
+
+}
 
   const data =
     collectDraftData();
@@ -1992,6 +2008,21 @@ function loadDraft(id) { baFormDirty = true;
   }
 
   const data = draft.data || {};
+
+  nomorBAAktif = data.nomorBA || "";
+
+  nomorBAArsipLama =
+    id === "__RIWAYAT_PREVIEW__";
+
+  setDraftValue(
+    "nomorBiaya",
+    data.nomorBiaya || ""
+  );
+
+  setDraftValue(
+    "nomorUrugan",
+    data.nomorUrugan || ""
+  );
 
   // tandai bahwa kita sedang edit draft ini
   activeDraftId = draft.id;
@@ -3263,6 +3294,18 @@ const isFormOpname =
   const isBiaya =
     j === "biaya";
 
+  const isLembur = j === "lembur";
+
+  const lemburBox =
+    document.getElementById("lemburBox");
+
+  if (lemburBox) {
+
+    lemburBox.style.display =
+      isLembur ? "block" : "none";
+
+  }
+
   const isMaterial =
     j === "material";
 
@@ -3276,7 +3319,8 @@ const isFormOpname =
     isMaterial ||
     isKeterangan ||
     isAdendum ||
-    isBiaya;
+    isBiaya ||
+    isLembur;
 
 
   /* =====================================================
@@ -3300,7 +3344,8 @@ const isFormOpname =
         isUrugan ||
         isOpname ||
         isFormOpname ||
-        isFormInfra
+        isFormInfra ||
+        isLembur
       )
         ? "none"
         : "block";
@@ -3536,7 +3581,11 @@ const isFormOpname =
 
     }
 
+    
+
   }
+
+  syncLemburUI();
 
 }
 
@@ -4261,6 +4310,36 @@ let f=document.getElementById(id).files[0];
 return f?URL.createObjectURL(f):'';
 }
 
+/* =========================================================
+   NOMOR BA TETAP SELAMA FORM AKTIF
+========================================================= */
+
+let nomorBAAktif = "";
+let nomorBAArsipLama = false;
+
+function getNomorBAProject() {
+
+  // Gunakan kembali nomor yang sudah dibuat
+  if (nomorBAAktif) {
+    return nomorBAAktif;
+  }
+
+  // Jangan membuat nomor baru untuk riwayat lama
+  if (nomorBAArsipLama) {
+    return "Tidak tersedia pada data lama";
+  }
+
+  const now = new Date();
+
+  const nomorUrut = getRunningNumber();
+
+  nomorBAAktif =
+    `${nomorUrut}/BA/RSP/PROJECT/${toRoman(now.getMonth() + 1)}/${now.getFullYear()}`;
+
+  return nomorBAAktif;
+
+}
+
 function getRunningNumber(){
   let now = new Date();
 
@@ -4300,7 +4379,12 @@ const jenisSelect = document.getElementById("jenisSelect");
 let jenis = jenisHidden
   ? jenisHidden.value
   : (jenisSelect ? jenisSelect.value : "material");
-if (jenis === "biaya") {
+
+  if (jenis === "lembur") {
+  return generateLemburBA();
+}
+
+  if (jenis === "biaya") {
   if (!document.getElementById("nomorBiaya")) {
     alert("Field nomorBiaya tidak ditemukan. Cek HTML biayaBox.");
     return;
@@ -4385,9 +4469,10 @@ if (jenis === "biaya") {
   nomor = document.getElementById("nomorUrugan").value
     ? `Nomor : ${document.getElementById("nomorUrugan").value}`
     : "";
-} else {
-  let nomorUrut = getRunningNumber();
-  nomor = `Nomor : ${nomorUrut}/BA/RSP/PROJECT/${toRoman(today.getMonth()+1)}/${today.getFullYear()}`;
+} else if (jenis !== "opname") {
+
+  nomor = `Nomor : ${getNomorBAProject()}`;
+
 }
 
 let ttdContainerClass = useTtd4
@@ -6992,7 +7077,8 @@ function getBAStepsAktif() {
 
     jenis === "adendum" ||
 
-    jenis === "biaya"
+    jenis === "biaya" ||
+    jenis === "lembur"
 
   ) {
 
@@ -7620,6 +7706,22 @@ function initStepperClick() {
 
 function validateCurrentStep() {
 
+  if (getBAJenisStepper() === "lembur") {
+
+  if (currentBAStep === 2) {
+    return validateLemburDetails();
+  }
+
+  if (currentBAStep === 3) {
+    return validateLemburPihak();
+  }
+
+  if (currentBAStep === 4) {
+    return validateLemburFoto();
+  }
+
+}
+
   if (
     currentBAStep === 1
   ) {
@@ -7684,7 +7786,8 @@ function syncStepByJenis() {
     "material",
     "keterangan",
     "adendum",
-    "biaya"
+    "biaya",
+    "lembur"
   ].includes(jenis);
 
 
@@ -9950,6 +10053,16 @@ function escapeDraftHTML(value) {
 ========================================================= */
 
 function createNewBADraft() {
+
+resetLemburFotoSistem();
+
+nomorBAAktif = "";
+
+nomorBAArsipLama = false;
+
+setDraftValue("nomorOpname", "");
+setDraftValue("nomorBiaya", "");
+setDraftValue("nomorUrugan", "");
 
   unlockSidebarBAType();
 
@@ -12478,6 +12591,14 @@ document.addEventListener(
 
 async function finalizeBA() {
 
+  if (getValue("jenis") === "lembur") {
+
+  alert("Finalisasi BA Lembur belum diaktifkan.");
+
+  return;
+
+}
+
   /* Jangan finalisasi ulang dokumen Riwayat */
 
 if (
@@ -14188,13 +14309,12 @@ function refreshProjectDropdowns() {
       );
 
 
-  const dropdownIds = [
-
-    "projectBiaya",
-    "projectUrugan",
-    "infraProyek"
-
-  ];
+    const dropdownIds = [
+      "projectBiaya",
+      "projectUrugan",
+      "infraProyek",
+      "lemburProject"
+    ];
 
 
   dropdownIds.forEach(
@@ -29584,6 +29704,8 @@ const SIDEBAR_BA_TYPES = {
 
   biaya: "BA Pengajuan Biaya",
 
+  lembur: "BA Lembur Pekerjaan",
+
   urugan: "BA Urugan",
 
   opname: "BA Opname Lapangan",
@@ -30279,7 +30401,8 @@ const BA_QUICK_GROUPS = [
       "material",
       "keterangan",
       "adendum",
-      "biaya"
+      "biaya",
+      "lembur"
 
     ]
   },
@@ -30484,7 +30607,11 @@ function initDepartmentQuickAccess() {
 
   if (count) {
 
-    count.textContent = "9 JENIS BA";
+    count.textContent =
+  BA_QUICK_GROUPS.reduce(
+    (total, group) => total + group.types.length,
+    0
+  ) + " JENIS DOKUMEN";
 
   }
 
@@ -31054,5 +31181,1452 @@ async function prepareSupportFeedback(event) {
       "Laporan siap. Silakan salin teks secara manual.";
 
   }
+
+}
+
+/* =====================================================
+   BA LEMBUR — DURASI ENGINE
+===================================================== */
+
+function getLemburTiming() {
+
+  const mulai =
+    document.getElementById("lemburJamMulai").value;
+
+  const selesai =
+    document.getElementById("lemburJamSelesai").value;
+
+  if (!mulai || !selesai) return null;
+
+  const [jamMulai, menitMulai] =
+    mulai.split(":").map(Number);
+
+  const [jamSelesai, menitSelesai] =
+    selesai.split(":").map(Number);
+
+  const totalMulai =
+    (jamMulai * 60) + menitMulai;
+
+  let totalSelesai =
+    (jamSelesai * 60) + menitSelesai;
+
+  const lewatTengahMalam =
+    totalSelesai < totalMulai;
+
+  if (lewatTengahMalam) {
+    totalSelesai += 1440;
+  }
+
+  const totalMenit =
+    totalSelesai - totalMulai;
+
+  const jam =
+    Math.floor(totalMenit / 60);
+
+  const menit =
+    totalMenit % 60;
+
+  const durasi =
+    jam + " Jam" +
+    (menit > 0 ? " " + menit + " Menit" : "");
+
+  return {
+    totalMenit,
+    durasi,
+    lewatTengahMalam
+  };
+
+}
+
+
+function updateLemburDurasi() {
+
+  const output =
+    document.getElementById("lemburDurasi");
+
+  const info =
+    document.getElementById("lemburDurasiInfo");
+
+  const timing = getLemburTiming();
+
+  if (!timing) {
+
+    output.value = "0 Jam";
+
+    info.textContent =
+      "Durasi dihitung otomatis.";
+
+    return;
+
+  }
+
+  output.value = timing.durasi;
+
+  info.textContent =
+    timing.lewatTengahMalam
+      ? "Jam selesai berada pada hari berikutnya."
+      : "Durasi dihitung otomatis.";
+
+}
+
+/* =====================================================
+   BA LEMBUR — PERSONEL ENGINE
+===================================================== */
+
+function getLemburPersonel() {
+
+  return Array.from(
+    document.querySelectorAll(
+      "#lemburPersonelTable tbody tr"
+    )
+  ).map(row => ({
+
+    nama:
+      row.querySelector(
+        ".lembur-personel-nama"
+      ).value.trim(),
+
+    jabatan:
+      row.querySelector(
+        ".lembur-personel-jabatan"
+      ).value.trim()
+
+  }));
+
+}
+
+
+function updateLemburPersonel() {
+
+  const rows = document.querySelectorAll(
+    "#lemburPersonelTable tbody tr"
+  );
+
+  rows.forEach((row, index) => {
+
+    row.cells[0].textContent = index + 1;
+
+    const button = row.querySelector("button");
+
+    button.disabled = rows.length <= 1;
+
+    button.onclick = function () {
+
+      if (
+        document.querySelectorAll(
+          "#lemburPersonelTable tbody tr"
+        ).length <= 1
+      ) return;
+
+      row.remove();
+
+      updateLemburPersonel();
+
+    };
+
+  });
+
+  const jumlah = getLemburPersonel()
+    .filter(personel =>
+      personel.nama && personel.jabatan
+    ).length;
+
+  document.getElementById(
+    "lemburJumlahPersonel"
+  ).textContent = jumlah + " Orang";
+
+}
+
+
+function tambahPersonelLembur() {
+
+  const tbody = document.querySelector(
+    "#lemburPersonelTable tbody"
+  );
+
+  if (!tbody) return;
+
+  tbody.insertAdjacentHTML("beforeend", `
+
+    <tr>
+
+      <td></td>
+
+      <td>
+        <input type="text"
+               class="form-control lembur-personel-nama"
+               placeholder="Nama personel">
+      </td>
+
+      <td>
+        <input type="text"
+               class="form-control lembur-personel-jabatan"
+               placeholder="Jabatan">
+      </td>
+
+      <td>
+        <button type="button"
+                class="btn btn-sm btn-danger">
+          ×
+        </button>
+      </td>
+
+    </tr>
+
+  `);
+
+  updateLemburPersonel();
+
+}
+
+/* =====================================================
+   BA LEMBUR — FOTO ENGINE
+===================================================== */
+
+const lemburFotoData = {
+  mulai: null,
+  selesai: null
+};
+
+
+const lemburFotoIds = {
+
+  mulai: {
+
+    input: "lemburFotoMulai",
+    preview: "lemburPreviewMulai",
+    placeholder: "lemburPlaceholderMulai"
+
+  },
+
+  selesai: {
+
+    input: "lemburFotoSelesai",
+    preview: "lemburPreviewSelesai",
+    placeholder: "lemburPlaceholderSelesai"
+
+  }
+
+};
+
+
+function renderLemburFoto(jenis) {
+
+  const ids = lemburFotoIds[jenis];
+
+  if (!ids) return;
+
+  const preview =
+    document.getElementById(ids.preview);
+
+  const placeholder =
+    document.getElementById(ids.placeholder);
+
+  const data = lemburFotoData[jenis];
+
+  if (data) {
+
+    preview.src = data;
+    preview.hidden = false;
+    placeholder.hidden = true;
+
+  } else {
+
+    preview.removeAttribute("src");
+    preview.hidden = true;
+    placeholder.hidden = false;
+
+  }
+
+}
+
+
+function handleLemburFoto(jenis, input) {
+
+  if (!lemburFotoIds[jenis]) return;
+
+  const file = input.files[0];
+
+  lemburFotoData[jenis] = null;
+
+  renderLemburFoto(jenis);
+
+  if (!file) return;
+
+  const allowedTypes = [
+
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+
+  ];
+
+  if (!allowedTypes.includes(file.type)) {
+
+    input.value = "";
+
+    showToast(
+      "Gunakan foto JPG, PNG, atau WebP.",
+      "warning"
+    );
+
+    return;
+
+  }
+
+  if (file.size > 8 * 1024 * 1024) {
+
+    input.value = "";
+
+    showToast(
+      "Ukuran foto maksimal 8 MB.",
+      "warning"
+    );
+
+    return;
+
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function () {
+
+    if (input.files[0] !== file) return;
+
+    lemburFotoData[jenis] = reader.result;
+
+    renderLemburFoto(jenis);
+
+  };
+
+  reader.onerror = function () {
+
+    if (input.files[0] !== file) return;
+
+    input.value = "";
+
+    lemburFotoData[jenis] = null;
+
+    renderLemburFoto(jenis);
+
+    showToast(
+      "Foto gagal dibaca.",
+      "danger"
+    );
+
+  };
+
+  reader.readAsDataURL(file);
+
+}
+
+
+function hapusLemburFoto(jenis) {
+
+  const ids = lemburFotoIds[jenis];
+
+  if (!ids) return;
+
+  document.getElementById(ids.input).value = "";
+
+  lemburFotoData[jenis] = null;
+
+  renderLemburFoto(jenis);
+
+}
+
+/* =====================================================
+   BA LEMBUR — UI SYNCHRONIZATION
+===================================================== */
+
+function syncLemburUI() {
+
+  const jenis =
+    document.getElementById("jenis")?.value;
+
+  const isLembur = jenis === "lembur";
+
+  const standardLampiranIds = [
+
+    "standardLampiranTitle",
+    "dropArea",
+    "previewLampiran"
+
+  ];
+
+  standardLampiranIds.forEach(id => {
+
+    const element = document.getElementById(id);
+
+    if (element) {
+
+      element.style.display =
+        isLembur ? "none" : "";
+
+    }
+
+  });
+
+  const lemburLampiran =
+    document.getElementById("lemburLampiranBox");
+
+  if (lemburLampiran) {
+
+    lemburLampiran.style.display =
+      isLembur ? "block" : "none";
+
+  }
+
+  const useTtd4 =
+    document.getElementById("useTtd4");
+
+  const switchTtd4 =
+    useTtd4?.closest(".form-check");
+
+  if (switchTtd4) {
+
+    switchTtd4.style.display =
+      isLembur ? "none" : "";
+
+  }
+
+  if (isLembur && useTtd4) {
+
+    useTtd4.checked = false;
+
+    toggleTtd4();
+
+  }
+
+}
+
+/* =====================================================
+   BA LEMBUR — INITIALIZATION
+===================================================== */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  function () {
+
+    const jamMulai =
+      document.getElementById("lemburJamMulai");
+
+    const jamSelesai =
+      document.getElementById("lemburJamSelesai");
+
+    const btnTambah =
+      document.getElementById(
+        "btnTambahPersonelLembur"
+      );
+
+    const table =
+      document.getElementById(
+        "lemburPersonelTable"
+      );
+
+    if (
+      !jamMulai ||
+      !jamSelesai ||
+      !btnTambah ||
+      !table
+    ) return;
+
+    jamMulai.addEventListener(
+      "input",
+      updateLemburDurasi
+    );
+
+    jamSelesai.addEventListener(
+      "input",
+      updateLemburDurasi
+    );
+
+    btnTambah.disabled = false;
+
+    btnTambah.addEventListener(
+      "click",
+      tambahPersonelLembur
+    );
+
+    table.addEventListener(
+      "input",
+      updateLemburPersonel
+    );
+
+    updateLemburPersonel();
+
+    updateLemburDurasi();
+
+    syncLemburUI();
+
+  }
+);
+
+/* =====================================================
+   BA LEMBUR — FORM VALIDATION
+===================================================== */
+
+function validateLemburDetails() {
+
+  const requiredFields = [
+
+    ["lemburProject", "Project"],
+    ["lemburBlok", "Blok / Area"],
+    ["lemburTanggal", "Tanggal lembur"],
+    ["lemburJamMulai", "Jam mulai"],
+    ["lemburJamSelesai", "Jam selesai"],
+    ["lemburKeperluan", "Keperluan lembur"]
+
+  ];
+
+  for (const [id, label] of requiredFields) {
+
+    const value =
+      document.getElementById(id).value.trim();
+
+    if (!value) {
+
+      showToast(
+        label + " wajib diisi.",
+        "warning"
+      );
+
+      return false;
+
+    }
+
+  }
+
+  const timing = getLemburTiming();
+
+  if (!timing || timing.totalMenit <= 0) {
+
+    showToast(
+      "Durasi lembur harus lebih dari 0 menit.",
+      "warning"
+    );
+
+    return false;
+
+  }
+
+  const personel = getLemburPersonel();
+
+  if (
+    !personel.length ||
+    personel.some(p => !p.nama || !p.jabatan)
+  ) {
+
+    showToast(
+      "Lengkapi nama dan jabatan seluruh personel.",
+      "warning"
+    );
+
+    return false;
+
+  }
+
+  return true;
+
+}
+
+
+function validateLemburPihak() {
+
+  for (const id of ["nama1", "nama2", "nama3"]) {
+
+    if (!document.getElementById(id)?.value) {
+
+      showToast(
+        "Lengkapi tiga pihak penandatangan.",
+        "warning"
+      );
+
+      return false;
+
+    }
+
+  }
+
+  return true;
+
+}
+
+
+function validateLemburFoto() {
+
+  if (
+    !lemburFotoData.mulai ||
+    !lemburFotoData.selesai
+  ) {
+
+    showToast(
+      "Foto mulai dan foto selesai wajib diisi.",
+      "warning"
+    );
+
+    return false;
+
+  }
+
+  return true;
+
+}
+
+/* =========================================================
+   BA LEMBUR - GENERATOR DOKUMEN
+========================================================= */
+
+function escapeLemburHtml(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]
+  );
+}
+
+function generateLemburBA() {
+
+  const output = document.getElementById("output");
+
+  if (!output) return;
+
+  if (lemburFotoSistemLoading) {
+
+  alert("Tunggu hingga lampiran selesai dibaca.");
+
+  return;
+
+}
+
+  /* VALIDASI */
+
+  if (!validateLemburDetails()) return;
+  if (!validateLemburPihak()) return;
+  if (!validateLemburFoto()) return;
+
+  const esc = escapeLemburHtml;
+
+  /* DATA PELAKSANAAN */
+
+  const project = esc(getValue("lemburProject"));
+  const blok = esc(getValue("lemburBlok"));
+
+  const tanggalInput = getValue("lemburTanggal");
+
+  const mulai = getValue("lemburJamMulai")
+    .replace(":", ".");
+
+  const selesai = getValue("lemburJamSelesai")
+    .replace(":", ".");
+
+  const keperluan = esc(
+    getValue("lemburKeperluan")
+  ).replace(/\n/g, "<br>");
+
+  const timing = getLemburTiming();
+
+  const personel = getLemburPersonel();
+
+  const jumlah = personel.length;
+
+  /* FORMAT TANGGAL */
+
+  const formatTanggal = date =>
+    date.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+  const tanggalMulai = new Date(
+    tanggalInput + "T00:00:00"
+  );
+
+  const tanggalSelesai = new Date(tanggalMulai);
+
+  if (timing.lewatTengahMalam) {
+
+    tanggalSelesai.setDate(
+      tanggalSelesai.getDate() + 1
+    );
+
+  }
+
+  const tanggal = formatTanggal(tanggalMulai);
+
+  /* NOMOR SEMENTARA */
+
+  const nomor = `Nomor : ${getNomorBAProject()}`;
+
+  /* KOP SURAT EXISTING */
+
+  const kop = `
+
+    <div class="kop">
+
+      <div class="kop-left">
+        <img src="Asset/kop.png">
+      </div>
+
+      <div class="kop-right">
+
+        <div class="kop-title">
+          RAJA SUKSES PROPERTINDO
+        </div>
+
+        <div>Jl. Trusmi Kulon No. 148</div>
+
+        <div>
+          Telp. (0231) 321416 Plered - Cirebon
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="kop-line"></div>
+
+  `;
+
+  /* FOOTER EXISTING */
+
+  const footer = `
+
+    <div class="surat-footer">
+      <img src="Asset/fot.jpeg">
+    </div>
+
+  `;
+
+  /* DAFTAR PERSONEL */
+
+  const personelHTML = personel.map(
+    (orang, index) => `
+
+      <tr>
+        <td>${index + 1}</td>
+        <td>${esc(orang.nama)}</td>
+        <td>${esc(orang.jabatan)}</td>
+      </tr>
+
+    `
+  ).join("");
+
+  /* TANDA TANGAN */
+
+  const pihakHTML = [
+    "DIBUAT",
+    "DIKETAHUI",
+    "DISETUJUI"
+  ].map((label, index) => {
+
+    const nomorPihak = index + 1;
+
+    const selected = getValue(
+      "nama" + nomorPihak
+    );
+
+    const pihak = dataOrang[selected] || {};
+
+    return renderTtdBox(
+
+      label,
+
+      img("ttd" + nomorPihak),
+
+      "",
+
+      esc(pihak.nama || ""),
+
+      esc(pihak.jabatan || "")
+
+    );
+
+  }).join("");
+
+  /* =====================================================
+     HALAMAN 1 - BERITA ACARA
+  ===================================================== */
+
+  const halaman1 = `
+
+    <div class="page ba-lembur-page"
+         id="pageSurat">
+
+      ${kop}
+
+      <h4 class="title-ba">
+        BERITA ACARA LEMBUR PEKERJAAN
+      </h4>
+
+      <p class="nomor-ba">${nomor}</p>
+
+      <div class="lembur-document">
+
+        <p class="lembur-paragraph">
+
+          Pada tanggal ${tanggal}, telah dilaksanakan
+          pekerjaan lembur pada Project
+          <strong>${project}</strong> dengan rincian
+          pelaksanaan sebagai berikut:
+
+        </p>
+
+        <h5>Rincian Pelaksanaan Lembur</h5>
+
+        <div class="lembur-detail-grid">
+
+          <div>
+
+            <div class="lembur-detail-row">
+              <span>Project</span>
+              <span>:</span>
+              <span>${project}</span>
+            </div>
+
+            <div class="lembur-detail-row">
+              <span>Blok / Area</span>
+              <span>:</span>
+              <span>${blok}</span>
+            </div>
+
+            <div class="lembur-detail-row">
+              <span>Tanggal</span>
+              <span>:</span>
+              <span>${tanggal}</span>
+            </div>
+
+            <div class="lembur-detail-row">
+              <span>Personel</span>
+              <span>:</span>
+              <span>${jumlah} Orang</span>
+            </div>
+
+          </div>
+
+          <div>
+
+            <div class="lembur-detail-row">
+              <span>Jam Mulai</span>
+              <span>:</span>
+              <span>${mulai} WIB</span>
+            </div>
+
+            <div class="lembur-detail-row">
+              <span>Jam Selesai</span>
+              <span>:</span>
+              <span>
+                ${selesai} WIB
+                ${timing.lewatTengahMalam
+                  ? "(" + formatTanggal(tanggalSelesai) + ")"
+                  : ""}
+              </span>
+            </div>
+
+            <div class="lembur-detail-row">
+              <span>Durasi</span>
+              <span>:</span>
+              <span>${esc(timing.durasi)}</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <h5>Daftar Personel Lembur</h5>
+
+        <table class="lembur-personel-preview">
+
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Nama</th>
+              <th>Jabatan</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            ${personelHTML}
+          </tbody>
+
+        </table>
+
+        <h5>Keperluan Lembur</h5>
+
+        <p class="lembur-paragraph">
+          ${keperluan}
+        </p>
+
+        <p class="lembur-paragraph lembur-penutup">
+
+          Demikian Berita Acara ini dibuat sebagai
+          dokumentasi pelaksanaan pekerjaan lembur
+          dan untuk dipergunakan sebagaimana mestinya.
+
+        </p>
+
+        <div class="ttd-container ttd-3">
+          ${pihakHTML}
+        </div>
+
+      </div>
+
+      ${footer}
+
+    </div>
+
+  `;
+
+  /* =====================================================
+     HALAMAN 2 - LAMPIRAN
+  ===================================================== */
+
+  const halaman2 = `
+
+    <div class="page ba-lembur-page ba-lembur-lampiran">
+
+      ${kop}
+
+      <h4 class="title-ba">
+        LAMPIRAN DOKUMENTASI LEMBUR
+      </h4>
+
+      <p class="nomor-ba">
+        ${project} - ${blok}
+      </p>
+
+      <div class="lembur-photo-grid">
+
+        <figure class="lembur-photo-item">
+
+          <img
+            src="${esc(lemburFotoData.mulai)}"
+            alt="Foto mulai lembur"
+          >
+
+          <figcaption>
+
+            <strong>Foto Mulai Lembur</strong>
+
+            <span>${tanggal} | ${mulai} WIB</span>
+
+          </figcaption>
+
+        </figure>
+
+        <figure class="lembur-photo-item">
+
+          <img
+            src="${esc(lemburFotoData.selesai)}"
+            alt="Foto selesai lembur"
+          >
+
+          <figcaption>
+
+            <strong>Foto Selesai Lembur</strong>
+
+            <span>
+              ${formatTanggal(tanggalSelesai)}
+              | ${selesai} WIB
+            </span>
+
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </div>
+
+  `;
+
+  /* RENDER PREVIEW */
+
+  /* =========================================================
+   HALAMAN 3 DST - LAMPIRAN PENDUKUNG
+========================================================= */
+
+const halamanSistem = buildLemburSistemPages(
+  kop,
+  project,
+  blok
+);
+
+
+/* RENDER SELURUH HALAMAN */
+
+output.innerHTML =
+  halaman1 +
+  halaman2 +
+  halamanSistem;
+
+  const dokumen = output.querySelector(
+    ".lembur-document"
+  );
+
+  if (
+    dokumen.scrollHeight >
+    dokumen.clientHeight + 2
+  ) {
+
+    output.innerHTML = "";
+
+    alert(
+      "Isi BA Lembur melebihi kapasitas satu halaman. " +
+      "Ringkas keperluan atau daftar personel."
+    );
+
+    return;
+
+  }
+
+  requestAnimationFrame(() => {
+
+    applyPreviewZoom();
+
+  });
+
+  scrollToPreview();
+
+}
+
+/* =========================================================
+   BA LEMBUR - LAMPIRAN PENDUKUNG
+========================================================= */
+
+let lemburFotoSistem = [];
+
+let lemburFotoSistemLoading = false;
+
+
+/* BACA FILE GAMBAR */
+
+function readLemburSistemFile(file) {
+
+  return new Promise((resolve, reject) => {
+
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(reader.result);
+
+    reader.onerror = () => reject(reader.error);
+
+    reader.readAsDataURL(file);
+
+  });
+
+}
+
+
+/* TAMBAH LAMPIRAN */
+
+async function addLemburFotoSistem(input) {
+
+  if (lemburFotoSistemLoading) return;
+
+  const files = Array.from(input.files || []);
+
+  if (!files.length) return;
+
+  lemburFotoSistemLoading = true;
+
+  input.disabled = true;
+
+  try {
+
+    for (const file of files) {
+
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+
+        alert("Format gambar tidak didukung: " + file.name);
+
+        continue;
+
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+
+        alert("Ukuran gambar melebihi 10 MB: " + file.name);
+
+        continue;
+
+      }
+
+      const src = await readLemburSistemFile(file);
+
+      const ukuran = await getLemburImageSize(src);
+
+      lemburFotoSistem.push({
+
+        nama: file.name,
+
+        src: src,
+
+        width: ukuran.width,
+
+        height: ukuran.height
+
+      });
+
+    }
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert("Gagal membaca salah satu lampiran.");
+
+  } finally {
+
+    input.value = "";
+
+    input.disabled = false;
+
+    lemburFotoSistemLoading = false;
+
+    renderLemburFotoSistem();
+
+  }
+
+}
+
+
+/* PREVIEW LAMPIRAN */
+
+function renderLemburFotoSistem() {
+
+  const preview = document.getElementById(
+    "lemburSistemPreview"
+  );
+
+  const count = document.getElementById(
+    "lemburSistemCount"
+  );
+
+  if (!preview) return;
+
+  const esc = escapeLemburHtml;
+
+  preview.innerHTML = lemburFotoSistem.map(
+    (foto, index) => `
+
+      <div class="lembur-sistem-card">
+
+        <div class="lembur-sistem-img">
+
+          <img
+            src="${esc(foto.src)}"
+            alt="Lampiran ${index + 1}"
+          >
+
+          <button
+            type="button"
+            class="lembur-sistem-delete"
+            onclick="removeLemburFotoSistem(${index})"
+            title="Hapus lampiran"
+            aria-label="Hapus lampiran ${index + 1}"
+          >
+            ×
+          </button>
+
+        </div>
+
+        <div class="lembur-sistem-info">
+
+          <strong>Lampiran ${index + 1}</strong>
+
+          <small>${esc(foto.nama)}</small>
+
+        </div>
+
+      </div>
+
+    `
+  ).join("");
+
+  if (count) {
+
+    count.textContent =
+      lemburFotoSistem.length + " lampiran ditambahkan";
+
+  }
+
+}
+
+
+/* HAPUS LAMPIRAN */
+
+function removeLemburFotoSistem(index) {
+
+  lemburFotoSistem.splice(index, 1);
+
+  renderLemburFotoSistem();
+
+}
+
+
+/* RESET LAMPIRAN */
+
+function resetLemburFotoSistem() {
+
+  lemburFotoSistem = [];
+
+  const input = document.getElementById(
+    "lemburSistemFile"
+  );
+
+  if (input) {
+
+    input.value = "";
+
+  }
+
+  renderLemburFotoSistem();
+
+}
+
+/* =========================================================
+   DETEKSI DIMENSI GAMBAR LAMPIRAN LEMBUR
+========================================================= */
+
+function getLemburImageSize(src) {
+
+  return new Promise((resolve, reject) => {
+
+    const image = new Image();
+
+    image.onload = () => {
+
+      resolve({
+
+        width: image.naturalWidth,
+
+        height: image.naturalHeight
+
+      });
+
+    };
+
+    image.onerror = () => reject(
+      new Error("Gambar tidak dapat dibaca.")
+    );
+
+    image.src = src;
+
+  });
+
+}
+
+/* =========================================================
+   BA LEMBUR - ADAPTIVE PHOTO PAGINATION
+========================================================= */
+
+function buildLemburSistemPages(kop, project, blok) {
+
+  if (!lemburFotoSistem.length) return "";
+
+  const esc = escapeLemburHtml;
+
+  const maxWidth = 180;
+
+  const maxHeight = 198;
+
+  const gap = 5;
+
+  const captionHeight = 8;
+
+  const rows = [];
+
+  let currentRow = [];
+
+  let currentWidth = 0;
+
+
+  /* HITUNG UKURAN SETIAP GAMBAR */
+
+  lemburFotoSistem.forEach((foto, index) => {
+
+    const w = Number(foto.width) || 1200;
+
+    const h = Number(foto.height) || 800;
+
+    const portrait = h > w;
+
+    const limitWidth = portrait ? 88 : 180;
+
+    const limitHeight = portrait ? 170 : 88;
+
+    const scale = Math.min(
+
+      25.4 / 96,
+
+      limitWidth / w,
+
+      limitHeight / h
+
+    );
+
+    const width = w * scale;
+
+    const height = h * scale;
+
+
+    /* PINDAH BARIS JIKA LEBAR TIDAK CUKUP */
+
+    const neededWidth = currentRow.length
+      ? currentWidth + gap + width
+      : width;
+
+    if (
+      currentRow.length &&
+      neededWidth > maxWidth
+    ) {
+
+      rows.push(currentRow);
+
+      currentRow = [];
+
+      currentWidth = 0;
+
+    }
+
+    currentWidth +=
+      (currentRow.length ? gap : 0) + width;
+
+    currentRow.push({
+
+      ...foto,
+
+      index,
+
+      printWidth: width,
+
+      printHeight: height
+
+    });
+
+  });
+
+  if (currentRow.length) {
+
+    rows.push(currentRow);
+
+  }
+
+
+  /* BAGI BARIS KE DALAM HALAMAN */
+
+  const pages = [];
+
+  let currentPage = [];
+
+  let usedHeight = 0;
+
+  rows.forEach(row => {
+
+    const rowHeight = Math.max(
+      ...row.map(item => item.printHeight)
+    ) + captionHeight;
+
+    const neededHeight = currentPage.length
+      ? usedHeight + gap + rowHeight
+      : rowHeight;
+
+    if (
+      currentPage.length &&
+      neededHeight > maxHeight
+    ) {
+
+      pages.push(currentPage);
+
+      currentPage = [];
+
+      usedHeight = 0;
+
+    }
+
+    usedHeight +=
+      (currentPage.length ? gap : 0) + rowHeight;
+
+    currentPage.push(row);
+
+  });
+
+  if (currentPage.length) {
+
+    pages.push(currentPage);
+
+  }
+
+
+  /* RENDER HALAMAN */
+
+  return pages.map(page => `
+
+    <div class="page ba-lembur-page ba-lembur-lampiran ba-lembur-sistem">
+
+      ${kop}
+
+      <h4 class="title-ba">
+        LAMPIRAN PENDUKUNG
+      </h4>
+
+      <p class="nomor-ba">
+        ${project} - ${blok}
+      </p>
+
+      <div class="lembur-sistem-adaptif">
+
+        ${page.map(row => `
+
+          <div class="lembur-adaptive-row">
+
+            ${row.map(foto => `
+
+              <figure
+                class="lembur-adaptive-item"
+                style="
+                  --foto-width: ${foto.printWidth}mm;
+                  --foto-height: ${foto.printHeight}mm;
+                "
+              >
+
+                <img
+                  src="${esc(foto.src)}"
+                  alt="Lampiran ${foto.index + 1}"
+                >
+
+                <figcaption>
+
+                  Lampiran Pendukung
+                  ${foto.index + 1}
+
+                </figcaption>
+
+              </figure>
+
+            `).join("")}
+
+          </div>
+
+        `).join("")}
+
+      </div>
+
+    </div>
+
+  `).join("");
 
 }

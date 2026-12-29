@@ -527,6 +527,35 @@
                 </button>
               </li>
 
+              <!-- BA LEMBUR PEKERJAAN -->
+
+              <li>
+                <button type="button"
+                        class="sidebar-sub-item"
+                        data-ba-type="lembur"
+                        onclick="openSidebarBA('lembur')">
+
+                  <i>
+                    <svg viewBox="0 0 24 24"
+                        width="19"
+                        height="19"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M12 7v5l3 2"/>
+
+                    </svg>
+                  </i>
+
+                  <span>BA Lembur Pekerjaan</span>
+
+                </button>
+              </li>
+
             </ul>
 
           </details>
@@ -2086,6 +2115,10 @@
                         Pengajuan Biaya
                       </option>
 
+                      <option value="lembur">
+                        BA Lembur Pekerjaan
+                      </option>
+
                       <option value="urugan">
                         BA Urugan
                       </option>
@@ -2458,7 +2491,199 @@
 
                   </div>
 
+                  <!-- =====================================================
+                      BA LEMBUR PEKERJAAN
+                  ===================================================== -->
 
+                  <div id="lemburBox" style="display:none;">
+
+                    <div class="section-title">
+                      Rincian Pelaksanaan Lembur
+                    </div>
+
+                    <div class="lembur-grid">
+
+                      <!-- PROJECT -->
+
+                      <div class="lembur-field">
+
+                        <label for="lemburProject">Project</label>
+
+                        <select id="lemburProject"
+                                class="form-control">
+
+                          <option value="">Pilih Project</option>
+
+                        </select>
+
+                      </div>
+
+                      <!-- BLOK -->
+
+                      <div class="lembur-field">
+
+                        <label for="lemburBlok">Blok / Pekerjaan</label>
+
+                        <input type="text"
+                              id="lemburBlok"
+                              class="form-control"
+                              placeholder="Contoh: Blok A">
+
+                      </div>
+
+                      <!-- TANGGAL -->
+
+                      <div class="lembur-field">
+
+                        <label for="lemburTanggal">Tanggal Lembur</label>
+
+                        <input type="date"
+                              id="lemburTanggal"
+                              class="form-control">
+
+                      </div>
+
+                      <!-- DURASI -->
+
+                      <div class="lembur-field">
+
+                        <label for="lemburDurasi">Durasi Lembur</label>
+
+                        <input
+                          type="text"
+                          id="lemburDurasi"
+                          class="form-control lembur-readonly"
+                          value="0 Jam"
+                          readonly
+                        >
+
+                        <small
+                          id="lemburDurasiInfo"
+                          style="color:#64748b;font-size:11px;"
+                        >
+                          Durasi dihitung otomatis.
+                        </small>
+
+                      </div>
+
+                      <!-- JAM MULAI -->
+
+                      <div class="lembur-field">
+
+                        <label for="lemburJamMulai">Jam Mulai</label>
+
+                        <input type="time"
+                              id="lemburJamMulai"
+                              class="form-control">
+
+                      </div>
+
+                      <!-- JAM SELESAI -->
+
+                      <div class="lembur-field">
+
+                        <label for="lemburJamSelesai">Jam Selesai</label>
+
+                        <input type="time"
+                              id="lemburJamSelesai"
+                              class="form-control">
+
+                      </div>
+
+                    </div>
+
+
+                    <!-- DAFTAR PERSONEL -->
+
+                    <div class="lembur-personel-header">
+
+                      <div class="section-title">
+                        Daftar Personel Lembur
+                      </div>
+
+                      <span id="lemburJumlahPersonel"
+                            class="lembur-personel-badge">
+
+                        0 Orang
+
+                      </span>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                      <table id="lemburPersonelTable"
+                            class="table table-bordered">
+
+                        <thead>
+
+                          <tr>
+                            <th style="width:40px;">No.</th>
+                            <th>Nama Lengkap</th>
+                            <th>Jabatan</th>
+                            <th style="width:50px;">Aksi</th>
+                          </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                          <tr>
+
+                            <td>1</td>
+
+                            <td>
+                              <input type="text"
+                                    class="form-control lembur-personel-nama"
+                                    placeholder="Nama personel">
+                            </td>
+
+                            <td>
+                              <input type="text"
+                                    class="form-control lembur-personel-jabatan"
+                                    placeholder="Jabatan">
+                            </td>
+
+                            <td>
+                              <button type="button"
+                                      class="btn btn-sm btn-danger"
+                                      disabled>
+                                ×
+                              </button>
+                            </td>
+
+                          </tr>
+
+                        </tbody>
+
+                      </table>
+
+                    </div>
+
+                    <button type="button"
+                            id="btnTambahPersonelLembur"
+                            class="btn btn-sm btn-danger mb-3"
+                            disabled>
+
+                      + Tambah Personel
+
+                    </button>
+
+
+                    <!-- KEPERLUAN LEMBUR -->
+
+                    <div class="section-title">
+                      Keperluan Lembur
+                    </div>
+
+                    <textarea id="lemburKeperluan"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Jelaskan keperluan pelaksanaan pekerjaan lembur..."></textarea>
+
+                  </div>
+
+                  <!-- END BA LEMBUR PEKERJAAN -->
 
                   <!-- =======================================
                        BA URUGAN
@@ -4096,7 +4321,8 @@
 
 
 
-                    <div class="section-title mt-3">
+                    <div class="section-title mt-3"
+                        id="standardLampiranTitle">
                       Lampiran Foto
                     </div>
 
@@ -4126,6 +4352,173 @@
                       id="previewLampiran"
                       class="lampiran-preview"
                     ></div>
+
+                    <!-- =====================================================
+                        LAMPIRAN BA LEMBUR
+                    ===================================================== -->
+
+                    <div id="lemburLampiranBox"
+                        style="display:none;">
+
+                      <div class="section-title mt-3">
+                        Dokumentasi Pekerjaan Lembur
+                      </div>
+
+                      <div class="lembur-foto-grid">
+
+                        <!-- FOTO MULAI -->
+
+                        <div class="lembur-foto-card">
+
+                          <div class="lembur-foto-heading">
+
+                            <span>Foto Mulai Lembur</span>
+
+                            <small>AWAL</small>
+
+                          </div>
+
+                          <div class="lembur-foto-preview">
+
+                            <span id="lemburPlaceholderMulai">
+                              Belum ada foto
+                            </span>
+
+                            <img id="lemburPreviewMulai"
+                                alt="Foto mulai lembur"
+                                hidden>
+
+                          </div>
+
+                          <input type="file"
+                                id="lemburFotoMulai"
+                                class="form-control"
+                                accept="image/jpeg,image/png,image/webp"
+                                onchange="handleLemburFoto('mulai', this)">
+
+                          <button type="button"
+                                  class="lembur-foto-remove"
+                                  onclick="hapusLemburFoto('mulai')">
+
+                            Hapus Foto
+
+                          </button>
+
+                        </div>
+
+                        
+
+
+                        <!-- FOTO SELESAI -->
+
+                        <div class="lembur-foto-card">
+
+                          <div class="lembur-foto-heading">
+
+                            <span>Foto Selesai Lembur</span>
+
+                            <small>AKHIR</small>
+
+                          </div>
+
+                          <div class="lembur-foto-preview">
+
+                            <span id="lemburPlaceholderSelesai">
+                              Belum ada foto
+                            </span>
+
+                            <img id="lemburPreviewSelesai"
+                                alt="Foto selesai lembur"
+                                hidden>
+
+                          </div>
+
+                          <input type="file"
+                                id="lemburFotoSelesai"
+                                class="form-control"
+                                accept="image/jpeg,image/png,image/webp"
+                                onchange="handleLemburFoto('selesai', this)">
+
+                          <button type="button"
+                                  class="lembur-foto-remove"
+                                  onclick="hapusLemburFoto('selesai')">
+
+                            Hapus Foto
+
+                          </button>
+
+                        </div>
+
+                      </div>
+
+
+                    <!-- LAMPIRAN PENDUKUNG BA LEMBUR -->
+
+                        <div id="lemburLampiranTambahan">
+
+                          <div class="lembur-lampiran-header">
+
+                            <div>
+                              <strong>Lampiran Pendukung</strong>
+                              <small>Foto tambahan atau screenshot sistem</small>
+                            </div>
+
+                            <span class="lembur-optional">
+                              Opsional
+                            </span>
+
+                          </div>
+
+                          <div class="lembur-upload-area">
+
+                            <div class="lembur-upload-icon">
+                              <i class="bi bi-cloud-arrow-up"></i>
+                            </div>
+
+                            <strong>
+                              Unggah Foto atau Screenshot Sistem
+                            </strong>
+
+                            <small>
+                              JPG, PNG, WEBP — Maks. 10 MB per gambar
+                            </small>
+
+                            <input
+                              type="file"
+                              id="lemburSistemFile"
+                              accept="image/jpeg,image/png,image/webp"
+                              multiple
+                              hidden
+                              onchange="addLemburFotoSistem(this)"
+                            >
+
+                            <button
+                              type="button"
+                              class="lembur-upload-button"
+                              onclick="document.getElementById('lemburSistemFile').click()"
+                            >
+                              + Tambah Lampiran
+                            </button>
+
+                          </div>
+
+                          <div
+                            id="lemburSistemCount"
+                            class="lembur-lampiran-count"
+                          >
+                            0 lampiran ditambahkan
+                          </div>
+
+                          <div
+                            id="lemburSistemPreview"
+                            class="lembur-sistem-preview"
+                          ></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- END LAMPIRAN BA LEMBUR -->
 
 
                   </div>
