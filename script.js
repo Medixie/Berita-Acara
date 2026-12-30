@@ -8303,6 +8303,16 @@ function initGlobalSearch() {
       const routes = [
 
         {
+          keywords: [
+            "lampiran",
+            "dokumentasi",
+            "eaf"
+          ],
+
+          page: "lampiran"
+        },
+
+        {
           keywords:
             [
               "dashboard",
@@ -25928,6 +25938,8 @@ const BA_MENU_ACCESS_CONFIG = [
 
   { key: "laporan", label: "Laporan" },
 
+  { key: "lampiran", label: "Lampiran Dokumentasi" },
+
   { key: "project", label: "Master Project" },
 
   { key: "user", label: "Master User", fixed: "admin" },
@@ -31671,7 +31683,7 @@ function validateLemburDetails() {
   const requiredFields = [
 
     ["lemburProject", "Project"],
-    ["lemburBlok", "Blok / Area"],
+    ["lemburBlok", "Blok / Pekerjaan"],
     ["lemburTanggal", "Tanggal lembur"],
     ["lemburJamMulai", "Jam mulai"],
     ["lemburJamSelesai", "Jam selesai"],
@@ -31991,7 +32003,7 @@ function generateLemburBA() {
             </div>
 
             <div class="lembur-detail-row">
-              <span>Blok / Area</span>
+              <span>Blok / Pekerjaan</span>
               <span>:</span>
               <span>${blok}</span>
             </div>
@@ -32630,3 +32642,1487 @@ function buildLemburSistemPages(kop, project, blok) {
   `).join("");
 
 }
+
+/* =========================================================
+   LAMPIRAN DOKUMENTASI - PHOTO MANAGER
+========================================================= */
+
+let lampiranPhotos = [];
+
+let lampiranUploadLoading = false;
+
+let lampiranUploadVersion = 0;
+
+let lampiranDragIndex = -1;
+
+
+/* BACA GAMBAR DAN DIMENSI ASLI */
+
+function readLampiranPhoto(file) {
+
+  return new Promise((resolve, reject) => {
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+
+      const image = new Image();
+
+      image.onload = () => {
+
+        resolve({
+
+          nama: file.name,
+
+          src: reader.result,
+
+          width: image.naturalWidth,
+
+          height: image.naturalHeight
+
+        });
+
+      };
+
+      image.onerror = () => reject(
+        new Error("Gambar tidak dapat dibaca.")
+      );
+
+      image.src = reader.result;
+
+    };
+
+    reader.onerror = () => reject(reader.error);
+
+    reader.readAsDataURL(file);
+
+  });
+
+}
+
+
+/* STATUS UPLOAD */
+
+function setLampiranStatus(message) {
+
+  const status = document.getElementById(
+    "lampiranStatus"
+  );
+
+  if (status) {
+
+    status.textContent = message;
+
+  }
+
+}
+
+
+/* TAMBAH FOTO */
+
+/* =========================================================
+   PDF READER LAMPIRAN
+========================================================= */
+
+let lampiranPdfReaderPromise = null;
+
+function loadLampiranPdfReader() {
+
+  if (!lampiranPdfReaderPromise) {
+
+    lampiranPdfReaderPromise = import(
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs"
+    ).then(pdfjs => {
+
+      pdfjs.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+
+      return pdfjs;
+
+    }).catch(error => {
+
+      lampiranPdfReaderPromise = null;
+      throw error;
+
+    });
+  }
+
+  return lampiranPdfReaderPromise;
+}
+
+
+/* BACA SELURUH HALAMAN PDF */
+
+async function readLampiranPDF(file, version) {
+
+  const pdfjs = await loadLampiranPdfReader();
+
+  const buffer = await file.arrayBuffer();
+
+  const loadingTask = pdfjs.getDocument({
+    data: new Uint8Array(buffer),
+    isEvalSupported: false
+  });
+
+  const results = [];
+
+  try {
+
+    const pdf = await loadingTask.promise;
+
+    for (let i = 1; i <= pdf.numPages; i++) {
+
+      if (version !== lampiranUploadVersion) {
+        return [];
+      }
+
+      const page = await pdf.getPage(i);
+
+      const baseViewport = page.getViewport({
+        scale: 1
+      });
+
+      const scale = Math.min(
+        2.5,
+        2200 / Math.max(
+          baseViewport.width,
+          baseViewport.height
+        )
+      );
+
+      const viewport = page.getViewport({
+        scale
+      });
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+
+      try {
+
+        const context = canvas.getContext("2d");
+
+        await page.render({
+          canvasContext: context,
+          viewport: viewport
+        }).promise;
+
+        results.push({
+
+          nama: `${file.name} - Halaman ${i}`,
+
+          src: canvas.toDataURL("image/png"),
+
+          width: canvas.width,
+
+          height: canvas.height,
+
+          tipe: "pdf",
+
+          halaman: i
+
+        });
+
+      } finally {
+
+        page.cleanup();
+        canvas.width = 0;
+        canvas.height = 0;
+
+      }
+    }
+
+    return results;
+
+  } finally {
+
+    await loadingTask.destroy();
+
+  }
+}
+
+
+/* =========================================================
+   TAMBAH GAMBAR DAN PDF
+========================================================= */
+
+async function addLampiranFiles(files) {
+
+  if (lampiranUploadLoading) return;
+
+  const selectedFiles = Array.from(files || []);
+
+  if (!selectedFiles.length) return;
+
+  const version = ++lampiranUploadVersion;
+
+  const choose = document.getElementById(
+    "btnLampiranChoose"
+  );
+
+  lampiranUploadLoading = true;
+
+  invalidateLampiranDocument();
+
+  if (choose) choose.disabled = true;
+
+  let berhasil = 0;
+  let gagal = 0;
+
+  try {
+
+    for (const file of selectedFiles) {
+
+      if (version !== lampiranUploadVersion) return;
+
+      const isPDF =
+        file.type === "application/pdf" ||
+        /\.pdf$/i.test(file.name);
+
+      const isImage =
+        file.type.startsWith("image/") ||
+        /\.(jpg|jpeg|png|webp|gif|bmp|avif|heic|heif|tiff?)$/i.test(
+          file.name
+        );
+
+      const maxSize = isPDF
+        ? 25 * 1024 * 1024
+        : 10 * 1024 * 1024;
+
+      if ((!isPDF && !isImage) || file.size > maxSize) {
+
+        gagal++;
+        continue;
+
+      }
+
+      setLampiranStatus(
+        `Memproses ${file.name}...`
+      );
+
+      try {
+
+        if (isPDF) {
+
+          const pages = await readLampiranPDF(
+            file,
+            version
+          );
+
+          if (version !== lampiranUploadVersion) return;
+
+          lampiranPhotos.push(...pages);
+
+          berhasil += pages.length;
+
+        } else {
+
+          const photo = await readLampiranPhoto(file);
+
+          if (version !== lampiranUploadVersion) return;
+
+          lampiranPhotos.push({
+            ...photo,
+            tipe: "gambar"
+          });
+
+          berhasil++;
+
+        }
+
+      } catch (error) {
+
+        console.error("Upload lampiran:", error);
+
+        gagal++;
+
+      }
+    }
+
+  } finally {
+
+    if (version === lampiranUploadVersion) {
+
+      lampiranUploadLoading = false;
+
+      if (choose) choose.disabled = false;
+
+      renderLampiranPhotos();
+
+      setLampiranStatus(
+
+        `${berhasil} item lampiran ditambahkan.` +
+
+        (
+          gagal
+            ? ` ${gagal} file gagal dibaca atau tidak sesuai format/ukuran.`
+            : ""
+        )
+
+      );
+    }
+  }
+}
+
+
+/* RENDER PREVIEW FOTO */
+
+function renderLampiranPhotos() {
+
+  invalidateLampiranDocument();
+
+  const list = document.getElementById(
+    "lampiranPhotoList"
+  );
+
+  const count = document.getElementById(
+    "lampiranPhotoCount"
+  );
+
+  if (!list || !count) return;
+
+  list.innerHTML = "";
+
+ count.textContent = `${lampiranPhotos.length} Lampiran`;
+
+
+  lampiranPhotos.forEach((photo, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "ld-photo-card";
+
+    card.draggable = true;
+
+    card.innerHTML = `
+
+      <div class="ld-photo-image">
+
+        <img alt="Dokumentasi">
+
+        <button
+          type="button"
+          class="ld-photo-delete"
+          aria-label="Hapus foto"
+          title="Hapus foto"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <div class="ld-photo-info">
+
+        <strong>
+          ${photo.tipe === "pdf"
+            ? "PDF - Halaman " + photo.halaman
+            : "Foto " + (index + 1)}
+        </strong>
+
+        <small></small>
+
+      </div>
+
+      <div class="ld-photo-order">
+
+        <button
+          type="button"
+          class="ld-order-prev"
+          title="Pindahkan ke kiri"
+          aria-label="Pindahkan foto ke kiri"
+        >
+          ←
+        </button>
+
+        <button
+          type="button"
+          class="ld-order-next"
+          title="Pindahkan ke kanan"
+          aria-label="Pindahkan foto ke kanan"
+        >
+          →
+        </button>
+
+      </div>
+
+    `;
+
+
+    card.querySelector("img").src = photo.src;
+
+    card.querySelector("small").textContent = photo.nama;
+
+
+    /* HAPUS FOTO */
+
+    card.querySelector(".ld-photo-delete")
+      .addEventListener("click", () => {
+
+        lampiranPhotos.splice(index, 1);
+
+        renderLampiranPhotos();
+
+      });
+
+
+    /* PINDAH URUTAN */
+
+    const prev = card.querySelector(".ld-order-prev");
+
+    const next = card.querySelector(".ld-order-next");
+
+    prev.disabled = index === 0;
+
+    next.disabled = index === lampiranPhotos.length - 1;
+
+    prev.addEventListener("click", () => {
+
+      moveLampiranPhoto(index, index - 1);
+
+    });
+
+    next.addEventListener("click", () => {
+
+      moveLampiranPhoto(index, index + 1);
+
+    });
+
+
+    /* DRAG AND DROP URUTAN FOTO */
+
+    card.addEventListener("dragstart", event => {
+
+      lampiranDragIndex = index;
+
+      card.classList.add("ld-dragging");
+
+      event.dataTransfer.effectAllowed = "move";
+
+      event.dataTransfer.setData(
+        "text/plain",
+        String(index)
+      );
+
+    });
+
+    card.addEventListener("dragover", event => {
+
+      if (lampiranDragIndex < 0) return;
+
+      event.preventDefault();
+
+      card.classList.add("ld-drag-target");
+
+    });
+
+    card.addEventListener("dragleave", () => {
+
+      card.classList.remove("ld-drag-target");
+
+    });
+
+    card.addEventListener("drop", event => {
+
+      event.preventDefault();
+
+      event.stopPropagation();
+
+      const from = lampiranDragIndex;
+
+      lampiranDragIndex = -1;
+
+      moveLampiranPhoto(from, index);
+
+    });
+
+    card.addEventListener("dragend", () => {
+
+      lampiranDragIndex = -1;
+
+      document.querySelectorAll(
+        "#lampiranPhotoList .ld-photo-card"
+      ).forEach(item => {
+
+        item.classList.remove(
+          "ld-dragging",
+          "ld-drag-target"
+        );
+
+      });
+
+    });
+
+
+    list.appendChild(card);
+
+  });
+
+}
+
+
+/* PINDAH POSISI FOTO */
+
+function moveLampiranPhoto(from, to) {
+
+  if (
+    from < 0 ||
+    to < 0 ||
+    from >= lampiranPhotos.length ||
+    to >= lampiranPhotos.length
+  ) return;
+
+  const [photo] = lampiranPhotos.splice(from, 1);
+
+  lampiranPhotos.splice(to, 0, photo);
+
+  renderLampiranPhotos();
+
+}
+
+
+/* RESET FOTO */
+
+function resetLampiranPhotos() {
+
+  lampiranUploadVersion++;
+
+  lampiranUploadLoading = false;
+
+  lampiranPhotos = [];
+
+  lampiranDragIndex = -1;
+
+  const input = document.getElementById(
+    "lampiranFileInput"
+  );
+
+  const choose = document.getElementById(
+    "btnLampiranChoose"
+  );
+
+  if (input) input.value = "";
+
+  if (choose) choose.disabled = false;
+
+  setLampiranStatus("");
+
+  renderLampiranPhotos();
+
+}
+
+
+/* =========================================================
+   INITIALIZE DRAG & DROP UPLOAD
+========================================================= */
+
+function initLampiranUpload() {
+
+  const dropzone = document.getElementById(
+    "lampiranDropzone"
+  );
+
+  const input = document.getElementById(
+    "lampiranFileInput"
+  );
+
+  const choose = document.getElementById(
+    "btnLampiranChoose"
+  );
+
+  const form = document.getElementById(
+    "lampiranForm"
+  );
+
+  if (!dropzone || !input || !choose || !form) return;
+
+  if (dropzone.dataset.ready === "true") return;
+
+  dropzone.dataset.ready = "true";
+
+
+  /* KLIK PILIH FOTO */
+
+  choose.addEventListener("click", () => {
+
+    input.click();
+
+  });
+
+  input.addEventListener("change", async () => {
+
+    await addLampiranFiles(input.files);
+
+    input.value = "";
+
+  });
+
+
+  /* FILE DRAG OVER */
+
+  dropzone.addEventListener("dragover", event => {
+
+    event.preventDefault();
+
+    event.dataTransfer.dropEffect = "copy";
+
+    dropzone.classList.add("ld-drop-active");
+
+  });
+
+
+  /* FILE DRAG LEAVE */
+
+  dropzone.addEventListener("dragleave", event => {
+
+    if (!dropzone.contains(event.relatedTarget)) {
+
+      dropzone.classList.remove("ld-drop-active");
+
+    }
+
+  });
+
+
+  /* FILE DROP */
+
+  dropzone.addEventListener("drop", event => {
+
+    event.preventDefault();
+
+    dropzone.classList.remove("ld-drop-active");
+
+    if (!event.dataTransfer.files.length) return;
+
+    if (lampiranUploadLoading) {
+
+      setLampiranStatus("Tunggu proses upload selesai.");
+
+      return;
+
+    }
+
+    addLampiranFiles(event.dataTransfer.files);
+
+  });
+
+
+  /* RESET FORM */
+
+  form.addEventListener("reset", () => {
+
+    resetLampiranPhotos();
+
+  });
+
+
+  renderLampiranPhotos();
+
+}
+
+
+/* JALANKAN INITIALIZATION */
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initLampiranUpload
+  );
+
+} else {
+
+  initLampiranUpload();
+
+}
+
+/* =========================================================
+   LAMPIRAN DOKUMENTASI - DOCUMENT GENERATOR
+========================================================= */
+
+const LAMPIRAN_DOC_CSS = `
+
+  .ld-doc-page {
+    position: relative;
+    box-sizing: border-box;
+    width: 210mm;
+    height: 297mm;
+    padding: 12mm;
+    background: #ffffff;
+    color: #000000;
+    font-family: "Times New Roman", serif;
+    overflow: hidden;
+  }
+
+  .ld-doc-kop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 20mm;
+    width: 100%;
+  }
+
+  .ld-doc-kop-logo {
+    width: 48%;
+  }
+
+  .ld-doc-kop-logo img {
+    width: auto;
+    height: 20mm;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .ld-doc-kop-info {
+    width: 48%;
+    text-align: right;
+    font-size: 10pt;
+    line-height: 1.2;
+  }
+
+  .ld-doc-kop-company {
+    font-size: 13pt;
+    font-weight: bold;
+    margin-bottom: 2px;
+  }
+
+  .ld-doc-kop-line {
+    height: 2mm;
+    border-top: 2px solid #000;
+    border-bottom: 1px solid #000;
+    margin: 1mm 0 3mm;
+  }
+
+  .ld-doc-title {
+    text-align: center;
+    font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.2;
+    text-decoration: underline;
+    margin: 0 0 2mm;
+  }
+
+  .ld-doc-purpose {
+    text-align: center;
+    font-size: 12pt;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+
+  .ld-doc-content {
+    position: absolute;
+    top: 60mm;
+    left: 12mm;
+    right: 12mm;
+    bottom: 24mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4mm;
+  }
+
+  .ld-doc-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 4mm;
+    flex-shrink: 0;
+  }
+
+  .ld-doc-image {
+    display: block;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .ld-doc-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 210mm;
+    height: 18mm;
+  }
+
+  .ld-doc-footer img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+  }
+
+`;
+
+
+/* PASANG STYLE DOKUMEN */
+
+function initLampiranDocStyle() {
+
+  if (document.getElementById("lampiranDocStyle")) return;
+
+  const style = document.createElement("style");
+
+  style.id = "lampiranDocStyle";
+  style.textContent = LAMPIRAN_DOC_CSS;
+
+  document.head.appendChild(style);
+
+}
+
+
+/* HITUNG UKURAN GAMBAR TANPA DISTORSI */
+
+function fitLampiranImage(photo, maxWidth, maxHeight) {
+
+  const scale = Math.min(
+    maxWidth / photo.width,
+    maxHeight / photo.height
+  );
+
+  return {
+
+    photo: photo,
+
+    width: photo.width * scale,
+
+    height: photo.height * scale
+
+  };
+
+}
+
+
+/* =========================================================
+   SMART LAYOUT LAMPIRAN
+========================================================= */
+
+function buildLampiranLayout(photos) {
+
+  const pages = [];
+
+  let rows = [];
+  let usedHeight = 0;
+
+  const maxHeight = 210;
+  const gap = 4;
+
+  function finishPage() {
+
+    if (!rows.length) return;
+
+    pages.push(rows);
+
+    rows = [];
+    usedHeight = 0;
+
+  }
+
+  function addRow(images) {
+
+    const rowHeight = Math.max(
+      ...images.map(item => item.height)
+    );
+
+    const extraGap = rows.length ? gap : 0;
+
+    if (
+      rows.length &&
+      usedHeight + extraGap + rowHeight > maxHeight
+    ) {
+      finishPage();
+    }
+
+    if (rows.length) usedHeight += gap;
+
+    rows.push(images);
+    usedHeight += rowHeight;
+
+  }
+
+  function canPair(photo) {
+
+    if (!photo || photo.tipe === "pdf") return false;
+
+    const ratio = photo.width / photo.height;
+
+    return ratio >= 0.42 && ratio <= 1.12;
+
+  }
+
+  for (let i = 0; i < photos.length; i++) {
+
+    const photo = photos[i];
+    const next = photos[i + 1];
+
+    const ratio = photo.width / photo.height;
+
+
+    /* PDF MENDAPAT HALAMAN SENDIRI */
+
+    if (photo.tipe === "pdf") {
+
+      finishPage();
+
+      addRow([
+        fitLampiranImage(photo, 186, 210)
+      ]);
+
+      finishPage();
+
+      continue;
+
+    }
+
+
+    /* DUA FOTO PORTRAIT BERDAMPINGAN */
+
+    if (canPair(photo) && canPair(next)) {
+
+      addRow([
+
+        fitLampiranImage(photo, 91, 103),
+
+        fitLampiranImage(next, 91, 103)
+
+      ]);
+
+      i++;
+
+      continue;
+
+    }
+
+
+    /* FOTO TUNGGAL ATAU SCREENSHOT PANJANG */
+
+    if (photos.length === 1 || ratio < 0.42) {
+
+      addRow([
+        fitLampiranImage(photo, 186, 210)
+      ]);
+
+      continue;
+
+    }
+
+
+    /* FOTO LANDSCAPE ATAU FOTO CAMPURAN */
+
+    addRow([
+      fitLampiranImage(photo, 186, 103)
+    ]);
+
+  }
+
+  finishPage();
+
+  return pages;
+
+}
+
+
+/* =========================================================
+   MEMBUAT HALAMAN A4
+========================================================= */
+
+function createLampiranPage(rows, purpose) {
+
+  const page = document.createElement("div");
+
+  page.className = "ld-doc-page";
+
+  page.innerHTML = `
+
+    <div class="ld-doc-kop">
+
+      <div class="ld-doc-kop-logo">
+        <img src="Asset/kop.png" alt="Logo">
+      </div>
+
+      <div class="ld-doc-kop-info">
+
+        <div class="ld-doc-kop-company">
+          RAJA SUKSES PROPERTINDO
+        </div>
+
+        <div>
+          Jl. Trusmi Kulon No. 148
+        </div>
+
+        <div>
+          Telp. (0231) 321416 Plered - Cirebon
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="ld-doc-kop-line"></div>
+
+    <div class="ld-doc-title">
+      LAMPIRAN DOKUMENTASI
+    </div>
+
+    <div class="ld-doc-purpose"></div>
+
+    <div class="ld-doc-content"></div>
+
+    <div class="ld-doc-footer">
+      <img src="Asset/fot.jpeg" alt="Footer">
+    </div>
+
+  `;
+
+  page.querySelector(
+    ".ld-doc-purpose"
+  ).textContent = purpose;
+
+  const content = page.querySelector(
+    ".ld-doc-content"
+  );
+
+  rows.forEach(images => {
+
+    const row = document.createElement("div");
+
+    row.className = "ld-doc-row";
+
+    images.forEach(item => {
+
+      const img = document.createElement("img");
+
+      img.className = "ld-doc-image";
+
+      img.src = item.photo.src;
+
+      img.alt = item.photo.nama || "Lampiran";
+
+      img.style.width = `${item.width}mm`;
+
+      img.style.height = `${item.height}mm`;
+
+      row.appendChild(img);
+
+    });
+
+    content.appendChild(row);
+
+  });
+
+  return page;
+
+}
+
+
+/* =========================================================
+   GENERATE DOKUMEN
+========================================================= */
+
+function generateLampiranDocument() {
+
+  const input = document.getElementById(
+    "lampiranKeperluan"
+  );
+
+  const output = document.getElementById(
+    "lampiranOutput"
+  );
+
+  const printButton = document.getElementById(
+    "btnPrintLampiran"
+  );
+
+  if (!input || !output) return;
+
+  const purpose = input.value.trim();
+
+  if (!purpose) {
+
+    setLampiranStatus(
+      "Nama keperluan wajib diisi."
+    );
+
+    input.focus();
+
+    return;
+
+  }
+
+  if (purpose.length > 120) {
+
+    setLampiranStatus(
+      "Nama keperluan maksimal 120 karakter."
+    );
+
+    return;
+
+  }
+
+  if (lampiranUploadLoading) {
+
+    setLampiranStatus(
+      "Tunggu proses upload selesai."
+    );
+
+    return;
+
+  }
+
+  if (!lampiranPhotos.length) {
+
+    setLampiranStatus(
+      "Tambahkan minimal satu lampiran."
+    );
+
+    return;
+
+  }
+
+  const pages = buildLampiranLayout(
+    lampiranPhotos
+  );
+
+  output.innerHTML = "";
+
+  pages.forEach(rows => {
+
+    const sheet = document.createElement("div");
+
+    sheet.className = "ld-doc-sheet";
+
+    sheet.appendChild(
+      createLampiranPage(rows, purpose)
+    );
+
+    output.appendChild(sheet);
+
+  });
+
+  fitLampiranDocument();
+
+  if (printButton) printButton.disabled = false;
+
+  setLampiranStatus(
+    `Dokumen berhasil dibuat: ${pages.length} halaman.`
+  );
+
+}
+
+
+/* =========================================================
+   RESPONSIVE PREVIEW A4
+========================================================= */
+
+function fitLampiranDocument() {
+
+  const output = document.getElementById(
+    "lampiranOutput"
+  );
+
+  if (!output || !output.clientWidth) return;
+
+  const a4Width = 210 * 96 / 25.4;
+
+  const a4Height = 297 * 96 / 25.4;
+
+  const scale = Math.min(
+    output.clientWidth / a4Width,
+    1
+  );
+
+  output.querySelectorAll(
+    ".ld-doc-sheet"
+  ).forEach(sheet => {
+
+    const page = sheet.querySelector(
+      ".ld-doc-page"
+    );
+
+    sheet.style.width = `${a4Width * scale}px`;
+
+    sheet.style.height = `${a4Height * scale}px`;
+
+    page.style.transform = `scale(${scale})`;
+
+  });
+
+}
+
+/* =========================================================
+   CETAK LAMPIRAN DOKUMENTASI
+========================================================= */
+
+async function printLampiranDocument() {
+
+  const output = document.getElementById(
+    "lampiranOutput"
+  );
+
+  if (lampiranUploadLoading || !output) return;
+
+  const pages = output.querySelectorAll(
+    ".ld-doc-page"
+  );
+
+  if (!pages.length) {
+
+    setLampiranStatus(
+      "Generate dokumen terlebih dahulu."
+    );
+
+    return;
+
+  }
+
+  document.getElementById(
+    "lampiranPrintFrame"
+  )?.remove();
+
+  const iframe = document.createElement("iframe");
+
+  iframe.id = "lampiranPrintFrame";
+
+  iframe.style.cssText = `
+    position: fixed;
+    left: -10000px;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    border: 0;
+  `;
+
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentDocument;
+
+  doc.open();
+
+  doc.write(`
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+
+      <meta charset="UTF-8">
+
+      <title>Lampiran Dokumentasi</title>
+
+      <style>
+
+        ${LAMPIRAN_DOC_CSS}
+
+        @page {
+          size: A4 portrait;
+          margin: 0;
+        }
+
+        html, body {
+          margin: 0;
+          padding: 0;
+          background: #ffffff;
+        }
+
+        .ld-doc-page {
+          page-break-after: always;
+          break-after: page;
+          transform: none !important;
+          margin: 0;
+        }
+
+        .ld-doc-page:last-child {
+          page-break-after: auto;
+          break-after: auto;
+        }
+
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+
+      </style>
+
+    </head>
+    <body></body>
+    </html>
+
+  `);
+
+  doc.close();
+
+  pages.forEach(page => {
+
+    const clone = doc.importNode(page, true);
+
+    clone.style.removeProperty("transform");
+
+    clone.querySelectorAll("img").forEach(img => {
+
+      img.src = new URL(
+        img.getAttribute("src"),
+        document.baseURI
+      ).href;
+
+    });
+
+    doc.body.appendChild(clone);
+
+  });
+
+  try {
+
+    await Promise.all(
+
+      Array.from(doc.images).map(img => img.decode())
+
+    );
+
+    await doc.fonts.ready;
+
+    iframe.contentWindow.addEventListener(
+
+      "afterprint",
+
+      () => iframe.remove(),
+
+      { once: true }
+
+    );
+
+    iframe.contentWindow.focus();
+
+    iframe.contentWindow.print();
+
+  } catch (error) {
+
+    iframe.remove();
+
+    console.error("Cetak lampiran:", error);
+
+    setLampiranStatus(
+      "Dokumen gagal dicetak. Periksa gambar dan aset kop/footer."
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   RESET DAN INVALIDASI PREVIEW
+========================================================= */
+
+function invalidateLampiranDocument() {
+
+  const output = document.getElementById(
+    "lampiranOutput"
+  );
+
+  const printButton = document.getElementById(
+    "btnPrintLampiran"
+  );
+
+  if (printButton) printButton.disabled = true;
+
+  if (!output || !output.querySelector(".ld-doc-page")) return;
+
+  output.innerHTML = `
+
+    <div class="ld-preview-paper">
+
+      <small>PREVIEW</small>
+
+      <strong>
+        LAMPIRAN DOKUMENTASI
+      </strong>
+
+      <p>
+        Klik Generate untuk menampilkan
+        dokumen terbaru.
+      </p>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================================================
+   INITIALIZE GENERATE DAN PRINT
+========================================================= */
+
+function initLampiranDocument() {
+
+  const generateButton = document.getElementById(
+    "btnGenerateLampiran"
+  );
+
+  const printButton = document.getElementById(
+    "btnPrintLampiran"
+  );
+
+  const output = document.getElementById(
+    "lampiranOutput"
+  );
+
+  const input = document.getElementById(
+    "lampiranKeperluan"
+  );
+
+  if (!generateButton || !printButton || !output || !input) return;
+
+  if (generateButton.dataset.ready === "true") return;
+
+  generateButton.dataset.ready = "true";
+
+  initLampiranDocStyle();
+
+  generateButton.disabled = false;
+
+  generateButton.addEventListener(
+    "click",
+    generateLampiranDocument
+  );
+
+  printButton.addEventListener(
+    "click",
+    printLampiranDocument
+  );
+
+  input.addEventListener(
+    "input",
+    invalidateLampiranDocument
+  );
+
+  if ("ResizeObserver" in window) {
+
+    const observer = new ResizeObserver(
+      fitLampiranDocument
+    );
+
+    observer.observe(output);
+
+  }
+
+  window.addEventListener(
+    "resize",
+    fitLampiranDocument
+  );
+
+}
+
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initLampiranDocument
+  );
+
+} else {
+
+  initLampiranDocument();
+
+}
+

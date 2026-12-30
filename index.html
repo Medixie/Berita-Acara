@@ -738,6 +738,37 @@
 
         </li>
 
+        <!-- MENU LAMPIRAN DOKUMENTASI -->
+
+        <li class="sidebar-item"
+            data-page="lampiran"
+            onclick="openPage('lampiran')">
+
+          <i>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m21.4 11.6-8.9 8.9
+                      a6 6 0 0 1-8.5-8.5
+                      l10-10a4 4 0 0 1 5.7 5.7
+                      l-10 10a2 2 0 0 1-2.8-2.8
+                      l8.9-8.9"/>
+            </svg>
+          </i>
+
+          <span>Lampiran Dokumentasi</span>
+
+        </li>
+
       </ul>
 
 
@@ -4753,6 +4784,234 @@
 
 
       </section>
+
+      <!-- =================================================
+     LAMPIRAN DOKUMENTASI
+================================================== -->
+
+<section
+  id="page-lampiran"
+  class="app-page"
+>
+
+  <div class="ld-page">
+
+    <!-- HEADER -->
+
+    <div class="ld-header">
+
+      <h1>Lampiran Dokumentasi</h1>
+
+      <p>
+        Buat dokumen lampiran pendukung sesuai keperluan.
+      </p>
+
+    </div>
+
+
+    <!-- WORKSPACE -->
+
+    <div class="ld-workspace">
+
+      <!-- KOLOM KIRI - FORM -->
+
+      <div class="ld-card">
+
+        <div class="ld-card-header">
+
+          <h2>Informasi Lampiran</h2>
+
+        </div>
+
+        <form
+          id="lampiranForm"
+          class="ld-card-body"
+          onsubmit="return false;"
+        >
+
+          <!-- NAMA KEPERLUAN -->
+
+          <div class="ld-field">
+
+            <label for="lampiranKeperluan">
+              Nama Keperluan
+            </label>
+
+            <input
+              type="text"
+              id="lampiranKeperluan"
+              class="form-control"
+              placeholder="Contoh: Pembelian palu dan pahat"
+              required
+            >
+
+          </div>
+
+
+          <!-- UPLOAD LAMPIRAN -->
+
+          <div class="ld-photo-header">
+            <strong>Dokumentasi Lampiran</strong>
+            <span id="lampiranPhotoCount">
+              0 Lampiran
+            </span>
+          </div>
+
+          <div id="lampiranDropzone" class="ld-upload-area">
+
+            <div class="ld-upload-icon">
+              <i class="bi bi-cloud-arrow-up"></i>
+            </div>
+
+            <strong>
+              Tarik &amp; Lepaskan File di Sini
+            </strong>
+
+            <small>
+              Unggah foto atau dokumen PDF sekaligus
+            </small>
+
+            <span class="ld-upload-separator">
+              atau
+            </span>
+
+            <input
+              type="file"
+              id="lampiranFileInput"
+              accept="image/*,application/pdf,.pdf"
+              multiple
+              hidden
+            >
+
+            <button
+              type="button"
+              id="btnLampiranChoose"
+              class="ld-btn ld-btn-primary"
+            >
+              <i class="bi bi-plus-lg"></i>
+              Pilih File
+            </button>
+
+            <small class="ld-upload-format">
+              File gambar atau PDF
+            </small>
+
+          </div>
+
+
+          <!-- PREVIEW FOTO -->
+
+          <div
+            id="lampiranPhotoList"
+            class="ld-photo-grid"
+          ></div>
+
+          <p
+            id="lampiranStatus"
+            class="ld-status"
+            role="status"
+          ></p>
+
+
+          <!-- ACTION BUTTONS -->
+
+          <div class="ld-actions">
+
+            <button
+              type="reset"
+              class="ld-btn ld-btn-outline"
+            >
+              Reset Form
+            </button>
+
+            <div class="ld-actions-right">
+
+              <button
+                type="button"
+                id="btnLampiranDraft"
+                class="ld-btn ld-btn-outline"
+                disabled
+              >
+                Simpan Draft
+              </button>
+
+              <button
+                type="button"
+                id="btnGenerateLampiran"
+                class="ld-btn ld-btn-primary"
+                disabled
+              >
+                Generate
+              </button>
+
+            </div>
+
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- KOLOM KANAN - PREVIEW -->
+
+      <div class="ld-card">
+
+        <div class="ld-card-header ld-preview-header">
+
+          <div>
+
+            <h2>Preview Dokumen</h2>
+
+            <small>A4 Portrait</small>
+
+          </div>
+
+          <button
+            type="button"
+            id="btnPrintLampiran"
+            class="ld-btn ld-btn-outline"
+            disabled
+          >
+            Cetak
+          </button>
+
+        </div>
+
+
+        <div class="ld-preview-body">
+
+          <div id="lampiranOutput">
+
+            <div class="ld-preview-paper">
+
+              <small>PREVIEW</small>
+
+              <strong>
+                LAMPIRAN DOKUMENTASI
+              </strong>
+
+              <p>
+                Isi nama keperluan dan unggah foto
+                untuk membuat dokumen.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- END LAMPIRAN DOKUMENTASI -->
+
 
 
       <!-- =================================================

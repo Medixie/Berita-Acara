@@ -50610,3 +50610,790 @@ html.ba-session-restoring.ba-silent-form-navigation
   text-align: center;
 
 }
+
+/* =========================================================
+   LAMPIRAN DOKUMENTASI - WORKSPACE
+========================================================= */
+
+#page-lampiran .ld-page {
+
+  width: 100%;
+
+  padding: 20px;
+
+}
+
+#page-lampiran .ld-header {
+
+  margin-bottom: 20px;
+
+}
+
+#page-lampiran .ld-header h1 {
+
+  font-size: 22px;
+
+  font-weight: 700;
+
+  color: #202b3a;
+
+  margin: 0 0 5px;
+
+}
+
+#page-lampiran .ld-header p {
+
+  font-size: 12px;
+
+  color: #84909e;
+
+  margin: 0;
+
+}
+
+
+/* WORKSPACE 2 KOLOM */
+
+#page-lampiran .ld-workspace {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
+  gap: 16px;
+
+  align-items: start;
+
+}
+
+
+/* CARD */
+
+#page-lampiran .ld-card {
+
+  min-width: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe3e8;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+
+}
+
+#page-lampiran .ld-card-header {
+
+  padding: 16px 18px;
+
+  border-bottom: 1px solid #e5e7eb;
+
+}
+
+#page-lampiran .ld-card-header h2 {
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #253041;
+
+  margin: 0;
+
+}
+
+#page-lampiran .ld-card-header small {
+
+  font-size: 11px;
+
+  color: #87909e;
+
+}
+
+#page-lampiran .ld-card-body {
+
+  padding: 18px;
+
+}
+
+
+/* INPUT */
+
+#page-lampiran .ld-field {
+
+  margin-bottom: 22px;
+
+}
+
+#page-lampiran .ld-field label {
+
+  display: block;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  margin-bottom: 8px;
+
+  color: #374151;
+
+}
+
+
+/* DOKUMENTASI FOTO */
+
+#page-lampiran .ld-photo-header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 12px;
+
+  font-size: 12px;
+
+  color: #374151;
+
+}
+
+#page-lampiran #lampiranPhotoCount {
+
+  font-size: 11px;
+
+  color: #d71920;
+
+  font-weight: 600;
+
+}
+
+
+/* UPLOAD AREA */
+
+#page-lampiran .ld-upload-area {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 26px 16px;
+
+  background: #fafbfc;
+
+  border: 1px dashed #cbd2dc;
+
+  border-radius: 8px;
+
+  text-align: center;
+
+}
+
+#page-lampiran .ld-upload-area svg {
+
+  color: #d71920;
+
+}
+
+#page-lampiran .ld-upload-area strong {
+
+  font-size: 13px;
+
+  color: #374151;
+
+}
+
+#page-lampiran .ld-upload-area small {
+
+  font-size: 11px;
+
+  color: #87909e;
+
+}
+
+#page-lampiran .ld-upload-area input {
+
+  margin-top: 4px;
+
+  font-size: 11px;
+
+  width: 100%;
+
+}
+
+
+/* PREVIEW FOTO GRID */
+
+#page-lampiran .ld-photo-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+
+  margin-top: 15px;
+
+}
+
+#page-lampiran .ld-status {
+
+  color: #87909e;
+
+  font-size: 11px;
+
+}
+
+
+/* ACTIONS */
+
+#page-lampiran .ld-actions {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+  flex-wrap: wrap;
+
+  padding-top: 16px;
+
+  margin-top: 18px;
+
+  border-top: 1px solid #e5e7eb;
+
+}
+
+#page-lampiran .ld-actions-right {
+
+  display: flex;
+
+  gap: 8px;
+
+  margin-left: auto;
+
+}
+
+#page-lampiran .ld-btn {
+
+  padding: 9px 14px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+}
+
+#page-lampiran .ld-btn-outline {
+
+  color: #475569;
+
+  background: #ffffff;
+
+  border: 1px solid #d6dae1;
+
+}
+
+#page-lampiran .ld-btn-primary {
+
+  color: #ffffff;
+
+  background: #d71920;
+
+  border: 1px solid #d71920;
+
+}
+
+#page-lampiran .ld-btn:disabled {
+
+  opacity: .5;
+
+  cursor: not-allowed;
+
+}
+
+
+/* PREVIEW DOKUMEN */
+
+#page-lampiran .ld-preview-header {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+}
+
+#page-lampiran .ld-preview-body {
+
+  padding: 24px;
+
+  background: #e9edf2;
+
+  min-height: 480px;
+
+}
+
+#page-lampiran .ld-preview-paper {
+
+  width: 100%;
+
+  max-width: 440px;
+
+  aspect-ratio: 210 / 297;
+
+  background: #ffffff;
+
+  box-shadow: 0 3px 12px rgba(0,0,0,.09);
+
+  margin: 0 auto;
+
+  padding: 65px 24px 25px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+
+  font-family: "Times New Roman", serif;
+
+}
+
+#page-lampiran .ld-preview-paper small {
+
+  display: block;
+
+  font-size: 10px;
+
+  letter-spacing: 2px;
+
+  color: #87909e;
+
+  margin-bottom: 25px;
+
+}
+
+#page-lampiran .ld-preview-paper strong {
+
+  display: block;
+
+  font-size: 18px;
+
+  margin-bottom: 10px;
+
+}
+
+#page-lampiran .ld-preview-paper p {
+
+  font-size: 13px;
+
+  color: #475569;
+
+}
+
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 1000px) {
+
+  #page-lampiran .ld-workspace {
+
+    grid-template-columns: minmax(0, 1fr);
+
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  #page-lampiran .ld-page {
+
+    padding: 12px;
+
+  }
+
+  #page-lampiran .ld-card-body {
+
+    padding: 14px;
+
+  }
+
+  #page-lampiran .ld-photo-grid {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+  }
+
+  #page-lampiran .ld-preview-body {
+
+    padding: 12px;
+
+    min-height: 0;
+
+  }
+
+}
+
+/* =========================================================
+   LAMPIRAN DOKUMENTASI - DRAG & DROP
+========================================================= */
+
+#page-lampiran #lampiranFileInput {
+
+  display: none !important;
+
+}
+
+#page-lampiran .ld-upload-separator {
+
+  color: #9ca3af;
+
+  font-size: 11px;
+
+}
+
+#page-lampiran .ld-upload-area {
+
+  transition:
+    background .2s ease,
+    border-color .2s ease;
+
+}
+
+#page-lampiran .ld-upload-area.ld-drop-active {
+
+  border: 2px dashed #d71920;
+
+  background: #fff1f2;
+
+}
+
+
+/* PHOTO CARD */
+
+#page-lampiran .ld-photo-card {
+
+  min-width: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe3e8;
+
+  border-radius: 8px;
+
+  overflow: hidden;
+
+  cursor: grab;
+
+  transition:
+    border-color .2s,
+    opacity .2s;
+
+}
+
+#page-lampiran .ld-photo-card.ld-dragging {
+
+  opacity: .45;
+
+}
+
+#page-lampiran .ld-photo-card.ld-drag-target {
+
+  outline: 2px solid #d71920;
+
+}
+
+
+/* PHOTO PREVIEW */
+
+#page-lampiran .ld-photo-image {
+
+  position: relative;
+
+  height: 145px;
+
+  background: #f3f4f6;
+
+}
+
+#page-lampiran .ld-photo-image img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: contain;
+
+  padding: 5px;
+
+}
+
+
+/* DELETE */
+
+#page-lampiran .ld-photo-delete {
+
+  position: absolute;
+
+  top: 7px;
+
+  right: 7px;
+
+  width: 26px;
+
+  height: 26px;
+
+  border: none;
+
+  border-radius: 5px;
+
+  background: #d71920;
+
+  color: #ffffff;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+}
+
+
+/* PHOTO INFO */
+
+#page-lampiran .ld-photo-info {
+
+  padding: 8px 10px;
+
+}
+
+#page-lampiran .ld-photo-info strong {
+
+  display: block;
+
+  font-size: 11px;
+
+  color: #374151;
+
+}
+
+#page-lampiran .ld-photo-info small {
+
+  display: block;
+
+  font-size: 10px;
+
+  color: #8b95a1;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+
+}
+
+
+/* REORDER BUTTON */
+
+#page-lampiran .ld-photo-order {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 6px;
+
+  padding: 0 8px 8px;
+
+}
+
+#page-lampiran .ld-photo-order button {
+
+  flex: 1;
+
+  padding: 4px;
+
+  background: #f8f9fa;
+
+  color: #475569;
+
+  border: 1px solid #dfe3e8;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+
+}
+
+#page-lampiran .ld-photo-order button:disabled {
+
+  opacity: .35;
+
+  cursor: not-allowed;
+
+}
+
+
+@media (max-width: 768px) {
+
+  #page-lampiran .ld-photo-image {
+
+    height: 120px;
+
+  }
+
+}
+
+/* =====================================================
+   LAMPIRAN DOKUMENTASI - DROPZONE
+===================================================== */
+
+#page-lampiran .ld-upload-area {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 240px;
+  padding: 24px 16px;
+  gap: 10px;
+  box-sizing: border-box;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+#page-lampiran .ld-upload-area:hover,
+#page-lampiran .ld-upload-area.dragover {
+  background: #fff5f5;
+  border-color: #dc161c;
+}
+
+#page-lampiran .ld-upload-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #fce8e8;
+  color: #dc161c;
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+
+#page-lampiran .ld-upload-area strong {
+  color: #1e293b;
+  font-size: 14px;
+}
+
+#page-lampiran .ld-upload-area small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+#page-lampiran .ld-upload-separator {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+#page-lampiran .ld-upload-format {
+  margin-top: 4px;
+}
+
+#page-lampiran .ld-photo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+#page-lampiran #lampiranPhotoCount {
+  font-size: 11px;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+/* DROPZONE ACTIVE */
+
+#page-lampiran .ld-upload-area.ld-drop-active {
+  border-color: #dc161c;
+  background: #fef2f2;
+  box-shadow: 0 0 0 3px rgba(220, 22, 28, 0.10);
+}
+
+#page-lampiran .ld-upload-area.ld-drop-active .ld-upload-icon {
+  transform: translateY(-4px);
+}
+
+#page-lampiran .ld-upload-icon {
+  transition: transform 0.2s ease;
+}
+
+/* =========================================================
+   LAMPIRAN DOKUMENTASI - PREVIEW A4
+========================================================= */
+
+#page-lampiran .ld-preview-body {
+  padding: 16px !important;
+  background: #e8ebef;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#page-lampiran #lampiranOutput {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+#page-lampiran .ld-doc-sheet {
+  position: relative;
+  flex-shrink: 0;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+}
+
+#page-lampiran .ld-doc-sheet .ld-doc-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+}
+
+@media (max-width: 768px) {
+
+  #page-lampiran .ld-preview-body {
+    padding: 10px !important;
+  }
+
+  #page-lampiran #lampiranOutput {
+    gap: 12px;
+  }
+
+}
